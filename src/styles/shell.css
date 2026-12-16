@@ -11,7 +11,7 @@ body {
   padding: 1.25rem 0; color:white;
   transition:transform .24s,background .24s;
 }
-.site-shell:has(.home) .site-header:not(.floating) { color:var(--brand-dark);mix-blend-mode:multiply }
+.site-shell:has(.home) .site-header:not(.floating) { color:var(--brand-dark) }
 .site-header.floating {
   top:.5rem; margin:auto; width:min(96%,90rem); border-radius:1rem;
   background:rgb(18 0 55 / 93%); backdrop-filter:blur(18px);
@@ -20,9 +20,10 @@ body {
 .site-header.away:not(:focus-within) {transform:translateY(-130%)}
 .header-inner {width:min(91%,82rem); gap:1.5rem; flex-wrap:nowrap}
 .brand-link { width:8.4rem; height:3.8rem; overflow:hidden; flex:none }
-.brand-logo { width:117%; margin:-34% 0 0 -10%; display:block }
-.site-shell:has(.home) .site-header:not(.floating) .brand-link {filter:invert(1) grayscale(1) contrast(1.4);mix-blend-mode:multiply}
-.floating .brand-link {mix-blend-mode:screen}
+.brand-link .brand-logo {width:109%;margin:0 0 0 -4%;position:relative;top:50%;transform:translateY(-50%)}
+.brand-logo.dark {display:none}
+.site-shell:has(.home) .site-header:not(.floating) .light {display:none}
+.site-shell:has(.home) .site-header:not(.floating) .dark {display:block}
 #primary-nav { margin-left:auto; gap:clamp(.85rem,2vw,2.5rem); flex-wrap:nowrap }
 #primary-nav a {font-size:.86rem;font-weight:550;white-space:nowrap}
 #primary-nav a:is(:hover,[aria-current]) {border-color:var(--brand-primary); color:inherit}

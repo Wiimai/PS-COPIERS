@@ -36,16 +36,18 @@ const sectors = [
 ---
 <BaseLayout title="PS Copiers | Soluciones de impresión para empresas">
   <div class="home" id="inicio">
-    <div class="lead">
-      <Container>
-        <Art view="hero" />
-        <div class="pitch">
-          <h1>Tu empresa nunca<br/> debería detenerse<br/> por una <span>impresora.</span></h1>
-          <p>Nos ocupamos del equipo, mantenimiento e insumos para que vos solo te concentres en trabajar.</p>
-          <div class="actions"><ButtonLink href="#contacto">Solicitar propuesta <ArrowRight /></ButtonLink>
-          <a class="watch" href="#equipos"><Play /> Ver equipos</a></div>
-        </div>
-      </Container>
+    <div class="lead-track">
+      <div class="lead">
+        <Container>
+          <Art view="hero" />
+          <div class="pitch">
+            <h1>Tu empresa nunca<br/> debería detenerse<br/> por una <span>impresora.</span></h1>
+            <p>Nos ocupamos del equipo, mantenimiento e insumos para que vos solo te concentres en trabajar.</p>
+            <div class="actions"><ButtonLink href="#contacto">Solicitar propuesta <ArrowRight /></ButtonLink>
+            <a class="watch" href="#equipos"><Play /> Ver equipos</a></div>
+          </div>
+        </Container>
+      </div>
     </div>
     <Container>
       <ul class="benefits">{benefits.map(([Icon,title,line])=><li><img width="40" height="40" class="service-icon" src={Icon} alt=""/><div><b>{title}</b><br/>{line}</div></li>)}</ul>
