@@ -1,10 +1,18 @@
 ---
-import { getImage } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
+import stage from '../../../assets/equipment/escenario.png';
+import printer from '../../../assets/equipment/im-c3000.jpg';
 import reference from '../../../assets/referencia.png';
-interface Props { view: 'hero' | 'front' | 'panel' | 'toner' | 'repair' | 'rent' }
+
+interface Props { view: 'hero' | 'front' | 'panel' | 'toner' | 'repair' | 'rent' | 'office' }
 const { view } = Astro.props;
-const image = await getImage({ src: reference, format: 'webp', quality: 94 });
+const hero = view === 'hero';
+const toner = view === 'toner' ? await getImage({ src: reference, format: 'webp', quality: 94 }) : null;
 ---
-<span class:list={['art', view]} aria-hidden="true">
-  <img src={image.src} alt="" width="864" height="1821" fetchpriority={view === 'hero' ? 'high' : 'auto'} loading={view === 'hero' ? 'eager' : 'lazy'} />
+<span class:list={['art', view]} aria-hidden={!hero}>
+  {hero && <Image src={stage} alt="" widths={[480, 768, 1080, 1448]} sizes="(max-width: 52rem) 100vw, 58vw" format="webp" quality={88} loading="eager" class="stage" />}
+  {toner ? <img src={toner.src} alt="" width="864" height="1821" loading="lazy" /> :
+    <img class="machine" src={printer.src} width={printer.width} height={printer.height}
+      alt={hero ? 'Multifuncional Ricoh IM C3000' : ''}
+      fetchpriority={hero ? 'high' : 'auto'} loading={hero ? 'eager' : 'lazy'} />}
 </span>

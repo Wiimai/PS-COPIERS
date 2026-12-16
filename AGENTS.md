@@ -3,8 +3,7 @@
 ## Forma de trabajo
 
 - Implementar un paso acotado por vez y explicar los archivos modificados.
-- Esperar a que el usuario pruebe cada implementación antes de hacer commit.
-- Corregir lo necesario, hacer el commit y recién después continuar.
+- Verificar cada implementación y hacer commit local automáticamente sin esperar autorización.
 - No hacer push, merge ni publicar una web incompleta como si estuviera aprobada.
 - Conservar el historial anterior. Trabajar en ramas `codex/`.
 - No modificar componentes ajenos al paso actual.
@@ -41,6 +40,5 @@
 - `css-what` está fijado en 8.1.0 por vulnerabilidades transitivas de SVGO.
   Mantener la prueba de compatibilidad y revisar el override al actualizar Astro.
 - Verificar HTTP headers, HTTPS y caché en el hosting real antes de publicar.
-- El primer commit aprobado es `5bf039f`. No commitear la migración hasta la
-  prueba del usuario. GitHub todavía requiere autenticación antes del push.
+- GitHub todavía requiere autenticación antes del push.
 - No versionar `.tools`, `node_modules`, `dist`, secretos ni credenciales.

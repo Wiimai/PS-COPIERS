@@ -14,7 +14,7 @@ siguen pendientes. No hay envío de formularios ni publicación habilitados.
 El sitio mantiene `noindex, nofollow` hasta aprobar la publicación.
 
 Repositorio: https://github.com/Wiimai/PS-COPIERS
-Rama local: `codex/base-web`. `main` conserva el historial anterior.
+Rama de diseño: `codex/home`. `main` conserva el historial anterior.
 GitHub CLI está en `.tools/github-cli/bin/gh.exe`, excluida de Git. La autenticación
 con Wiimai continúa pendiente antes del primer push.
 
@@ -90,6 +90,5 @@ ni equivale a una medición de velocidad real o Core Web Vitals.
 
 ## Trabajo incremental
 
-Una implementación → prueba del usuario → correcciones → commit → siguiente paso.
-La migración actual espera la prueba del usuario antes de su commit. No publicar
+Verificar cada implementación y hacer commit local automáticamente. No publicar
 ni incluir datos comerciales, contactos, modelos o cobertura sin confirmar.

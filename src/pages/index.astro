@@ -6,19 +6,26 @@ import Button from '../components/ui/Button.astro';
 import Proposal from '../components/home/Proposal.astro';
 import Art from '../components/home/EquipmentArt.astro';
 
-import { Printer, Wrench, Layers, Headphones, ChevronLeft, ChevronRight, Check, MapPin, Play, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight } from '@lucide/astro';
+import { ChevronLeft, ChevronRight, MapPin, Play, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight } from '@lucide/astro';
 import '../styles/home.css';
 
-const benefits = [[Printer,'Equipos','para tu empresa'],[Wrench,'Servicio técnico','y mantenimiento'],[Layers,'Insumos','para tus equipos'],[Headphones,'Asesoramiento','personalizado']] as const;
+import Printer from '../../assets/icons/Impresora.svg?url';
+import Wrench from '../../assets/icons/Herramientas.svg?url';
+import Layers from '../../assets/icons/Insumos.svg?url';
+import People from '../../assets/icons/Personas confianza.svg?url';
+import Quote from '../../assets/icons/Presupuesto.svg?url';
+import check from '../../assets/icons/Check-verde.svg?url';
+
+const benefits = [[Printer,'Equipos','para tu empresa'],[Wrench,'Servicio técnico','y mantenimiento'],[Layers,'Insumos','para tus equipos'],[People,'Asesoramiento','personalizado']] as const;
 const cards = [
   ['servicio-tecnico','Servicio técnico','Mantenimiento y reparación para que puedas seguir trabajando.',Wrench,'repair'],
   ['insumos','Insumos','Encontrá el insumo adecuado para tu equipo.',Layers,'toner'],
-  ['venta','Venta de equipos','Elegí según tu volumen de trabajo.',Printer,null],
+  ['venta','Venta de equipos','Elegí según tu volumen de trabajo.',Quote,null],
   ['alquiler','Alquiler de equipos','Equipá tu oficina sin afrontar el costo de compra.',Printer,'rent'],
 ] as const;
 const options = [
   ['Multifuncionales','Imprimir, copiar y digitalizar documentos en un mismo lugar.','front'],
-  ['Impresoras de oficina','Para empresas que necesitan imprimir documentos de uso diario.','hero'],
+  ['Impresoras de oficina','Para empresas que necesitan imprimir documentos de uso diario.','office'],
   ['Equipos compartidos','Para áreas que concentran el trabajo de varias personas.','panel'],
 ] as const;
 const sectors = [
@@ -41,12 +48,12 @@ const sectors = [
       </Container>
     </div>
     <Container>
-      <ul class="benefits">{benefits.map(([Icon,title,line])=><li><Icon/><div><b>{title}</b><br/>{line}</div></li>)}</ul>
+      <ul class="benefits">{benefits.map(([Icon,title,line])=><li><img width="40" height="40" class="service-icon" src={Icon} alt=""/><div><b>{title}</b><br/>{line}</div></li>)}</ul>
       <section class="tiles" id="servicios">
         <div class="title"><p class="eyebrow">Servicios</p><h2>Soluciones completas para tu negocio.</h2><a href="/servicios/">Conocé todos nuestros servicios <ArrowRight /></a></div>
         {cards.map(([id,title,summary,Icon,view])=>
           <a class={'tile '+id} href={'/servicios/#'+id}>
-            {view && <Art view={view}/>}<Icon/><h3>{title}</h3><p>{summary}</p><b>Más información <ArrowRight/></b>
+            {view && <Art view={view}/>}<img width="40" height="40" class="service-icon" src={Icon} alt="" loading="lazy"/><h3>{title}</h3><p>{summary}</p><b>Más información <ArrowRight/></b>
           </a>)}
       </section>
       <section class="split" id="equipos">
@@ -65,7 +72,7 @@ const sectors = [
           <Art view="panel"/>
           <div><h3>Comprar</h3><p>Inversión en el equipo</p><p>Gestión del mantenimiento</p><p>Planificación del recambio</p></div>
           <b>VS</b>
-          <div><h3>Alquilar con PS Copiers</h3>{['Evitá el costo de compra','Consultá por soporte técnico','Elegí según tu volumen de uso'].map(x=><p><Check/>{x}</p>)}</div>
+          <div><h3>Alquilar con PS Copiers</h3>{['Evitá el costo de compra','Consultá por soporte técnico','Elegí según tu volumen de uso'].map(x=><p><img class="tick" src={check} width="18" height="18" loading="lazy" alt=""/>{x}</p>)}</div>
         </div>
       </section>
     </Container>

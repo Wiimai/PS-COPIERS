@@ -22,16 +22,32 @@
 .pitch .button {padding:1rem 1.7rem}
 .watch {display:flex;gap:.75rem;align-items:center;font-size:.9rem}
 .watch svg {border:1px solid var(--brand-primary);border-radius:50%;width:2rem;height:2rem;padding:.5rem;fill:var(--accent);color:var(--accent)}
-/* Ventanas sobre la referencia hasta recibir los archivos de producto. */
-.art {position:absolute;overflow:hidden;display:block;pointer-events:none}
+/* La foto y el escenario se escalan juntos, conservando sus proporciones. */
+.art {position:absolute;display:block;overflow:hidden;pointer-events:none}
 .art img {position:absolute;max-width:none;height:auto;left:0;top:0}
-.art.hero {aspect-ratio:474/367}
-.hero img {width:182.28%;transform:translate(-45.14%,-2.91%)}
-.lead .hero {width:65%;right:-10%;bottom:1.5%;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 95%,transparent),linear-gradient(transparent,#000 10%);mask-composite:intersect}
+.art.hero {aspect-ratio:4/3}
+.lead .hero {
+  width:69%;right:-12%;bottom:0;
+  mask-image:linear-gradient(90deg,transparent,black 15%,black 96%,transparent),linear-gradient(transparent,black 4%,black 93%,transparent);
+  mask-composite:intersect;
+}
+.hero .stage {width:100%}
+.hero::after {
+  content:'';position:absolute;left:28%;bottom:7%;width:56%;height:12%;
+  background:radial-gradient(ellipse,#18053699,transparent 68%);transform:rotate(7deg);
+}
+.art .machine {
+  width:100%;z-index:1;
+  /* Contorno en porcentajes del JPG original de 504 × 504. */
+  clip-path:polygon(5.5% 29%,13% 23%,24.8% 18%,30.7% 20.7%,31% 19.7%,36% 18.2%,39.5% 18.8%,40.5% 13.3%,47% 9.5%,52.5% 7.2%,57% 7%,72% 8.2%,82% 10%,84.7% 11.5%,86% 11.5%,87% 20%,85% 76.9%,81% 81%,83% 85%,82% 87%,77% 87%,78% 91%,76% 92%,70% 91%,68% 94.6%,65% 94.5%,64% 92.5%,58.5% 91.5%,58% 93%,55% 92.6%,54.8% 91%,42% 88%,41% 89.5%,38.6% 89%,38% 87%,24% 83%,22% 83%,21% 82%,17.8% 81%,17.2% 67%,15.8% 67%,15.5% 65%,17.2% 64%,17% 62%,14.3% 59%,17% 57.5%,16.3% 42%,13.5% 40%,10.5% 34%);
+}
+.hero .machine {width:62%;left:24%;top:12%;filter:contrast(1.06)}
+.service-icon {width:2.6rem;height:auto;flex:none}
+.tick {vertical-align:middle;margin-right:.5rem}
 .benefits {position:relative;display:grid;grid-template-columns:repeat(4,1fr);background:white;border-radius:.85rem;box-shadow:0 8px 32px #1200370c;transform:translateY(-30%);min-height:7rem;align-items:center}
 .benefits li {display:flex;align-items:center;justify-content:center;gap:1rem;font-size:.9rem;line-height:1.5;padding:.2rem .5rem}
 .benefits li+li {border-left:1px solid var(--line)}
-.benefits svg,.tile>svg,summary svg {color:var(--accent);width:2.3rem;height:2.3rem;flex:none;stroke-width:1.5}
+summary svg {color:var(--accent);width:2.3rem;height:2.3rem;flex:none;stroke-width:1.5}
 .tiles,.split {display:grid;grid-template-columns:26fr 33fr 37fr;gap:.8rem;margin-block:3rem}
 .title {padding:1.25rem 1.6rem 1rem 0}
 .title a,.slider article button,.coverage button {display:inline-block;color:var(--violet);font-size:.88rem;margin-top:1.6rem}
@@ -44,9 +60,9 @@
 .tile:hover b {text-decoration:underline}
 .tile .art,.compare .art {right:0;bottom:0;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 40%)}
 .servicio-tecnico {background:linear-gradient(110deg,#120037,#393259);color:white}
-.servicio-tecnico>svg,.alquiler>svg {color:var(--brand-primary)}
+.servicio-tecnico .service-icon,.alquiler .service-icon {filter:brightness(0) invert(1)}
 .repair {width:49%;aspect-ratio:115/158;opacity:.65}
-.repair img {width:751.3%;transform:translate(-46.18%,-33.45%)}
+.repair .machine {width:175%;top:15%;left:-22%;opacity:.55}
 .toner {width:47%;aspect-ratio:127/157}
 .toner img {width:680.32%;transform:translate(-77.55%,-33.5%)}
 .venta {background:linear-gradient(120deg,white,var(--paper))}
@@ -54,7 +70,7 @@
 .alquiler {grid-column:span 2;background:linear-gradient(110deg,var(--accent),var(--brand-dark) 60%,var(--brand-primary));color:white}
 .alquiler p {max-width:42%}
 .rent {width:58%;aspect-ratio:300/149}
-.rent img {width:288%;transform:translate(-57.64%,-42.61%)}
+.rent .machine {width:85%;left:19%;top:1%}
 .split {grid-template-columns:26fr 71fr;align-items:center}
 .slider {overflow:visible;padding-inline:7%}
 .slider article:not([hidden]) {display:grid;grid-template-columns:44% 56%;align-items:center;min-height:16rem}
@@ -63,12 +79,11 @@
 .slider h3 {font-size:1.6rem;margin:.55rem 0}
 .slider article button {margin-top:.7rem}
 .photo {position:relative;align-self:stretch;overflow:hidden}
-.photo .art {bottom:0;left:50%;transform:translateX(-50%);mix-blend-mode:multiply}
-.front {width:95%;aspect-ratio:163/139}
-.front img {width:530.06%;transform:translate(-41.65%,-52.56%)}
-.photo .hero {width:105%;mask-image:linear-gradient(90deg,transparent,black 13%,black 87%,transparent)}
-.panel {width:100%;aspect-ratio:149/145}
-.panel img {width:579.87%;transform:translate(-75%,-61.7%)}
+.photo .art {bottom:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:1}
+.front .machine {width:104%}
+.office .machine {width:145%;left:-17%}
+.panel {width:100%;aspect-ratio:1}
+.panel .machine {width:295%;left:-98%;top:-40%}
 .home .slider button[data-step] {position:absolute;top:50%;transform:translateY(-50%);background:var(--accent);color:white;border-radius:50%;width:2.4rem;height:2.4rem;display:grid;place-items:center;z-index:1}
 .home [data-step] svg {margin:0}
 [data-step="-1"] {left:2%}
@@ -84,7 +99,7 @@
 .compare div:last-child {padding-left:2.8rem}
 .compare b {position:absolute;left:38%;top:50%;transform:translate(-50%,-50%);background:white;border:1px solid var(--line);padding:.7rem;border-radius:50%}
 .compare p {font-size:.88rem;margin-top:.8rem}
-.compare svg {color:var(--violet);margin-right:.3rem}
+
 .process {background:linear-gradient(110deg,#090623,var(--brand-dark));color:white;padding:2rem 0}
 .process .split {margin-block:0}
 .process .eyebrow {color:var(--brand-primary)}
@@ -133,7 +148,7 @@ dialog [hidden] {display:none}
   .home .eyebrow {margin-bottom:.8rem}
   .process .title {text-align:center}
   .process h2 {margin:auto}
-  .photo .front,.photo .panel {width:min(95%,18rem)}
+  .photo .art {max-width:100%}
   .process ol {margin-top:1rem}
 }
 @media(max-width:52rem){
@@ -148,7 +163,7 @@ dialog [hidden] {display:none}
   .benefits {grid-template-columns:1fr 1fr;gap:1rem 0;padding:1rem .5rem}
   .benefits li {justify-content:start;padding:0 .6rem;font-size:.78rem}
   .benefits li:nth-child(3) {border:0}
-  .benefits svg {width:1.55rem;height:1.55rem}
+  .benefits .service-icon {width:1.55rem;height:1.55rem}
   .tiles,.split {margin-block:2.5rem}
   .slider article>div+div {padding:1rem}
   .process ol {grid-template-columns:1fr 1fr;gap:1.5rem 0}
