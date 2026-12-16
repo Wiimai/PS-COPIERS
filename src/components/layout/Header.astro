@@ -1,0 +1,88 @@
+---
+import Container from '../ui/Container.astro';
+import Button from '../ui/Button.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
+import Logo from '../brand/Logo.astro';
+import { navigation } from '../../data/site';
+---
+<header class="site-header" data-site-header transition:persist="site-header">
+  <Container class="header-inner">
+    <Logo />
+    <Button variant="secondary" class="menu-toggle" aria-expanded="false" aria-controls="primary-nav" data-menu-button>
+      Menú
+    </Button>
+    <nav id="primary-nav" aria-label="Navegación principal">
+      {navigation.map(({ href, label }) => (
+        <a href={href} data-nav-link aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <ButtonLink class="nav-cta" href="/#contacto">Solicitar propuesta</ButtonLink>
+  </Container>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-button]');
+
+  if (header && toggle) {
+    header.dataset.enhanced = 'true';
+
+    const closeMenu = () => {
+      header.removeAttribute('data-menu-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      header.toggleAttribute('data-menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    header.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && header.hasAttribute('data-menu-open')) {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+
+    const syncNavigation = () => {
+      closeMenu();
+      header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
+        if (link.pathname === location.pathname && link.hash === (location.hash || '#inicio')) {
+          link.setAttribute('aria-current', 'page');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+
+    document.addEventListener('astro:page-load', syncNavigation);
+    header.addEventListener('click', e => {
+      if (e.target instanceof Element && e.target.closest('a')) closeMenu();
+    });
+    let last = scrollY;
+    const scrollHeader = () => {
+      const y = Math.max(0, scrollY);
+      header.classList.toggle('floating', y > 70);
+      if (Math.abs(y-last) > 4 || y < 80) {
+        header.classList.toggle('away', y > 100 && y > last && !header.hasAttribute('data-menu-open'));
+        last = y;
+      }
+      if (location.pathname === '/') {
+        const links = [...header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+        const active = links.filter(link => (document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top ?? Infinity) <= 130)
+          .sort((a,b) => document.getElementById(b.hash.slice(1))!.offsetTop - document.getElementById(a.hash.slice(1))!.offsetTop)[0];
+        for (const link of links) {
+          if (link === active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
+    };
+    window.addEventListener('scroll', scrollHeader, { passive: true });
+    document.addEventListener('astro:page-load', scrollHeader);
+    window.matchMedia('(max-width: 68rem)').addEventListener('change', closeMenu);
+    syncNavigation();
+  }
+</script>

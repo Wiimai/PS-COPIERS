@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/ui/Container.astro';
+import ButtonLink from '../components/ui/ButtonLink.astro';
+import Button from '../components/ui/Button.astro';
+import Proposal from '../components/home/Proposal.astro';
+import Art from '../components/home/EquipmentArt.astro';
+
+import { Printer, Wrench, Layers, Headphones, ChevronLeft, ChevronRight, Check, MapPin, Play, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight } from '@lucide/astro';
+import '../styles/home.css';
+
+const benefits = [[Printer,'Equipos','para tu empresa'],[Wrench,'Servicio técnico','y mantenimiento'],[Layers,'Insumos','para tus equipos'],[Headphones,'Asesoramiento','personalizado']] as const;
+const cards = [
+  ['servicio-tecnico','Servicio técnico','Mantenimiento y reparación para que puedas seguir trabajando.',Wrench,'repair'],
+  ['insumos','Insumos','Encontrá el insumo adecuado para tu equipo.',Layers,'toner'],
+  ['venta','Venta de equipos','Elegí según tu volumen de trabajo.',Printer,null],
+  ['alquiler','Alquiler de equipos','Equipá tu oficina sin afrontar el costo de compra.',Printer,'rent'],
+] as const;
+const options = [
+  ['Multifuncionales','Imprimir, copiar y digitalizar documentos en un mismo lugar.','front'],
+  ['Impresoras de oficina','Para empresas que necesitan imprimir documentos de uso diario.','hero'],
+  ['Equipos compartidos','Para áreas que concentran el trabajo de varias personas.','panel'],
+] as const;
+const sectors = [
+  [Building,'Oficinas y empresas','Si varias áreas comparten equipos, conviene evaluar los picos de uso, la ubicación y el volumen mensual.'],
+  [BriefcaseBusiness,'Estudios profesionales','Para contratos, expedientes y presentaciones, considerá el formato de papel y la frecuencia de digitalización.'],
+  [GraduationCap,'Instituciones educativas','La impresión de material de estudio y evaluaciones puede variar durante el año. Revisá los períodos de mayor demanda.'],
+] as const;
+---
+<BaseLayout title="PS Copiers | Soluciones de impresión para empresas">
+  <div class="home" id="inicio">
+    <div class="lead">
+      <Container>
+        <Art view="hero" />
+        <div class="pitch">
+          <h1>Tu empresa nunca<br/> debería detenerse<br/> por una <span>impresora.</span></h1>
+          <p>Nos ocupamos del equipo, mantenimiento e insumos para que vos solo te concentres en trabajar.</p>
+          <div class="actions"><ButtonLink href="#contacto">Solicitar propuesta <ArrowRight /></ButtonLink>
+          <a class="watch" href="#equipos"><Play /> Ver equipos</a></div>
+        </div>
+      </Container>
+    </div>
+    <Container>
+      <ul class="benefits">{benefits.map(([Icon,title,line])=><li><Icon/><div><b>{title}</b><br/>{line}</div></li>)}</ul>
+      <section class="tiles" id="servicios">
+        <div class="title"><p class="eyebrow">Servicios</p><h2>Soluciones completas para tu negocio.</h2><a href="/servicios/">Conocé todos nuestros servicios <ArrowRight /></a></div>
+        {cards.map(([id,title,summary,Icon,view])=>
+          <a class={'tile '+id} href={'/servicios/#'+id}>
+            {view && <Art view={view}/>}<Icon/><h3>{title}</h3><p>{summary}</p><b>Más información <ArrowRight/></b>
+          </a>)}
+      </section>
+      <section class="split" id="equipos">
+        <div class="title"><p class="eyebrow">Equipos Ricoh</p><h2>Tecnología que se adapta a tu forma de trabajar.</h2><a href="#contacto">Consultar por un equipo <ArrowRight/></a></div>
+        <div class="slider" aria-label="Necesidades de impresión" role="region">
+          <button aria-label="Anterior" data-step="-1"><ChevronLeft/></button>
+          <div aria-live="polite">{options.map(([title,copy,view],i)=>
+            <article hidden={i!==0}><div class="photo"><Art view={view}/></div><div><small>Ricoh</small><h3>{title}</h3><p>{copy}</p><button data-proposal="Asesoramiento general">Pedir asesoramiento <ArrowRight/></button></div></article>)}</div>
+          <button aria-label="Siguiente" data-step="1"><ChevronRight/></button>
+          <div class="dots">{options.map(([title],i)=><button aria-label={title} aria-pressed={i===0} data-index={i}></button>)}</div>
+        </div>
+      </section>
+      <section class="split" id="alquiler">
+        <div class="title"><p class="eyebrow">Por qué alquilar</p><h2>Más opciones.<br/>Menos preocupaciones.</h2></div>
+        <div class="compare">
+          <Art view="panel"/>
+          <div><h3>Comprar</h3><p>Inversión en el equipo</p><p>Gestión del mantenimiento</p><p>Planificación del recambio</p></div>
+          <b>VS</b>
+          <div><h3>Alquilar con PS Copiers</h3>{['Evitá el costo de compra','Consultá por soporte técnico','Elegí según tu volumen de uso'].map(x=><p><Check/>{x}</p>)}</div>
+        </div>
+      </section>
+    </Container>
+    <section class="process"><Container class="split">
+      <div class="title"><p class="eyebrow">Tu propuesta</p><h2>¿Por dónde empezamos?</h2></div>
+      <ol>{[['Necesidad','¿Qué querés resolver?'],['Volumen','¿Cuánto imprimís por mes?'],['Equipos','¿Qué usás hoy?'],['Ubicación','¿En qué localidad trabajás?']].map(([name,copy],i)=><li><b>{i+1}</b><strong>{name}</strong>{copy}</li>)}</ol>
+    </Container></section>
+    <Container>
+      <section class="split" id="cobertura">
+        <div class="title"><p class="eyebrow">Cobertura</p><h2>¿Dónde necesitás el servicio?</h2></div>
+        <div class="coverage"><div class="map"><MapPin/></div><div><h3>Consultá por tu zona</h3><p>Indicá tu localidad y el servicio que necesitás para evaluar la cobertura.</p><button data-proposal="Cobertura">Consultar cobertura <ArrowRight/></button></div></div>
+      </section>
+      <section class="split" id="sectores">
+        <div class="title"><p class="eyebrow">Sectores</p><h2>Cada actividad imprime distinto.</h2></div>
+        <div>{sectors.map(([Icon,name,copy])=><details><summary><Icon/>{name}<Plus/></summary><p>{copy}</p></details>)}</div>
+      </section>
+    </Container>
+    <section id="contacto"><Container><h2>¿Listo para olvidarte de los problemas de impresión?</h2><Button data-proposal="Asesoramiento general">Solicitar propuesta <ArrowRight/></Button></Container></section>
+    <Proposal/>
+  </div>
+</BaseLayout>
+<script>
+  document.addEventListener('click', e => {
+    const button = e.target instanceof Element && e.target.closest<HTMLButtonElement>('.slider button');
+    if (!button || button.hasAttribute('data-proposal')) return;
+    const slider = button.closest('.slider')!;
+    const slides = [...slider.querySelectorAll('article')];
+    const current = slides.findIndex(item => !item.hidden);
+    const next = button.dataset.index !== undefined ? Number(button.dataset.index) :
+      (current + Number(button.dataset.step) + slides.length) % slides.length;
+    slides.forEach((item,i) => item.hidden = i !== next);
+    slider.querySelectorAll('.dots button').forEach((dot,i) => dot.setAttribute('aria-pressed', String(i === next)));
+  });
+</script>

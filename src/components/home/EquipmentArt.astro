@@ -1,0 +1,10 @@
+---
+import { getImage } from 'astro:assets';
+import reference from '../../../assets/referencia.png';
+interface Props { view: 'hero' | 'front' | 'panel' | 'toner' | 'repair' | 'rent' }
+const { view } = Astro.props;
+const image = await getImage({ src: reference, format: 'webp', quality: 94 });
+---
+<span class:list={['art', view]} aria-hidden="true">
+  <img src={image.src} alt="" width="864" height="1821" fetchpriority={view === 'hero' ? 'high' : 'auto'} loading={view === 'hero' ? 'eager' : 'lazy'} />
+</span>

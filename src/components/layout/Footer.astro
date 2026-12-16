@@ -1,0 +1,13 @@
+---
+import Container from '../ui/Container.astro';
+import Logo from '../brand/Logo.astro';
+import { navigation, services } from '../../data/site';
+---
+<footer class="site-footer" transition:persist="site-footer">
+  <Container class="foot">
+    <div><Logo /><p>Soluciones de impresión<br />para empresas.</p></div>
+    <div><strong>Navegación</strong>{navigation.slice(0,4).map(n=><a href={n.href}>{n.label}</a>)}</div>
+    <div><strong>Servicios</strong>{services.map(s=><a href={'/servicios/#'+s.id}>{s.title}</a>)}</div>
+    <div><strong>PS Copiers</strong>{navigation.slice(4).map(n=><a href={n.href}>{n.label}</a>)}</div>
+  </Container>
+</footer>

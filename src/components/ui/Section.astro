@@ -1,0 +1,15 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  eyebrow?: string;
+  class?: string;
+}
+
+const { id, title, eyebrow, class: className } = Astro.props;
+---
+<section id={id} aria-labelledby={`${id}-title`} class:list={['section', className]}>
+  {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+  <h2 id={`${id}-title`}>{title}</h2>
+  <slot />
+</section>

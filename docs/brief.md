@@ -62,7 +62,7 @@ consultora informática ni limitarla a reparaciones.
 
 ## Archivos de referencia
 
-Los SVG de `public/brand/` son copias sin modificaciones de los originales recibidos.
+Los SVG de `assets/brand/originals/` son copias sin modificaciones de los originales recibidos.
 La imagen de composición está en la carpeta Downloads del usuario y no se sirve
 como parte de la web. Contiene datos no confirmados que no deben copiarse.
 
@@ -70,4 +70,6 @@ como parte de la web. Contiene datos no confirmados que no deben copiarse.
 
 Repositorio existente: `https://github.com/Wiimai/PS-COPIERS`.
 La versión previa se conserva en `main`. La preparación inicial usa `codex/base-web`.
-Esta etapa prepara el entorno; no supone aprobar el diseño definitivo ni publicar.
+La base inicial se aprobó y se guardó en `5bf039f`. A pedido del usuario, la siguiente
+implementación migra a Astro + TypeScript y agrega componentes y navegación fluida.
+El diseño definitivo y la publicación siguen pendientes; ver `docs/architecture.md`.

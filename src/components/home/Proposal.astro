@@ -1,0 +1,52 @@
+---
+import Button from '../ui/Button.astro';
+import { services } from '../../data/site';
+import { X } from '@lucide/astro';
+---
+<dialog aria-labelledby="proposal-title" id="propuesta">
+  <button class="close" aria-label="Cerrar" type="button"><X /></button>
+  <h2 id="proposal-title">Prepará tu consulta</h2>
+  <p>Podés copiar el texto para compartirlo con PS Copiers. Esta página todavía no envía solicitudes.</p>
+  <label>Me interesa
+    <select>{services.map(s => <option>{s.title}</option>)}<option>Cobertura</option><option>Asesoramiento general</option></select>
+  </label>
+  <label>Localidad <input maxlength="100" placeholder="¿Dónde usás los equipos?" /></label>
+  <label>Necesidades de tu empresa
+    <textarea rows="3" maxlength="1200" placeholder="Cantidad de equipos, tipo de documentos o volumen mensual"></textarea>
+  </label>
+  <Button class="copy">Copiar consulta</Button>
+  <p role="status"></p>
+  <textarea hidden readonly aria-label="Consulta para copiar"></textarea>
+</dialog>
+<script>
+  document.addEventListener('click', async (event) => {
+    const trigger = event.target instanceof Element && event.target.closest('button');
+    const modal = document.querySelector<HTMLDialogElement>('#propuesta');
+    if (!trigger || !modal) return;
+    const status = modal.querySelector<HTMLElement>('[role=status]')!;
+    const output = modal.querySelector<HTMLTextAreaElement>('[readonly]')!;
+    if (trigger.hasAttribute('data-proposal')) {
+      const value = trigger.dataset.proposal;
+      if (value) modal.querySelector('select')!.value = value;
+      status.textContent = '';
+      output.hidden = true;
+      modal.showModal();
+    }
+    if (trigger.matches('.close')) modal.close();
+    if (trigger.matches('.copy')) {
+      const town = modal.querySelector('input')!.value.trim();
+      const note = modal.querySelector('textarea')!.value.trim();
+      const text = ['Hola, PS Copiers. Quisiera una propuesta para mi empresa.',
+        'Consulta: ' + modal.querySelector('select')!.value, town && 'Localidad: ' + town, note].filter(Boolean).join('\n');
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = 'Consulta copiada. Podés pegarla en tu mensaje.';
+      } catch {
+        output.hidden = false;
+        output.value = text;
+        output.select();
+        status.textContent = 'Seleccioná y copiá el texto de abajo.';
+      }
+    }
+  });
+</script>
