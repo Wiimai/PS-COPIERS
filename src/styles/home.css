@@ -46,7 +46,7 @@
 .art img {position:absolute;max-width:none;height:auto;left:0;top:0}
 .art.hero {aspect-ratio:1323/1189;isolation:isolate}
 .lead .hero {
-  width:min(64%,102dvh);right:-10%;bottom:0;
+  width:min(64%,102dvh);right:-10%;bottom:0;overflow:visible;
 }
 /* Fundir solo el escenario para mantener nítida la impresora. */
 .hero .stage {
@@ -66,7 +66,7 @@
   background:radial-gradient(ellipse,#ffffff88,transparent 66%);
 }
 .hero .stage .halo {position:absolute;inset:0;width:100%;height:100%}
-.hero .stage .platform {top:58.5%;width:100%}
+.hero .platform {top:51%;left:-16%;width:145%}
 @media (prefers-reduced-motion:no-preference) {
   .hero .stage::before {animation:ps-luz 12s ease-in-out infinite alternate}
   .halo .orbita {transform-origin:500px 521px;animation:ps-giro 16s linear infinite}
@@ -200,6 +200,7 @@ dialog [hidden] {display:none}
   .pitch .button {padding:.8rem 1rem;width:auto;font-size:.85rem;gap:.35rem}
   .watch {gap:.4rem;font-size:.85rem}
   .lead .hero {right:auto;left:50%;transform:translateX(-50%);height:min(100%,97vw,29rem);width:auto}
+  .hero .platform {top:52%;left:-16%;width:132%}
   .benefits {grid-template-columns:1fr 1fr;gap:1rem 0;padding:1rem .5rem}
   .benefits li {justify-content:start;padding:0 .6rem;font-size:.78rem}
   .benefits li:nth-child(3) {border:0}
