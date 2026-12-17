@@ -16,13 +16,15 @@
   --overlap:3.5rem;
   display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
   padding-bottom:1rem;
+  background:
+    radial-gradient(ellipse 55% 37% at 85% 63%,#b88af567,transparent),
+    radial-gradient(ellipse 62% 88% at 83% 12%,#b88af54d,transparent),
+    linear-gradient(to bottom,#eeedf7,white 68%,#fafafe);
 }
 .lead-track .benefits-wrap {margin-top:calc(-1 * var(--overlap))}
 .scene {display:contents}
 .lead {
   display:flex;flex:1;overflow:clip;
-  background:linear-gradient(90deg,transparent 42%,#b88af54d 78%,#b88af53d),
-    linear-gradient(145deg,#eeedf7,white 60%,#e2dcf8);
 }
 .lead .container {position:relative;display:flex;align-items:center;padding-top:4rem}
 .pitch {z-index:1;width:52%;padding-block:5rem 6rem}
@@ -36,13 +38,18 @@
 /* La foto y el escenario se escalan juntos, conservando sus proporciones. */
 .art {position:absolute;display:block;overflow:hidden;pointer-events:none}
 .art img {position:absolute;max-width:none;height:auto;left:0;top:0}
-.art.hero {aspect-ratio:1323/1189}
+.art.hero {aspect-ratio:1323/1189;isolation:isolate}
 .lead .hero {
   width:min(64%,102dvh);right:-10%;bottom:0;
-  mask-image:linear-gradient(90deg,transparent,black 10%,black 98%,transparent),linear-gradient(transparent,black 6%);
+}
+/* Fundir solo el escenario para mantener nítida la impresora. */
+.hero .stage {
+  width:100%;
+  mask-image:
+    linear-gradient(90deg,transparent,#0003 4%,#000c 12%,black 18%,black 86%,#000c 94%,transparent),
+    linear-gradient(transparent,#0008 5%,black 14%,black 84%,#000c 89%,#0003 96%,transparent);
   mask-composite:intersect;
 }
-.hero .stage {width:100%}
 .hero::after {
   content:'';position:absolute;left:21%;bottom:1%;width:57%;height:14%;
   background:radial-gradient(ellipse,#18053699,transparent 68%);transform:rotate(7deg);
@@ -54,7 +61,7 @@
 }
 /* El recorte sigue la base del equipo por encima de las ruedas. */
 .hero .hero-printer {
-  width:64%;left:18%;top:-3%;z-index:1;
+  width:64%;left:18%;top:-1%;z-index:1;
   clip-path:polygon(0 0,100% 0,100% 69%,70% 79.3%,67% 79.5%,4% 74.9%,0 74%);
 }
 .service-icon {width:2.6rem;height:auto;flex:none}

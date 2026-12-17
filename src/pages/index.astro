@@ -13,10 +13,16 @@ import Printer from '../../assets/icons/Impresora.svg?url';
 import Wrench from '../../assets/icons/Herramientas.svg?url';
 import Layers from '../../assets/icons/Insumos.svg?url';
 import People from '../../assets/icons/Personas confianza.svg?url';
+import Experience from '../../assets/icons/Certificado de experiencia.svg?url';
 import Quote from '../../assets/icons/Presupuesto.svg?url';
 import check from '../../assets/icons/Check-verde.svg?url';
 
-const benefits = [[Printer,'Equipos','para tu empresa'],[Wrench,'Servicio técnico','y mantenimiento'],[Layers,'Insumos','para tus equipos'],[People,'Asesoramiento','personalizado']] as const;
+const benefits = [
+  [Experience,'Más de 40 años','de experiencia'],
+  [Wrench,'Servicio técnico','y mantenimiento'],
+  [People,'+100 empresas','nos eligen'],
+  [Quote,'Asesoramiento','personalizado'],
+] as const;
 const cards = [
   ['servicio-tecnico','Servicio técnico','Mantenimiento y reparación para que puedas seguir trabajando.',Wrench,'repair'],
   ['insumos','Insumos','Encontrá el insumo adecuado para tu equipo.',Layers,'toner'],
