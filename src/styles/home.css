@@ -41,18 +41,17 @@
 .hero .stage {width:100%}
 .hero::after {
   content:'';position:absolute;left:21%;bottom:4%;width:57%;height:14%;
-  background:radial-gradient(ellipse,#18053699,transparent 68%);transform:rotate(-7deg);
+  background:radial-gradient(ellipse,#18053699,transparent 68%);transform:rotate(7deg);
 }
 .art .machine {
   width:100%;z-index:1;
   /* Contorno en porcentajes del JPG original de 504 × 504. */
   clip-path:polygon(5.5% 29%,13% 23%,24.8% 18%,30.7% 20.7%,31% 19.7%,36% 18.2%,39.5% 18.8%,40.5% 13.3%,47% 9.5%,52.5% 7.2%,57% 7%,72% 8.2%,82% 10%,84.7% 11.5%,86% 11.5%,87% 20%,85% 76.9%,81% 81%,83% 85%,82% 87%,77% 87%,78% 91%,76% 92%,70% 91%,68% 94.6%,65% 94.5%,64% 92.5%,58.5% 91.5%,58% 93%,55% 92.6%,54.8% 91%,42% 88%,41% 89.5%,38.6% 89%,38% 87%,24% 83%,22% 83%,21% 82%,17.8% 81%,17.2% 67%,15.8% 67%,15.5% 65%,17.2% 64%,17% 62%,14.3% 59%,17% 57.5%,16.3% 42%,13.5% 40%,10.5% 34%);
 }
-/* El original está espejado. El recorte sigue la base por encima de las ruedas. */
+/* El recorte sigue la base del equipo por encima de las ruedas. */
 .hero .hero-printer {
-  width:52%;left:24%;top:2%;z-index:1;
-  transform:scaleX(-1);
-  clip-path:polygon(0 0,100% 0,100% 68%,70% 90%,10% 84.8%,0 84%);
+  width:64%;left:18%;top:-6.5%;z-index:1;
+  clip-path:polygon(0 0,100% 0,100% 69%,70% 79.3%,67% 79.5%,4% 74.9%,0 74%);
 }
 .service-icon {width:2.6rem;height:auto;flex:none}
 .tick {vertical-align:middle;margin-right:.5rem}

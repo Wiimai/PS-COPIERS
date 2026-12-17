@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import stage from '../../../assets/equipment/aureola.png';
-import heroPrinter from '../../../assets/equipment/multifuncional-home.png';
+import heroPrinter from '../../../assets/equipment/ricoh-home.png';
 import printer from '../../../assets/equipment/im-c3000.jpg';
 import reference from '../../../assets/referencia.png';
 
@@ -16,7 +16,7 @@ const toner = view === 'toner' ? await getImage({ src: reference, format: 'webp'
       <Image src={stage} alt="" widths={[480, 768, 1080, 1323]}
         sizes="(max-width: 52rem) 108vw, 55vw" format="webp" quality={88} loading="eager" class="stage" />
       <Image src={heroPrinter} alt="Multifuncional Ricoh" widths={[320, 480, 640, 960, 1440]}
-        sizes="(max-width: 52rem) 65vw, 33vw" format="webp" quality={90}
+        sizes="(max-width: 52rem) 70vw, 35vw" format="webp" quality={90}
         fetchpriority="high" loading="eager" class="hero-printer" />
     </>
   ) : toner ? (
