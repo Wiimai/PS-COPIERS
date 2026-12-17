@@ -6,7 +6,7 @@ import heroPrinter from '../../../assets/equipment/ricoh-home.png';
 import printer from '../../../assets/equipment/im-c3000.jpg';
 import reference from '../../../assets/referencia.png';
 
-interface Props { view: 'hero' | 'front' | 'panel' | 'toner' | 'repair' | 'rent' | 'office' }
+interface Props { view: 'hero' | 'panel' | 'toner' | 'repair' | 'rent' }
 const { view } = Astro.props;
 const hero = view === 'hero';
 const toner = view === 'toner' ? await getImage({ src: reference, format: 'webp', quality: 94 }) : null;

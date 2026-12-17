@@ -7,6 +7,7 @@ import { X } from '@lucide/astro';
   <button class="close" aria-label="Cerrar" type="button"><X /></button>
   <h2 id="proposal-title">Prepará tu consulta</h2>
   <p>Podés copiar el texto para compartirlo con PS Copiers. Esta página todavía no envía solicitudes.</p>
+  <p data-model hidden></p>
   <label>Me interesa
     <select>{services.map(s => <option>{s.title}</option>)}<option>Cobertura</option><option>Asesoramiento general</option></select>
   </label>
@@ -25,11 +26,14 @@ import { X } from '@lucide/astro';
     if (!trigger || !modal) return;
     const status = modal.querySelector<HTMLElement>('[role=status]')!;
     const output = modal.querySelector<HTMLTextAreaElement>('[readonly]')!;
+    const model = modal.querySelector<HTMLElement>("[data-model]")!;
     if (trigger.hasAttribute('data-proposal')) {
       const value = trigger.dataset.proposal;
       if (value) modal.querySelector('select')!.value = value;
       status.textContent = '';
       output.hidden = true;
+      model.textContent = trigger.dataset.model ? 'Quisiera consultar disponibilidad y configuración de la Ricoh ' + trigger.dataset.model + '.' : '';
+      model.hidden = !model.textContent;
       modal.showModal();
     }
     if (trigger.matches('.close')) modal.close();
@@ -37,7 +41,7 @@ import { X } from '@lucide/astro';
       const town = modal.querySelector('input')!.value.trim();
       const note = modal.querySelector('textarea')!.value.trim();
       const text = ['Hola, PS Copiers. Quisiera una propuesta para mi empresa.',
-        'Consulta: ' + modal.querySelector('select')!.value, town && 'Localidad: ' + town, note].filter(Boolean).join('\n');
+        model.textContent, 'Consulta: ' + modal.querySelector('select')!.value, town && 'Localidad: ' + town, note].filter(Boolean).join('\n');
       try {
         await navigator.clipboard.writeText(text);
         status.textContent = 'Consulta copiada. Podés pegarla en tu mensaje.';

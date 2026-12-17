@@ -92,9 +92,9 @@
 summary svg {color:var(--accent);width:2.3rem;height:2.3rem;flex:none;stroke-width:1.5}
 .tiles,.split {display:grid;grid-template-columns:26fr 33fr 37fr;gap:.8rem;margin-block:3rem}
 .title {padding:1.25rem 1.6rem 1rem 0}
-.title a,.slider article button,.coverage button {display:inline-block;color:var(--violet);font-size:.88rem;margin-top:1.6rem}
+.title a,.coverage button {display:inline-block;color:var(--violet);font-size:.88rem;margin-top:1.6rem}
 .title a:hover,.home :where(button:not(.button)):hover {text-decoration:underline}
-.tile,.slider,.compare,.coverage {position:relative;border-radius:.85rem;background:var(--paper);overflow:hidden}
+.tile,.compare,.coverage {position:relative;border-radius:.85rem;background:var(--paper);overflow:hidden}
 .tile {display:flex;flex-direction:column;align-items:start;padding:clamp(1.25rem,2vw,2rem);min-height:15rem;isolation:isolate;border:1px solid var(--line)}
 .tile h3 {margin:1rem 0 .8rem}
 .tile p {max-width:60%;font-weight:400;font-size:.94rem}
@@ -114,26 +114,8 @@ summary svg {color:var(--accent);width:2.3rem;height:2.3rem;flex:none;stroke-wid
 .rent {width:58%;aspect-ratio:300/149}
 .rent .machine {width:85%;left:19%;top:1%}
 .split {grid-template-columns:26fr 71fr;align-items:center}
-.slider {overflow:visible;padding-inline:7%}
-.slider article:not([hidden]) {display:grid;grid-template-columns:44% 56%;align-items:center;min-height:16rem}
-.slider article>div+div {border-left:1px solid #d5d2e2;padding:0 1.6rem}
-.slider small {letter-spacing:.18em;font-weight:600;text-transform:uppercase}
-.slider h3 {font-size:1.6rem;margin:.55rem 0}
-.slider article button {margin-top:.7rem}
-.photo {position:relative;align-self:stretch;overflow:hidden}
-.photo .art {bottom:0;left:50%;transform:translateX(-50%);height:100%;aspect-ratio:1}
-.front .machine {width:104%}
-.office .machine {width:145%;left:-17%}
 .panel {width:100%;aspect-ratio:1}
 .panel .machine {width:295%;left:-98%;top:-40%}
-.home .slider button[data-step] {position:absolute;top:50%;transform:translateY(-50%);background:var(--accent);color:white;border-radius:50%;width:2.4rem;height:2.4rem;display:grid;place-items:center;z-index:1}
-.home [data-step] svg {margin:0}
-[data-step="-1"] {left:2%}
-[data-step="1"] {right:2%}
-.dots {position:absolute;left:50%;bottom:-2.2rem;transform:translateX(-50%);display:flex}
-.dots button {width:1.55rem;height:2rem}
-.dots button:before {content:'';display:block;margin:auto;width:.5rem;height:.5rem;border-radius:50%;background:#d9ceef}
-.dots [aria-pressed=true]:before {background:var(--accent)}
 .compare {isolation:isolate;display:grid;grid-template-columns:38% 62%;align-items:stretch;border:1px solid var(--line)}
 .compare .panel {width:26%;opacity:.6}
 .compare div {padding:2.1rem 1.6rem}
@@ -189,7 +171,6 @@ dialog [hidden] {display:none}
   .home .eyebrow {margin-bottom:.8rem}
   .process .title {text-align:center}
   .process h2 {margin:auto}
-  .photo .art {max-width:100%}
   .process ol {margin-top:1rem}
 }
 @media(max-width:52rem){
@@ -208,20 +189,15 @@ dialog [hidden] {display:none}
   .benefits li:nth-child(3) {border:0}
   .benefits .service-icon {width:1.55rem;height:1.55rem}
   .tiles,.split {margin-block:2.5rem}
-  .slider article>div+div {padding:1rem}
   .process ol {grid-template-columns:1fr 1fr;gap:1.5rem 0}
   .process li:nth-child(2):before {display:none}
   #contacto .container {flex-direction:column;align-items:start}
   .compare .panel {opacity:.2}
 }
 @media(max-width:40rem){
-  .tiles,.compare,.coverage,.slider article:not([hidden]) {grid-template-columns:1fr}
+  .tiles,.compare,.coverage {grid-template-columns:1fr}
   .tile {min-height:13.5rem}
   .alquiler p {max-width:52%}
-  .slider {padding:0 2.6rem 1rem}
-  .slider article>div+div {border:none;text-align:center;padding:1rem 0}
-  .photo {height:11rem;width:13rem;max-width:100%;margin:auto}
-  .photo .art {max-height:none}
   .compare div,.compare div:last-child {padding:1.85rem 1.25rem}
   .compare b {left:auto;right:1rem;top:49%}
   .compare .panel {width:45%}

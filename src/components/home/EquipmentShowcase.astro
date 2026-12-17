@@ -1,0 +1,104 @@
+---
+import { ArrowRight, Pause, Play } from '@lucide/astro';
+import Button from '../ui/Button.astro';
+import desktop from '../../../assets/equipment/P311.svg?url';
+import office from '../../../assets/equipment/IM430F.svg?url';
+import team from '../../../assets/equipment/IMC3000.svg?url';
+import volume from '../../../assets/equipment/IM7000.svg?url';
+import graphics from '../../../assets/equipment/ProC5200s.svg?url';
+import '../../styles/equipment.css';
+
+const models = [
+  ['Escritorio','P 311',desktop,'Formato compacto','Impresión en blanco y negro','Uso personal','Para espacios chicos'],
+  ['Oficina','IM 430F',office,'Multifunción','Impresión, copia y escaneo','Dos bandejas','Para el trabajo diario'],
+  ['Equipos de trabajo','IM C3000',team,'Impresión a color','Documentos de hasta A3','Cuatro bandejas','Para grupos y librerías'],
+  ['Alto volumen','IM 7000',volume,'Alto rendimiento','Impresión monocromática','Finalizador lateral','Para grandes tiradas'],
+  ['Gráfica','Pro C5200s',graphics,'Producción gráfica','Impresión profesional a color','Módulos externos','Alimentación y acabado'],
+] as const;
+const initial = 2;
+---
+<section id="equipos" aria-labelledby="equipment-title">
+  <p class="kicker">Nuestros equipos</p>
+  <h2 id="equipment-title">Una impresora para <span>cada necesidad.</span></h2>
+  <ps-equipment>
+    <div class="display" aria-live="off">
+      <div class="rings" aria-hidden="true"><i></i><i></i></div>
+      <div class="plinth" aria-hidden="true"></div>
+      {models.map(([,model,src,a,b,c,d],i) =>
+        <article hidden={i!==initial} data-model={model}>
+          <img src={src} alt={'Ilustración Ricoh '+model} loading="lazy" />
+          <p><strong>{a}</strong>{b}</p>
+          <p><strong>{c}</strong>{d}</p>
+          <h3>Ricoh {model}</h3>
+        </article>
+      )}
+    </div>
+    <div class="controls" role="group" aria-label="Selector de equipos">
+      <div class="track">
+        <input aria-label="Tipo de uso" type="range" min="0" max={models.length-1} value={initial} aria-valuetext={models[initial][0]} />
+        <div class="rail"></div>
+        {models.map(([label],i)=><button type="button" aria-pressed={i===initial}>{label}</button>)}
+      </div>
+      <button type="button" class="toggle" aria-label="Reproducir"><Pause/><Play/></button>
+    </div>
+    <Button data-proposal="Asesoramiento general" data-model={models[initial][1]}>Solicitar propuesta <ArrowRight/></Button>
+    <p class="availability">Configuraciones ilustrativas. Consultá disponibilidad.</p>
+  </ps-equipment>
+</section>
+<script>
+  class EquipmentSelector extends HTMLElement {
+    private cleanup?: () => void;
+    connectedCallback() {
+      const slides = [...this.querySelectorAll('article')];
+      const labels = [...this.querySelectorAll<HTMLButtonElement>('.track button')];
+      const range = this.querySelector('input')!;
+      const toggle = this.querySelector<HTMLButtonElement>('.toggle')!;
+      const quote = this.querySelector<HTMLButtonElement>('[data-proposal]')!;
+      const display = this.querySelector('.display')!;
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let index = slides.findIndex(slide => !slide.hidden);
+      let playing = !motion.matches;
+      let visible = false;
+      let timer: number | undefined;
+      const sync = () => {
+        window.clearInterval(timer);
+        this.toggleAttribute('data-playing', playing);
+        toggle.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+        display.setAttribute('aria-live', playing ? 'off' : 'polite');
+        if (playing && visible && !document.hidden) {
+          timer = window.setInterval(() => choose((index + 1) % slides.length), 5600);
+        }
+      };
+      const pause = () => { playing = false; sync(); };
+      const choose = (next: number) => {
+        index = next;
+        slides.forEach((slide,i) => slide.hidden = i !== index);
+        labels.forEach((label,i) => label.setAttribute('aria-pressed', String(i === index)));
+        range.valueAsNumber = index;
+        range.setAttribute('aria-valuetext', labels[index]!.textContent!);
+        quote.dataset.model = slides[index]!.dataset.model!;
+      };
+      labels.forEach((label,i) => label.onclick = () => { pause(); choose(i); });
+      range.oninput = () => { pause(); choose(range.valueAsNumber); };
+      toggle.onclick = () => { playing = !playing; sync(); };
+      quote.onclick = pause;
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = (entry?.intersectionRatio ?? 0) >= .35;
+        sync();
+      }, {threshold: .35});
+      observer.observe(display);
+      motion.addEventListener('change', pause);
+      document.addEventListener('visibilitychange', sync);
+      choose(index);
+      sync();
+      this.cleanup = () => {
+        observer.disconnect();
+        window.clearInterval(timer);
+        motion.removeEventListener('change', pause);
+        document.removeEventListener('visibilitychange', sync);
+      };
+    }
+    disconnectedCallback() { this.cleanup?.(); }
+  }
+  customElements.define('ps-equipment', EquipmentSelector);
+</script>
