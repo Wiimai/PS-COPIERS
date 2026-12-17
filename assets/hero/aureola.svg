@@ -1,0 +1,14 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000">
+
+<defs>
+<radialGradient id="light"><stop stop-color="white"/><stop offset=".15" stop-color="#fff" stop-opacity=".83"/><stop offset=".45" stop-color="#fff4fc" stop-opacity=".33"/><stop offset="1" stop-color="#fff2ff" stop-opacity="0"/></radialGradient>
+<linearGradient id="line" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".77" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="limit"><path d="M0 0H1000V860H965L870 716H130L35 860H0Z"/></clipPath>
+<g id="spark"><circle r="39" fill="url(#light)"/><ellipse rx="67" ry="3" fill="url(#light)"/><circle r="3.4" fill="#fff"/></g>
+</defs>
+<g clip-path="url(#limit)">
+<circle cx="500" cy="521" r="433" stroke="url(#line)" stroke-width="1.8" fill="none"/>
+<circle cx="500" cy="521" r="452" stroke="url(#line)" opacity=".58" stroke-width="1.1" fill="none"/>
+<g class="orbita"><use xlink:href="#spark" transform="rotate(-25 500 521) translate(500 88) rotate(25)"/><use xlink:href="#spark" transform="rotate(74 500 521) translate(500 88) rotate(-74) scale(.74)"/><use xlink:href="#spark" transform="rotate(207 500 521) translate(500 88) scale(.8)"/></g>
+<g class="orbita exterior"><use xlink:href="#spark" transform="rotate(33 500 521) translate(500 69) rotate(-33) scale(.8)"/><use xlink:href="#spark" transform="rotate(-62 500 521) translate(500 69) rotate(62) scale(.65)"/><use xlink:href="#spark" transform="rotate(160 500 521) translate(500 69) scale(.7)"/></g>
+</g></svg>
