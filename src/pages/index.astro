@@ -39,7 +39,7 @@ const sectors = [
     <div class="lead-track">
       <div class="lead">
         <Container>
-          <Art view="hero" />
+          <div class="scene"><Art view="hero" /></div>
           <div class="pitch">
             <h1>Tu empresa nunca<br/> debería detenerse<br/> por una <span>impresora.</span></h1>
             <p>Nos ocupamos del equipo, mantenimiento e insumos para que vos solo te concentres en trabajar.</p>
@@ -48,9 +48,11 @@ const sectors = [
           </div>
         </Container>
       </div>
+      <Container class="benefits-wrap">
+        <ul class="benefits">{benefits.map(([Icon,title,line])=><li><img width="40" height="40" class="service-icon" src={Icon} alt=""/><div><b>{title}</b><br/>{line}</div></li>)}</ul>
+      </Container>
     </div>
     <Container>
-      <ul class="benefits">{benefits.map(([Icon,title,line])=><li><img width="40" height="40" class="service-icon" src={Icon} alt=""/><div><b>{title}</b><br/>{line}</div></li>)}</ul>
       <section class="tiles" id="servicios">
         <div class="title"><p class="eyebrow">Servicios</p><h2>Soluciones completas para tu negocio.</h2><a href="/servicios/">Conocé todos nuestros servicios <ArrowRight /></a></div>
         {cards.map(([id,title,summary,Icon,view])=>
