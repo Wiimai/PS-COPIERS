@@ -2,7 +2,7 @@ export const site = {
   name: 'PS Copiers',
   language: 'es-AR',
   description:
-    'Soluciones de impresión para empresas. Alquiler y venta de equipos, servicio técnico e insumos con PS Copiers.',
+    'Soluciones de impresión para empresas. Alquiler de impresoras con servicio técnico incluido y atención para equipos propios.',
   indexable: false, // Habilitar solo al publicar la web aprobada en su dominio real.
 } as const;
 
@@ -27,25 +27,25 @@ export const services = [
   {
     id: 'alquiler',
     title: 'Alquiler de equipos',
-    summary: 'Una alternativa para equipar tu empresa sin comprar los equipos.',
-    detail: 'Evaluamos tus necesidades de impresión y copiado para orientarte sobre una solución de alquiler adecuada. Las condiciones y el alcance del servicio se definen en la propuesta.',
-  },
-  {
-    id: 'venta',
-    title: 'Venta de equipos',
-    summary: 'Asesoramiento para elegir un equipo acorde a tu forma de trabajar.',
-    detail: 'El volumen de impresión, el tipo de documentos y la dinámica de tu empresa son el punto de partida para elegir. Consultá por los equipos disponibles y las alternativas para tu organización.',
+    summary: 'Alquiler de impresoras con servicio técnico incluido.',
+    detail: 'Evaluamos tus necesidades de impresión y copiado para orientarte sobre una solución de alquiler adecuada. El alquiler incluye servicio técnico. Detallamos el alcance y las condiciones en tu propuesta.',
   },
   {
     id: 'servicio-tecnico',
     title: 'Servicio técnico y mantenimiento',
     summary: 'Atención especializada para las necesidades de tus equipos.',
-    detail: 'Te acompañamos en el mantenimiento y la resolución de problemas de impresión. Evaluamos el equipo y la necesidad para definir el trabajo correspondiente.',
+    detail: '¿Ya tenés una impresora propia? También ofrecemos mantenimiento y reparación para equipos de tu empresa. Evaluamos el equipo y la necesidad para definir el trabajo correspondiente.',
   },
   {
     id: 'insumos',
     title: 'Insumos',
     summary: 'Provisión de insumos para acompañar la operación de tu empresa.',
     detail: 'Identificar el insumo adecuado para cada equipo es parte de una buena solución de impresión. Consultá compatibilidad y disponibilidad según el equipo que utilizás.',
+  },
+  {
+    id: 'venta',
+    title: 'Venta de equipos',
+    summary: 'Consultas puntuales sobre compra de equipos.',
+    detail: 'Si ya trabajás con PS Copiers y necesitás comprar un equipo, consultanos por disponibilidad.',
   },
 ] as const satisfies readonly Service[];

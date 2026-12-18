@@ -15,7 +15,6 @@ import Wrench from '../../assets/icons/Herramientas.svg?url';
 import Layers from '../../assets/icons/Insumos.svg?url';
 import People from '../../assets/icons/Personas confianza.svg?url';
 import Experience from '../../assets/icons/Certificado de experiencia.svg?url';
-import Quote from '../../assets/icons/Presupuesto.svg?url';
 import FastResponse from '../../assets/icons/Respuesta rápida.svg?url';
 
 const benefits = [
@@ -25,10 +24,9 @@ const benefits = [
   [FastResponse,'Respuesta','inmediata'],
 ] as const;
 const cards = [
-  ['servicio-tecnico','Servicio técnico','Mantenimiento y reparación para que puedas seguir trabajando.',Wrench,'repair'],
+  ['alquiler','Alquiler de equipos','Alquilá una impresora multifunción con servicio técnico incluido.',Printer,'rent'],
+  ['servicio-tecnico','Servicio técnico','También reparamos y mantenemos las impresoras de tu empresa.',Wrench,'repair'],
   ['insumos','Insumos','Encontrá el insumo adecuado para tu equipo.',Layers,'toner'],
-  ['venta','Venta de equipos','Elegí según tu volumen de trabajo.',Quote,null],
-  ['alquiler','Alquiler de equipos','Equipá tu oficina sin afrontar el costo de compra.',Printer,'rent'],
 ] as const;
 const sectors = [
   [Building,'Oficinas y empresas','Si varias áreas comparten equipos, conviene evaluar los picos de uso, la ubicación y el volumen mensual.'],
@@ -46,7 +44,7 @@ const sectors = [
             <div class="pitch">
               <span class="pitch-label">Alquiler de impresoras multifunción</span>
               <h1>Tu empresa nunca<br/> debería detenerse<br/> por una <span>impresora</span>.</h1>
-              <p>Nos ocupamos del equipo, mantenimiento e insumos para que vos solo te concentres en trabajar.</p>
+              <p>Alquilá tu impresora con servicio técnico incluido para que tu equipo siga trabajando.</p>
               <div class="actions"><ButtonLink href="#contacto">Solicitar propuesta <ArrowRight /></ButtonLink>
               <a class="watch" href="#equipos"><ArrowUpRight /> Ver equipos</a></div>
             </div>
@@ -70,30 +68,30 @@ const sectors = [
       </section>
       <section class="split" id="alquiler" aria-labelledby="comparison-title">
         <div class="title">
-          <p class="eyebrow">Compra o alquiler</p>
-          <h2 id="comparison-title">¿Qué le conviene a tu empresa?</h2>
-          <p>Evaluá cuánto querés invertir, por cuánto tiempo necesitás el equipo y quién se ocupará del mantenimiento.</p>
-          <button type="button" data-proposal="Asesoramiento general">Pedir asesoramiento <ArrowRight/></button>
+          <p class="eyebrow">Compra vs. alquiler</p>
+          <h2 id="comparison-title">¿Por qué alquilar con PS Copiers?</h2>
+          <p>Alquilá la impresora que necesitás. Si surge un problema, nuestro equipo técnico se ocupa.</p>
+          <Button data-proposal="Alquiler de equipos">Solicitar propuesta <ArrowRight/></Button>
         </div>
         <div class="compare">
           <Art view="panel"/>
           <div class="purchase">
             <h3><ShoppingBag aria-hidden="true"/>Comprar</h3>
             <ul>
-              <li><Check aria-hidden="true"/>El equipo es tuyo</li>
-              <li><Check aria-hidden="true"/>Elegís cuándo renovarlo</li>
-              <li><Minus aria-hidden="true"/>Requiere inversión inicial</li>
-              <li><Minus aria-hidden="true"/>Gestionás el mantenimiento</li>
+              <li><Minus aria-hidden="true"/>Invertís en la compra</li>
+              <li><Minus aria-hidden="true"/>Contratás soporte aparte</li>
+              <li><Minus aria-hidden="true"/>Asumís la depreciación</li>
+              <li><Minus aria-hidden="true"/>Gestionás la reventa</li>
             </ul>
           </div>
           <div class="rental">
             <span class="versus" aria-hidden="true">VS</span>
             <h3><CalendarDays aria-hidden="true"/>Alquilar con PS Copiers</h3>
             <ul>
-              <li><Check aria-hidden="true"/>Evitás la inversión inicial de compra</li>
-              <li><Check aria-hidden="true"/>Alquilás por el plazo acordado</li>
-              <li><Check aria-hidden="true"/>Podés acordar el soporte técnico</li>
-              <li><Minus aria-hidden="true"/>El equipo sigue siendo del proveedor</li>
+              <li><Check aria-hidden="true"/>Evitás el costo de compra</li>
+              <li><Check aria-hidden="true"/>Tenés servicio técnico incluido</li>
+              <li><Check aria-hidden="true"/>La depreciación queda a nuestro cargo</li>
+              <li><Check aria-hidden="true"/>No necesitás revender el equipo</li>
             </ul>
           </div>
         </div>

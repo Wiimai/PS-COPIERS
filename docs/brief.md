@@ -5,8 +5,10 @@ Este documento resume las decisiones del proyecto; no agrega información comerc
 
 ## Propuesta
 
-Empresa argentina de soluciones de impresión empresarial: alquiler, venta de
-equipos, servicio técnico y mantenimiento, y provisión de insumos.
+La oferta principal es el alquiler de impresoras con servicio técnico incluido.
+También se atienden equipos propios del cliente y se proveen insumos.
+La venta es ocasional, generalmente para clientes conocidos. La comparación
+con la compra debe destacar el alquiler. No prometer otras inclusiones.
 
 Concepto central: **Tu empresa nunca debería detenerse por una impresora.**
 Comunicar continuidad operativa, tranquilidad, profesionalismo, soluciones
@@ -41,9 +43,7 @@ oficinas e instituciones. Los sectores potenciales no equivalen a clientes reale
 7. Cobertura: incorporar únicamente las zonas confirmadas.
 8. CTA final y contacto: conversión consultiva con datos reales.
 
-El texto complementario propuesto para el Hero es: «Nos ocupamos del equipo,
-mantenimiento e insumos para que vos solo te concentres en trabajar».
-No usarlo para prometer que todos esos servicios están incluidos en todo alquiler.
+En el Hero, destacar el alquiler con servicio técnico incluido.
 
 ## Restricciones y pendientes
 
