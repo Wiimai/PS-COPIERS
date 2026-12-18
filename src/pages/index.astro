@@ -7,7 +7,7 @@ import EquipmentShowcase from '../components/home/EquipmentShowcase.astro';
 import Proposal from '../components/home/Proposal.astro';
 import Art from '../components/home/EquipmentArt.astro';
 
-import { MapPin, ArrowUpRight, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight } from '@lucide/astro';
+import { MapPin, ArrowUpRight, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight, Check, Minus, ShoppingBag, CalendarDays } from '@lucide/astro';
 import '../styles/home.css';
 
 import Printer from '../../assets/icons/Impresora.svg?url';
@@ -17,7 +17,6 @@ import People from '../../assets/icons/Personas confianza.svg?url';
 import Experience from '../../assets/icons/Certificado de experiencia.svg?url';
 import Quote from '../../assets/icons/Presupuesto.svg?url';
 import FastResponse from '../../assets/icons/Respuesta rápida.svg?url';
-import check from '../../assets/icons/Check-verde.svg?url';
 
 const benefits = [
   [Experience,'Más de 40 años','de experiencia'],
@@ -69,13 +68,34 @@ const sectors = [
             {view && <Art view={view}/>}<img width="40" height="40" class="service-icon" src={Icon} alt="" loading="lazy"/><h3>{title}</h3><p>{summary}</p><b>Más información <ArrowRight/></b>
           </a>)}
       </section>
-      <section class="split" id="alquiler">
-        <div class="title"><p class="eyebrow">Por qué alquilar</p><h2>Más opciones.<br/>Menos preocupaciones.</h2></div>
+      <section class="split" id="alquiler" aria-labelledby="comparison-title">
+        <div class="title">
+          <p class="eyebrow">Compra o alquiler</p>
+          <h2 id="comparison-title">¿Qué le conviene a tu empresa?</h2>
+          <p>Evaluá cuánto querés invertir, por cuánto tiempo necesitás el equipo y quién se ocupará del mantenimiento.</p>
+          <button type="button" data-proposal="Asesoramiento general">Pedir asesoramiento <ArrowRight/></button>
+        </div>
         <div class="compare">
           <Art view="panel"/>
-          <div><h3>Comprar</h3><p>Inversión en el equipo</p><p>Gestión del mantenimiento</p><p>Planificación del recambio</p></div>
-          <b>VS</b>
-          <div><h3>Alquilar con PS Copiers</h3>{['Evitá el costo de compra','Consultá por soporte técnico','Elegí según tu volumen de uso'].map(x=><p><img class="tick" src={check} width="18" height="18" loading="lazy" alt=""/>{x}</p>)}</div>
+          <div class="purchase">
+            <h3><ShoppingBag aria-hidden="true"/>Comprar</h3>
+            <ul>
+              <li><Check aria-hidden="true"/>El equipo es tuyo</li>
+              <li><Check aria-hidden="true"/>Elegís cuándo renovarlo</li>
+              <li><Minus aria-hidden="true"/>Requiere inversión inicial</li>
+              <li><Minus aria-hidden="true"/>Gestionás el mantenimiento</li>
+            </ul>
+          </div>
+          <div class="rental">
+            <span class="versus" aria-hidden="true">VS</span>
+            <h3><CalendarDays aria-hidden="true"/>Alquilar con PS Copiers</h3>
+            <ul>
+              <li><Check aria-hidden="true"/>Evitás la inversión inicial de compra</li>
+              <li><Check aria-hidden="true"/>Alquilás por el plazo acordado</li>
+              <li><Check aria-hidden="true"/>Podés acordar el soporte técnico</li>
+              <li><Minus aria-hidden="true"/>El equipo sigue siendo del proveedor</li>
+            </ul>
+          </div>
         </div>
       </section>
     </Container>
