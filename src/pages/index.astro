@@ -7,7 +7,7 @@ import EquipmentShowcase from '../components/home/EquipmentShowcase.astro';
 import Proposal from '../components/home/Proposal.astro';
 import Art from '../components/home/EquipmentArt.astro';
 
-import { MapPin, ArrowUpRight, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight, Check, Minus, ShoppingBag, CalendarDays } from '@lucide/astro';
+import { MapPin, ArrowUpRight, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight, Check, ShoppingBag, CalendarDays } from '@lucide/astro';
 import '../styles/home.css';
 
 import Printer from '../../assets/icons/Impresora.svg?url';
@@ -16,6 +16,15 @@ import Layers from '../../assets/icons/Insumos.svg?url';
 import People from '../../assets/icons/Personas confianza.svg?url';
 import Experience from '../../assets/icons/Certificado de experiencia.svg?url';
 import FastResponse from '../../assets/icons/Respuesta rápida.svg?url';
+import RedCross from '../../assets/icons/Cruz-roja.svg?url';
+
+const purchaseDrawbacks = [
+  'Alta inversión inicial',
+  'Costos de mantenimiento',
+  'Reparaciones imprevistas',
+  'Compra de insumos',
+  'Depreciación del equipo',
+];
 
 const benefits = [
   [Experience,'Más de 40 años','de experiencia'],
@@ -78,10 +87,9 @@ const sectors = [
           <div class="purchase">
             <h3><ShoppingBag aria-hidden="true"/>Comprar</h3>
             <ul>
-              <li><Minus aria-hidden="true"/>Invertís en la compra</li>
-              <li><Minus aria-hidden="true"/>Contratás soporte aparte</li>
-              <li><Minus aria-hidden="true"/>Asumís la depreciación</li>
-              <li><Minus aria-hidden="true"/>Gestionás la reventa</li>
+              {purchaseDrawbacks.map((item) => (
+                <li><img src={RedCross} width="16" height="16" alt="" loading="lazy"/>{item}</li>
+              ))}
             </ul>
           </div>
           <div class="rental">
