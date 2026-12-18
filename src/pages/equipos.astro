@@ -1,0 +1,92 @@
+---
+import { ArrowRight, File, Search } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EquipmentCard from '../components/EquipmentCard.astro';
+import Button from '../components/ui/Button.astro';
+import Proposal from '../components/home/Proposal.astro';
+import { catalog } from '../data/catalog';
+import '../styles/catalog.css';
+---
+<BaseLayout title="Equipos Ricoh en alquiler | PS Copiers" description="Compará impresoras y multifunciones Ricoh en alquiler para empresas. Filtrá por modelo, color y formato y consultá sus características.">
+  <div class="catalog-banner">
+    <div>
+      <p class="eyebrow">Catálogo de alquiler</p>
+      <h1>Equipos Ricoh<span>.</span></h1>
+      <p>Encontrá la impresora ideal para tu empresa.</p>
+    </div>
+  </div>
+  <ps-catalog>
+    <form class="filters" role="search" aria-label="Filtrar equipos">
+      <div role="group" aria-label="Tipo de equipo">
+        {['Todos','Multifunción','Impresoras'].map((name,i) =>
+          <button type="button" value={['','Multifunción','Impresora'][i]} aria-pressed={i===0}>{name}</button>)}
+      </div>
+      <div class="choices">
+        <select aria-label="Color" name="color">
+          <option value="">Color</option><option value="color">A color</option><option value="mono">B/N</option>
+        </select>
+        <select aria-label="Formato" name="format">
+          <option value="">Formato</option><option>A4</option><option>A3</option>
+        </select>
+      </div>
+      <label><Search/><input type="search" placeholder="Buscar modelo" aria-label="Buscar modelo" autocomplete="off"/></label>
+    </form>
+    <div class="models">{catalog.map(equipment => <EquipmentCard equipment={equipment}/>)}</div>
+    <div class="no-models" hidden>
+      <p role="status">No encontramos equipos con esos filtros.</p>
+      <button>Limpiar filtros</button>
+    </div>
+    <section class="other-model">
+      <File/><h2>¿Buscás otro modelo?</h2>
+      <Button data-proposal="Alquiler de equipos">Consultar disponibilidad <ArrowRight/></Button>
+    </section>
+  </ps-catalog>
+  <Proposal/>
+</BaseLayout>
+<script>
+  const normalize = (text: string) => text.toLowerCase().replace(/[^a-z0-9]/g, '');
+  class Catalog extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const types = [...form.querySelectorAll('button')];
+      const search = form.querySelector('input')!;
+      const color = form.querySelector<HTMLSelectElement>('select[name=color]')!;
+      const format = form.querySelector<HTMLSelectElement>('select[name=format]')!;
+      const cards = this.querySelectorAll<HTMLElement>('.model');
+      const empty = this.querySelector<HTMLElement>('.no-models')!;
+      let type = '';
+      const filter = () => {
+        const query = normalize(search.value);
+        let count = 0;
+        for (const card of cards) {
+          const data = card.dataset;
+          card.hidden = Boolean((type && type !== data.type) ||
+            (color.value && color.value !== data.color) ||
+            (format.value && format.value !== data.format) ||
+            !normalize(data.name!).includes(query));
+          if (!card.hidden) count++;
+        }
+        empty.hidden = count > 0;
+      };
+      form.onsubmit = event => event.preventDefault();
+      form.oninput = filter;
+      types.forEach(button => button.onclick = () => {
+        type = button.value;
+        types.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+        filter();
+      });
+      empty.querySelector('button')!.onclick = () => {
+        form.reset();
+        types[0]?.click();
+        search.focus();
+      };
+      for (const card of cards) {
+        const dialog = card.querySelector('dialog')!;
+        card.querySelector<HTMLButtonElement>('.view-model')!.onclick = () => dialog.showModal();
+        dialog.querySelector<HTMLButtonElement>('[data-proposal]')!.onclick = () => dialog.close();
+      }
+      filter();
+    }
+  }
+  customElements.define('ps-catalog', Catalog);
+</script>

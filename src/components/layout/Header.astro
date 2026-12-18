@@ -50,7 +50,7 @@ import { navigation } from '../../data/site';
     const syncNavigation = () => {
       closeMenu();
       header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((link) => {
-        if (link.pathname === location.pathname && link.hash === (location.hash || '#inicio')) {
+        if (link.pathname === location.pathname && (!link.hash || link.hash === (location.hash || '#inicio'))) {
           link.setAttribute('aria-current', 'page');
         } else {
           link.removeAttribute('aria-current');

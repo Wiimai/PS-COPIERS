@@ -254,13 +254,6 @@ details p {padding:0 1rem 1rem 2.6rem}
 #contacto .container {display:flex;align-items:center;justify-content:space-between;padding-block:3rem;gap:2rem}
 #contacto h2 {font-size:clamp(1.8rem,3vw,3rem);max-width:23ch}
 #contacto .button {background:white;color:var(--brand-primary);flex:none}
-dialog {width:min(92%,32rem);border:0;border-radius:1rem;padding:2rem;color:var(--brand-primary)}
-dialog::backdrop {background:#120037aa}
-dialog .close {position:absolute;right:1rem;top:1rem}
-dialog h2 {padding-right:1rem}
-dialog p,dialog label {display:block;margin:1rem 0!important;font-size:.92rem}
-dialog :is(textarea,input,select) {display:block;background:white;border:1px solid #a39bb4;border-radius:.4rem;padding:.65rem;font:inherit;font-size:1rem;width:100%;margin-top:.3rem}
-dialog [hidden] {display:none}
 
 @media(max-width:68rem){
   .lead .container {width:90%}
