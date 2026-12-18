@@ -25,6 +25,13 @@ const purchaseDrawbacks = [
   'Compra de insumos',
   'Depreciación del equipo',
 ];
+const rentalBenefits = [
+  'Cuota fija y en pesos',
+  'Soporte técnico incluido',
+  'Insumos originales incluidos',
+  'Renovación tecnológica',
+  'Previsibilidad y tranquilidad',
+];
 
 const benefits = [
   [Experience,'Más de 40 años','de experiencia'],
@@ -96,10 +103,9 @@ const sectors = [
             <span class="versus" aria-hidden="true">VS</span>
             <h3><CalendarDays aria-hidden="true"/>Alquilar con PS Copiers</h3>
             <ul>
-              <li><Check aria-hidden="true"/>Evitás el costo de compra</li>
-              <li><Check aria-hidden="true"/>Tenés servicio técnico incluido</li>
-              <li><Check aria-hidden="true"/>La depreciación queda a nuestro cargo</li>
-              <li><Check aria-hidden="true"/>No necesitás revender el equipo</li>
+              {rentalBenefits.map((item) => (
+                <li><Check aria-hidden="true"/>{item}</li>
+              ))}
             </ul>
           </div>
         </div>

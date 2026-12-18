@@ -8,7 +8,9 @@ Este documento resume las decisiones del proyecto; no agrega información comerc
 La oferta principal es el alquiler de impresoras con servicio técnico incluido.
 También se atienden equipos propios del cliente y se proveen insumos.
 La venta es ocasional, generalmente para clientes conocidos. La comparación
-con la compra debe destacar el alquiler. No prometer otras inclusiones.
+con la compra debe destacar el alquiler. Los beneficios confirmados son cuota
+fija y en pesos, soporte técnico incluido, insumos originales incluidos,
+renovación tecnológica, previsibilidad y tranquilidad. No prometer otras inclusiones.
 
 Concepto central: **Tu empresa nunca debería detenerse por una impresora.**
 Comunicar continuidad operativa, tranquilidad, profesionalismo, soluciones
