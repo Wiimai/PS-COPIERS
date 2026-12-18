@@ -25,7 +25,7 @@ const initial = 2;
       <div class="rings" aria-hidden="true"><i></i><i></i></div>
       <div class="plinth" aria-hidden="true"></div>
       {models.map(([,model,src,a,b,c,d],i) =>
-        <article hidden={i!==initial} data-model={model}>
+        <article aria-hidden={i!==initial} data-model={model}>
           <img src={src} alt={'Ilustración Ricoh '+model} loading="lazy" />
           <p><strong>{a}</strong>{b}</p>
           <p><strong>{c}</strong>{d}</p>
@@ -56,7 +56,7 @@ const initial = 2;
       const quote = this.querySelector<HTMLButtonElement>('[data-proposal]')!;
       const display = this.querySelector('.display')!;
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      let index = slides.findIndex(slide => !slide.hidden);
+      let index = slides.findIndex(slide => slide.getAttribute('aria-hidden') === 'false');
       let playing = !motion.matches;
       let visible = false;
       let timer: number | undefined;
@@ -66,13 +66,13 @@ const initial = 2;
         toggle.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
         display.setAttribute('aria-live', playing ? 'off' : 'polite');
         if (playing && visible && !document.hidden) {
-          timer = window.setInterval(() => choose((index + 1) % slides.length), 5600);
+          timer = window.setInterval(() => choose((index + 1) % slides.length), 3500);
         }
       };
       const pause = () => { playing = false; sync(); };
       const choose = (next: number) => {
         index = next;
-        slides.forEach((slide,i) => slide.hidden = i !== index);
+        slides.forEach((slide,i) => slide.setAttribute('aria-hidden', String(i !== index)));
         labels.forEach((label,i) => label.setAttribute('aria-pressed', String(i === index)));
         range.valueAsNumber = index;
         range.setAttribute('aria-valuetext', labels[index]!.textContent!);

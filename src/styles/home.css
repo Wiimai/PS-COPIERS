@@ -12,22 +12,31 @@
 .home .eyebrow {color:var(--violet);font-size:.78rem;font-weight:700;margin-bottom:1.5rem}
 .home h2 {font-size:clamp(1.55rem,2.1vw,2.1rem);line-height:1.27;letter-spacing:-.045em;font-weight:680;text-wrap:pretty}
 .home h3 {font-size:clamp(1.15rem,1.45vw,1.45rem);letter-spacing:-.035em;line-height:1.2}
-.lead-track {
-  --overlap:3.5rem;
-  position:relative;isolation:isolate;z-index:1;
+.lead-track {--overlap:3.5rem;isolation:isolate}
+.hero-panel {
+  position:relative;isolation:isolate;
   display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
-  padding-bottom:1rem;
+  padding-bottom:calc(var(--overlap) + 1rem);
   background:
     radial-gradient(ellipse 55% 37% at 85% 63%,#b88af567,transparent),
     radial-gradient(ellipse 62% 88% at 83% 12%,#b88af54d,transparent),
     linear-gradient(to bottom,#eeedf7,white 68%,#fafafe);
 }
-.lead-track::before {
+.hero-panel::before {
   content:'';position:absolute;inset:0;z-index:-1;
   background:linear-gradient(90deg,transparent 55%,#b88af547 78%,var(--brand-primary) 98%);
   mask-image:linear-gradient(black 80%,transparent);
 }
-.lead-track .benefits-wrap {margin-top:calc(-1 * var(--overlap))}
+@media(prefers-reduced-motion:no-preference) {
+  .hero-panel {position:sticky;top:0}
+  /* Mantener los enlaces por encima de la franja al centrar el foco. */
+  .hero-panel .actions a {scroll-margin-top:42svh}
+}
+.benefits-panel {
+  position:relative;z-index:1;padding-bottom:1rem;
+  margin-top:calc(-2 * var(--overlap) - 1rem);
+  background:linear-gradient(transparent var(--overlap),#fafafe 96%);
+}
 .scene {display:contents}
 .lead {
   display:flex;flex:1;overflow:clip;
@@ -199,7 +208,7 @@ dialog [hidden] {display:none}
 }
 @media(max-width:52rem){
   .lead-track {--overlap:4rem}
-  .lead-track::before {mask-image:linear-gradient(transparent 30%,black 60% 80%,transparent)}
+  .hero-panel::before {mask-image:linear-gradient(transparent 30%,black 60% 80%,transparent)}
   .scene {display:block;order:2;flex:1;position:relative;min-height:12rem;margin-top:.5rem}
   .lead .container {flex-direction:column;align-items:stretch;justify-content:space-between;padding-top:clamp(5.5rem,13svh,9rem)}
   .pitch {width:100%;padding:0}

@@ -1,9 +1,9 @@
 #equipos {
   --ink:color-mix(in srgb,var(--brand-dark) 38%,var(--brand-primary));
   text-align:center;position:relative;isolation:isolate;overflow:hidden;
-  padding:clamp(1.6rem,4vh,3rem) 0 2rem;
+  padding:1rem 0;
   background:radial-gradient(ellipse 60% 52% at 50% 44%,#b88af599,transparent),
-    linear-gradient(#fafafe,#b88af529 57%,white 82%,#fafafe);
+    linear-gradient(#fafafe,#b88af529 57%,white 82%,#fafafe),#fafafe;
 }
 #equipos::before {
   content:'';position:absolute;inset:0;z-index:-1;
@@ -12,25 +12,37 @@
 }
 #equipos .kicker {font-size:clamp(.7rem,1.45vw,1rem);letter-spacing:.21em;text-transform:uppercase;font-weight:700;color:var(--ink)}
 .kicker::before,.kicker::after {content:'';display:inline-block;width:3em;height:1px;background:currentColor;vertical-align:middle;margin:0 1em}
-#equipment-title {font-size:clamp(2rem,4vw,3.6rem);letter-spacing:-.055em;margin:1rem auto 0;line-height:1.06}
+#equipment-title {font-size:clamp(1.7rem,min(4vw,5.6svh),3.3rem);letter-spacing:-.055em;margin:.45rem auto 0;line-height:1.06}
 #equipment-title span {color:var(--ink)}
 ps-equipment {display:block}
-#equipos .display {position:relative;width:min(100%,78rem,126vh);aspect-ratio:1100/500;margin:auto auto 3.3rem}
-#equipos .plinth {position:absolute;inset:89.8% 0 0;background:white;box-shadow:0 0 0 100vw white;clip-path:inset(0 -100vw)}
+#equipos .display {
+  position:relative;container-type:size;width:min(100%,66rem);margin:auto auto 2.7rem;
+  height:min(45vw,30rem,max(13rem,100svh - 26rem));
+}
+#equipos .plinth {position:absolute;inset:89.8% 0 0}
 .plinth::before,.plinth::after {content:'';position:absolute;left:9%;width:82%}
 .plinth::before {
   inset-block:0 27%;clip-path:polygon(8.5% 0,91.5% 0,100% 61%,100% 100%,0 100%,0 61%);
   background:linear-gradient(90deg,#b88af555,white 38%,#b88af599) top/100% 62% no-repeat,linear-gradient(90deg,var(--brand-primary),white,var(--ink));
 }
 .plinth::after {inset-block:0 45%;background:radial-gradient(ellipse,#120037aa,transparent 22%)}
-.rings {position:absolute;inset:0 0 10.2%;overflow:hidden}
+.rings {position:absolute;inset:0 0 10.2%;overflow:hidden;max-width:265cqh;margin:auto}
 .rings i {position:absolute;left:50%;top:100%;width:58%;aspect-ratio:1;border:1.5px solid white;border-radius:50%;translate:-50% -50%}
 .rings i+i {width:62%;opacity:.7}
-.rings i::before {content:'';position:absolute;left:50%;top:0;translate:-50% -50%;width:2rem;height:2rem;background:radial-gradient(white,transparent 68%)}
-#equipos article img {position:absolute;bottom:7.5%;left:50%;translate:-50%;width:19%;height:auto}
-#equipos article:nth-of-type(2) img {width:20%}
-#equipos article:nth-of-type(4) img {width:41%}
-#equipos article:nth-of-type(5) img {width:62%}
+.rings i::before,.rings i::after {
+  content:'';position:absolute;left:50%;top:0;translate:-50% -50%;width:2.4rem;height:2.4rem;
+  background:radial-gradient(white,transparent 65%),radial-gradient(ellipse 50% 5%,white,transparent),radial-gradient(ellipse 5% 50%,white,transparent);
+}
+.rings i::after {top:100%}
+#equipos article[aria-hidden=true] {visibility:hidden;opacity:0}
+#equipos article img {
+  position:absolute;bottom:7.5%;left:50%;translate:-50%;width:46%;height:40%;
+  object-fit:contain;object-position:bottom;transform-origin:bottom;
+}
+#equipos article:nth-of-type(2) img {height:60%}
+#equipos article:nth-of-type(3) img {height:85%}
+#equipos article:nth-of-type(4) img {height:81%}
+#equipos article:nth-of-type(5) img {width:62%;height:84%}
 #equipos article p {position:absolute;top:34%;left:2%;width:24%;text-align:left;font-size:clamp(.85rem,1.48vw,1.16rem);line-height:1.4;color:#57476a}
 #equipos article p+p {top:51%;left:75%}
 @media(min-width:48.01rem){
@@ -39,7 +51,7 @@ ps-equipment {display:block}
 }
 #equipos article strong {display:block;letter-spacing:-.035em;color:var(--brand-dark);font-size:1.42em}
 #equipos article strong::before {content:'';display:block;width:2em;height:2px;background:var(--ink);margin-bottom:.65em}
-#equipos h3 {position:absolute;inset:calc(100% + .5rem) 0 auto;font-size:clamp(1.3rem,2.3vw,1.75rem)}
+#equipos h3 {position:absolute;inset:calc(100% + .25rem) 0 auto;font-size:clamp(1.2rem,2vw,1.6rem)}
 #equipos .controls {display:flex;width:min(96%,66rem);margin:auto;align-items:start}
 #equipos .track {position:relative;display:grid;grid-template-columns:repeat(5,1fr);flex:1}
 .track:has(button:first-of-type[aria-pressed=true]) {--progress:0%}
@@ -50,31 +62,50 @@ ps-equipment {display:block}
 .rail {position:absolute;inset:20px 10% auto;height:4px;background:#ded8e9}
 .rail::before {content:'';display:block;background:var(--ink);width:var(--progress,50%);height:100%}
 .track input:focus-visible+.rail {outline:2px solid var(--ink);outline-offset:12px}
-#equipos .track button {position:relative;padding:50px 2px 0;font-size:clamp(.78rem,1.48vw,1rem);align-self:start;color:inherit}
+#equipos .track button {position:relative;padding:40px 2px 0;font-size:clamp(.78rem,1.48vw,1rem);align-self:start;color:inherit}
 .track button::before {content:'';position:absolute;left:50%;top:22px;translate:-50% -50%;width:1.2rem;height:1.2rem;border:2px solid #ac9cbb;border-radius:50%;background:white}
 #equipos .track [aria-pressed=true] {color:var(--ink)}
 .track [aria-pressed=true]::before {background:var(--ink);border-color:white;box-shadow:0 0 0 6px #eadaff}
 #equipos .toggle {width:44px;height:44px;display:grid;place-items:center;border:2px solid;border-radius:50%}
 #equipos .toggle svg {margin:0;fill:currentColor;width:1rem}
 ps-equipment[data-playing] .toggle svg:last-child,ps-equipment:not([data-playing]) .toggle svg:first-child {display:none}
-#equipos .button {padding:1.25rem 2.2rem;margin-top:1.7rem;font-size:1.2rem}
-#equipos .availability {font-size:.8rem;color:#57476a;margin-top:.8rem}
+#equipos .button {padding:.85rem 1.8rem;margin-top:1rem;font-size:1rem}
+#equipos .availability {font-size:.8rem;color:#57476a;margin-top:.45rem}
 @media(prefers-reduced-motion:no-preference){
-  #equipos article img {animation:reveal-machine .65s ease-out}
-  .rail::before {transition:width .5s}
-  ps-equipment[data-playing] .rings i {animation:ring-light 18s linear infinite}
-  ps-equipment[data-playing] .rings i+i {animation-direction:reverse}
+  #equipos article[aria-hidden=true] {transition:opacity .2s,visibility 0s .2s}
+  #equipos article[aria-hidden=true] img {transform:scale(.82,.62);transition:transform .22s ease-in}
+  #equipos article[aria-hidden=false] img {animation:grow-machine .55s cubic-bezier(.22,.7,.28,1) both}
+  #equipos article[aria-hidden=false] :is(p,h3) {animation:show-detail .3s .14s both}
+  .rail::before {transition:width .38s}
+  .rings i {animation:ring-light 10s linear infinite}
+  .rings i+i {animation-direction:reverse;animation-duration:13s;animation-delay:-3s}
 }
 @keyframes ring-light {to {rotate:360deg}}
-@keyframes reveal-machine {from {clip-path:inset(100% 0 0)}to {clip-path:inset(0)}}
+@keyframes grow-machine {
+  0%,12% {opacity:0;transform:scale(.65,.45)}
+  68% {opacity:1;transform:scale(.97,1.04)}
+  86% {transform:scale(1.015,.985)}
+  to {transform:scale(1)}
+}
+@keyframes show-detail {from {opacity:0;transform:translateY(.4rem)}}
 @media(max-width:48rem){
   #equipment-title span {display:block}
-  #equipos .display {width:122%;margin-left:-11%;margin-bottom:9rem}
+  #equipos .display {width:122%;height:min(55vw,max(9rem,100svh - 32rem));margin-left:-11%;margin-bottom:7rem}
   #equipos article p {top:calc(100% + .65rem);left:10%;width:39%;text-align:center;font-size:.76rem}
   #equipos article p+p {top:calc(100% + .65rem);left:51%}
   #equipos article strong {font-size:1.2em}
   #equipos article strong::before {margin:0 auto .45rem}
-  #equipos h3 {top:calc(100% + 6rem)}
+  #equipos h3 {top:calc(100% + 5rem)}
   #equipos .track button {font-size:clamp(.65rem,2.8vw,.8rem);padding-inline:0}
   #equipos .toggle {width:34px;height:34px;margin-top:5px}
+}
+@media(max-height:40rem){
+  #equipos {padding-block:.5rem}
+  #equipos .button {margin-top:.5rem;padding-block:.65rem}
+  #equipos .availability {margin-top:.25rem}
+  #equipos .display {height:min(45vw,max(9rem,100svh - 24rem))}
+}
+@media(max-width:48rem) and (max-height:40rem){
+  #equipos {scroll-margin-top:5rem}
+  #equipos .display {height:min(55vw,max(8rem,100svh - 29rem))}
 }
