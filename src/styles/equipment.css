@@ -63,7 +63,8 @@ ps-equipment {display:block}
 #equipos .track button {position:relative;padding:40px 2px 0;font-size:clamp(.78rem,1.48vw,1rem);align-self:start;color:inherit}
 .track button::before {content:'';position:absolute;left:50%;top:22px;translate:-50% -50%;width:1.2rem;height:1.2rem;border:2px solid #777583;border-radius:50%;background:white}
 #equipos .track [aria-pressed=true] {color:var(--brand-primary)}
-.track [aria-pressed=true]::before {background:var(--brand-primary);border-color:white;box-shadow:0 0 0 6px #b88af557}
+.track button:has(~ [aria-pressed=true])::before {background:var(--brand-primary);border-color:var(--brand-primary)}
+.track [aria-pressed=true]::before {background:var(--brand-secondary);border-color:white;box-shadow:0 0 0 6px #b88af557}
 #equipos .toggle {width:44px;height:44px;display:grid;place-items:center;border:2px solid;border-radius:50%}
 #equipos .toggle svg {margin:0;fill:currentColor;width:1rem}
 ps-equipment[data-playing] .toggle svg:last-child,ps-equipment:not([data-playing]) .toggle svg:first-child {display:none}
