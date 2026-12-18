@@ -22,9 +22,11 @@ const toner = view === 'toner' ? await getImage({ src: reference, format: 'webp'
       </span>
       <Image src={platform} alt="" class="platform" widths={[480, 768, 1080, 1600, 2170]}
         sizes="(max-width: 52rem) 108vw, 55vw" format="webp" quality={90} loading="eager" />
-      <Image src={heroPrinter} alt="Multifuncional Ricoh" widths={[320, 480, 640, 960, 1440]}
-        sizes="(max-width: 52rem) 53vw, 27vw" format="webp" quality={90}
-        fetchpriority="high" loading="eager" class="hero-printer" />
+      <span class="hero-printer">
+        <Image src={heroPrinter} alt="Multifuncional Ricoh" widths={[320, 480, 640, 960, 1440]}
+          sizes="(max-width: 52rem) 53vw, 27vw" format="webp" quality={90}
+          fetchpriority="high" loading="eager" />
+      </span>
     </>
   ) : toner ? (
     <img src={toner.src} alt="" width="864" height="1821" loading="lazy" />
