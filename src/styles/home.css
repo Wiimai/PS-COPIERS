@@ -74,7 +74,7 @@
   background:radial-gradient(ellipse,#ffffff88,transparent 66%);
 }
 .hero .stage .halo {position:absolute;inset:0;width:100%;height:100%}
-.hero .platform {top:58.5%;left:-1%;width:142%}
+.hero .platform {top:65%;width:100%}
 @media (prefers-reduced-motion:no-preference) {
   .hero .stage::before {animation:ps-luz 12s ease-in-out infinite alternate}
   .halo .orbita {transform-origin:500px 521px;animation:ps-giro 16s linear infinite}
@@ -86,8 +86,8 @@
   to {transform:translate(9%,-6%);opacity:1}
 }
 .hero::after {
-  content:'';position:absolute;left:17%;bottom:1%;width:70%;height:17%;
-  background:radial-gradient(ellipse,#18053699,transparent 68%);transform:rotate(7deg);
+  content:'';position:absolute;left:22%;bottom:10%;width:56%;height:14%;
+  background:radial-gradient(ellipse,#12003770,transparent 70%);transform:rotate(4deg);
 }
 .art .machine {
   width:100%;z-index:1;
@@ -96,10 +96,8 @@
 }
 /* El recorte sigue la base del equipo por encima de las ruedas. */
 .hero .hero-printer {
-  width:64%;left:18%;top:-1%;z-index:1;
-  filter:brightness(1.06) contrast(1.04)
-    drop-shadow(-2px -2px 3px #ffffff9c)
-    drop-shadow(7px 10px 12px #12003745);
+  width:49%;left:25.5%;top:9%;z-index:1;
+  filter:drop-shadow(3px 5px 7px #12003720);
   clip-path:polygon(0 0,100% 0,100% 69%,70% 79.3%,67% 79.5%,4% 74.9%,0 74%);
 }
 .service-icon {width:2.6rem;height:auto;flex:none}
@@ -211,7 +209,6 @@ dialog [hidden] {display:none}
   .pitch .button {padding:.8rem 1rem;width:auto;font-size:.85rem;gap:.35rem}
   .watch {gap:.4rem;font-size:.85rem}
   .lead .hero {right:auto;left:50%;transform:translateX(-50%);height:min(100%,97vw,29rem);width:auto}
-  .hero .platform {top:58%;left:-5%;width:131%}
   .pitch-label {margin-bottom:.9rem;gap:.5rem;letter-spacing:.12em}
   .benefits {grid-template-columns:1fr 1fr;gap:1rem 0;padding:1rem .5rem}
   .benefits li {justify-content:start;padding:0 .6rem;font-size:.78rem}
