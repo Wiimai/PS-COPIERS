@@ -6,8 +6,8 @@
   background:radial-gradient(ellipse at 60% 55%,#27084a,transparent 65%),#180431;
   padding:clamp(7rem,9.4vw,9rem) 0 clamp(6rem,8.5vw,9rem);
 }
-.catalog-banner::before {
-  content:"";position:absolute;bottom:2.2rem;right:0;z-index:-1;
+.catalog-banner .paper-fan {
+  position:absolute;bottom:2.2rem;right:0;z-index:-1;
   width:min(76%,76rem);aspect-ratio:909/255;
   background:url(/catalogo/papel.webp) center/contain no-repeat;
   mask-image:linear-gradient(transparent,#000 5%),linear-gradient(90deg,transparent 25%,black 37%),linear-gradient(transparent 73%,black 79%);
@@ -88,7 +88,7 @@ body:has(.model dialog[open]) {overflow:hidden}
   .filters {flex-wrap:wrap;row-gap:.75rem}
   .filters .choices {border:0;padding:0}
   .filters label {flex-basis:100%}
-  .catalog-banner::before {width:68%}
+  .catalog-banner .paper-fan {width:68%}
 }
 @media(max-width:50rem) {
   .models {grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
@@ -97,7 +97,7 @@ body:has(.model dialog[open]) {overflow:hidden}
   .other-model h2 {padding:0;border:0}
   .other-model .button {margin:0}
   .catalog-banner {padding:6rem 0 max(9rem,28vw)}
-  .catalog-banner::before {width:100%;bottom:1.95rem}
+  .catalog-banner .paper-fan {width:100%;bottom:1.95rem}
   .catalog-banner>div {position:relative;z-index:1}
   .filters {padding:1rem;margin:0 0 1.25rem}
   .filters div {flex-basis:100%;gap:.5rem}

@@ -2,6 +2,7 @@
 import { ArrowRight, File, Search } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EquipmentCard from '../components/EquipmentCard.astro';
+import PaperFan from '../components/PaperFan.astro';
 import Button from '../components/ui/Button.astro';
 import Proposal from '../components/home/Proposal.astro';
 import { catalog } from '../data/catalog';
@@ -9,6 +10,7 @@ import '../styles/catalog.css';
 ---
 <BaseLayout title="Equipos Ricoh en alquiler | PS Copiers" description="Compará impresoras y multifunciones Ricoh en alquiler para empresas. Filtrá por modelo, color y formato y consultá sus características.">
   <div class="catalog-banner">
+    <PaperFan/>
     <div>
       <p class="eyebrow">Catálogo de alquiler</p>
       <h1>Equipos Ricoh<span>.</span></h1>
