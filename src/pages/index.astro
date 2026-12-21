@@ -11,9 +11,8 @@ import Art from '../components/home/EquipmentArt.astro';
 import { ArrowUpRight, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight, Check, ShoppingBag, CalendarDays } from '@lucide/astro';
 import '../styles/home.css';
 
-import Printer from '../../assets/icons/Impresora.svg?url';
+import { Printer, Wrench as Tool, Layers, Calculator } from '@lucide/astro';
 import Wrench from '../../assets/icons/Herramientas.svg?url';
-import Layers from '../../assets/icons/Insumos.svg?url';
 import People from '../../assets/icons/Personas confianza.svg?url';
 import Experience from '../../assets/icons/Certificado de experiencia.svg?url';
 import FastResponse from '../../assets/icons/Respuesta rápida.svg?url';
@@ -41,9 +40,16 @@ const benefits = [
   [FastResponse,'Respuesta','inmediata'],
 ] as const;
 const cards = [
-  ['alquiler','Alquiler de equipos','Alquilá una impresora multifunción con servicio técnico incluido.',Printer,'rent'],
-  ['servicio-tecnico','Servicio técnico','También reparamos y mantenemos las impresoras de tu empresa.',Wrench,'repair'],
-  ['insumos','Insumos','Encontrá el insumo adecuado para tu equipo.',Layers,'toner'],
+  ['servicio-tecnico','Servicio técnico','Mantenimiento y reparación de equipos.',Tool,'repair'],
+  ['insumos','Insumos originales','Tóner y repuestos Ricoh.',Layers,'toner'],
+  ['costo-por-impresion','Costo por impresión','Controlá tus gastos por copia.',Calculator,'cost'],
+  ['alquiler','Alquiler de equipos','Impresoras Ricoh con servicio técnico e insumos incluidos.',Printer,'rent'],
+] as const;
+const steps = [
+  ['Contacto','Te asesoramos según lo que necesitás.'],
+  ['Propuesta','Armamos una propuesta a tu medida.'],
+  ['Instalación','Instalamos el equipo en tu empresa.'],
+  ['Acompañamiento','Nos ocupamos del servicio técnico y los insumos.'],
 ] as const;
 const sectors = [
   [Building,'Oficinas y empresas','Si varias áreas comparten equipos, conviene evaluar los picos de uso, la ubicación y el volumen mensual.'],
@@ -77,10 +83,14 @@ const sectors = [
     </div>
     <Container>
       <section class="tiles" id="servicios">
-        <div class="title"><p class="eyebrow">Servicios</p><h2>Soluciones completas para tu negocio.</h2><a href="/servicios/">Conocé todos nuestros servicios <ArrowRight /></a></div>
+        <div class="title"><p class="eyebrow">Servicios</p><h2>Soluciones completas para tu negocio.</h2><a href="/servicios/">Ver todos los servicios <ArrowRight /></a></div>
         {cards.map(([id,title,summary,Icon,view])=>
           <a class={'tile '+id} href={'/servicios/#'+id}>
-            {view && <Art view={view}/>}<img width="40" height="40" class="service-icon" src={Icon} alt="" loading="lazy"/><h3>{title}</h3><p>{summary}</p><b>Más información <ArrowRight/></b>
+            <Art view={view}/>
+            <Icon aria-hidden="true"/>
+            <h3>{title}</h3>
+            <p>{summary}</p>
+            <b>Más información <ArrowRight/></b>
           </a>)}
       </section>
       <section class="split" id="alquiler" aria-labelledby="comparison-title">
@@ -113,8 +123,8 @@ const sectors = [
       </section>
     </Container>
     <section class="process"><Container class="split">
-      <div class="title"><p class="eyebrow">Tu propuesta</p><h2>¿Por dónde empezamos?</h2></div>
-      <ol>{[['Necesidad','¿Qué querés resolver?'],['Volumen','¿Cuánto imprimís por mes?'],['Equipos','¿Qué usás hoy?'],['Ubicación','¿En qué localidad trabajás?']].map(([name,copy],i)=><li><b>{i+1}</b><strong>{name}</strong>{copy}</li>)}</ol>
+      <div class="title"><p class="eyebrow">Cómo empezar</p><h2>Alquilá en cuatro pasos</h2></div>
+      <ol>{steps.map(([name,copy],i)=><li><b>{i+1}</b><strong>{name}</strong>{copy}</li>)}</ol>
     </Container></section>
     <Container>
       <Coverage/>

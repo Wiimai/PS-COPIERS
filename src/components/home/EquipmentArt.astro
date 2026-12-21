@@ -5,12 +5,12 @@ import platform from '../../../assets/hero/base-violeta.png';
 import backdrop from '../../../assets/hero/fondo-violeta.png';
 import heroPrinter from '../../../assets/equipment/ricoh-portada.png';
 import printer from '../../../assets/equipment/im-c3000.jpg';
-import reference from '../../../assets/referencia.png';
+import artwork from '../../../assets/servicios.png';
 
-interface Props { view: 'hero' | 'panel' | 'toner' | 'repair' | 'rent' }
+interface Props { view: 'hero' | 'panel' | 'toner' | 'repair' | 'rent' | 'cost' }
 const { view } = Astro.props;
 const hero = view === 'hero';
-const toner = view === 'toner' ? await getImage({ src: reference, format: 'webp', quality: 94 }) : null;
+const services = !hero && view !== 'panel' ? await getImage({ src: artwork, format: 'webp', quality: 94 }) : null;
 ---
 <span class:list={['art', view]} aria-hidden={!hero}>
   {hero ? (
@@ -28,8 +28,8 @@ const toner = view === 'toner' ? await getImage({ src: reference, format: 'webp'
           fetchpriority="high" loading="eager" />
       </span>
     </>
-  ) : toner ? (
-    <img src={toner.src} alt="" width="864" height="1821" loading="lazy" />
+  ) : services ? (
+    <img src={services.src} alt="" width={artwork.width} height={artwork.height} loading="lazy" />
   ) : (
     <img class="machine" src={printer.src} width={printer.width} height={printer.height} alt="" loading="lazy" />
   )}

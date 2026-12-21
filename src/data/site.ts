@@ -43,6 +43,12 @@ export const services = [
     detail: 'Identificar el insumo adecuado para cada equipo es parte de una buena solución de impresión. Consultá compatibilidad y disponibilidad según el equipo que utilizás.',
   },
   {
+    id: 'costo-por-impresion',
+    title: 'Costo por impresión',
+    summary: 'Controlá tus gastos por copia.',
+    detail: 'Contanos cuántas páginas imprimís al mes y cuántas son a color. Con esos datos te ayudamos a estimar el costo por copia y a comparar opciones de alquiler.',
+  },
+  {
     id: 'venta',
     title: 'Venta de equipos',
     summary: 'Consultas puntuales sobre compra de equipos.',
