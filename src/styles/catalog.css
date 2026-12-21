@@ -3,15 +3,12 @@
 .site-shell:has(ps-catalog) .site-header[data-menu-open] {background:var(--brand-primary)}
 .catalog-banner {
   position:relative;isolation:isolate;overflow:hidden;
-  background:radial-gradient(ellipse at 60% 55%,#27084a,transparent 65%),#180431;
+  background:radial-gradient(ellipse 64% 64% at 70% 80%,#481378,#230545 60%,#15012f);
   padding:clamp(7rem,9.4vw,9rem) 0 clamp(6rem,8.5vw,9rem);
 }
 .catalog-banner .paper-fan {
-  position:absolute;bottom:2.2rem;right:0;z-index:-1;
-  width:min(76%,76rem);aspect-ratio:909/255;
-  background:url(/catalogo/papel.webp) center/contain no-repeat;
-  mask-image:linear-gradient(transparent,#000 5%),linear-gradient(90deg,transparent 25%,black 37%),linear-gradient(transparent 73%,black 79%);
-  mask-composite:intersect,add;
+  position:absolute;bottom:calc(2.3rem - min(2.1vw,2.1rem));right:0;z-index:-1;
+  width:min(100%,100rem);height:auto;
 }
 .catalog-banner>div {width:min(90.5%,82rem);margin:auto}
 .catalog-banner .eyebrow {display:flex;align-items:center;gap:1rem;letter-spacing:.19em;font-size:clamp(.75rem,1.3vw,1.1rem);color:white;margin-bottom:.55rem;font-weight:750}
@@ -88,7 +85,7 @@ body:has(.model dialog[open]) {overflow:hidden}
   .filters {flex-wrap:wrap;row-gap:.75rem}
   .filters .choices {border:0;padding:0}
   .filters label {flex-basis:100%}
-  .catalog-banner .paper-fan {width:68%}
+  .catalog-banner .paper-fan {width:96%}
 }
 @media(max-width:50rem) {
   .models {grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem}
@@ -96,8 +93,8 @@ body:has(.model dialog[open]) {overflow:hidden}
   .other-model>svg {display:none}
   .other-model h2 {padding:0;border:0}
   .other-model .button {margin:0}
-  .catalog-banner {padding:6rem 0 max(9rem,28vw)}
-  .catalog-banner .paper-fan {width:100%;bottom:1.95rem}
+  .catalog-banner {padding:6rem 0 max(10rem,36vw)}
+  .catalog-banner .paper-fan {width:150%;bottom:calc(2.3rem - 3.15vw)}
   .catalog-banner>div {position:relative;z-index:1}
   .filters {padding:1rem;margin:0 0 1.25rem}
   .filters div {flex-basis:100%;gap:.5rem}

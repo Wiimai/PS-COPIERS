@@ -1,41 +1,67 @@
 ---
 import { Pause, Play } from '@lucide/astro';
+import { sheet, folds } from './paperGeometry';
 
-// Las curvas comparten el pliegue y el sistema de coordenadas de papel.webp.
-const turns = [
-  'M554 220 C629 191 692 125 720 49 Q721 49 722 50 C693 126 631 192 554 220Z',
-  'M554 220 C624 176 663 98 660 30 Q692 36 720 49 C676 149 622 198 554 220Z',
-  'M554 220 C596 163 614 78 594 24 Q651 29 706 45 C697 112 637 191 554 220Z',
-  'M554 220 C587 148 562 80 535 46 Q582 30 634 31 C672 88 626 185 554 220Z',
-  'M554 220 C565 164 535 97 486 68 Q531 48 572 42 C616 87 608 177 554 220Z',
-  'M554 220 C551 166 509 105 454 90 Q488 71 531 68 C578 94 592 173 554 220Z',
-  'M554 220 C538 164 480 111 411 115 Q449 91 494 94 C549 113 569 181 554 220Z',
-  'M554 220 C496 147 410 130 358 161 Q391 131 430 129 C494 130 540 186 554 220Z',
-  'M554 220 C478 188 392 164 330 186 Q345 173 369 167 C431 153 502 188 554 220Z',
-].join(';');
+const gradients = [
+  {id:'tail', x:773,y:388,endX:816,endY:553, colors:['#644294','#fff','#dfd6fc','#854bcc','#482477']},
+  {id:'wave', x:800,y:452,endX:822,endY:559, colors:['#e7d5ff','#fff','#b8a4e2','#703890']},
+  {id:'base', x:1530,y:349,endX:1580,endY:497, colors:['#240c40','#614085','#ebe3fc']},
+  {id:'light', x:1100,y:340,endX:1124,endY:475, colors:['#8a64bb','#fff','#c8b5ea','#7847ae']},
+];
+const [tail,wave,front] = folds(0);
 ---
 <ps-paper>
-  <svg class="paper-fan" viewBox="0 0 909 255" aria-hidden="true">
+  <svg class="paper-fan" viewBox="0 0 1900 560" aria-hidden="true">
     <defs>
-      <linearGradient id="leaf-light" x1="0" y1="0" x2="1" y2=".65">
-        <stop stop-color="#9461df"/>
-        <stop offset=".35" stop-color="#fcfaff"/>
-        <stop offset=".74" stop-color="#d7bfef"/>
-        <stop offset="1" stop-color="#745397"/>
-        <animate attributeName="x1" values="0;0;.5;1;1" dur="5s" repeatCount="indefinite"/>
-        <animate attributeName="x2" values="1;1;.5;0;0" dur="5s" repeatCount="indefinite"/>
-      </linearGradient>
+      <pattern id="paper-grid" width="38" height="38" patternUnits="userSpaceOnUse">
+        <path d="M38 0H0V38" stroke="#dcaaff" fill="none" stroke-width="1.5"/>
+      </pattern>
+      <radialGradient id="paper-fade">
+        <stop stop-color="white" stop-opacity=".36"/>
+        <stop offset="1" stop-color="white" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="paper-mask"><ellipse cx="1410" cy="355" rx="550" ry="270" fill="url(#paper-fade)"/></mask>
+      {gradients.map(({id,x,y,endX,endY,colors}) =>
+        <linearGradient gradientUnits="userSpaceOnUse" id={'paper-'+id} x1={x} y1={y} x2={endX} y2={endY}>
+          {colors.map((color,i) => <stop offset={i/(colors.length-1)} stop-color={color}/>)}
+        </linearGradient>
+      )}
     </defs>
-    <path fill="url(#leaf-light)" stroke="#fff" stroke-width=".7" opacity="0">
-      <animate attributeName="d" values={turns} dur="5s" repeatCount="indefinite"/>
-      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.16;.76;1" dur="5s" repeatCount="indefinite"/>
-    </path>
+    <rect width="1900" height="560" mask="url(#paper-mask)" fill="url(#paper-grid)"/>
+    <g data-fan stroke="white" stroke-opacity=".58" stroke-width="1.2">
+      <path d="M1337 465 C1560 546 1581 495 1750 312 Q1579 351 1337 465" fill="url(#paper-base)"/>
+      <path data-fold d={tail} fill="url(#paper-tail)"/>
+      <path data-fold d={wave} fill="url(#paper-wave)"/>
+      <path d="M1337 465 C1082 264 864 467 642 558 L844 598 Q1082 327 1337 465" fill="url(#paper-light)"/>
+      {Array.from({length:9}, (_,index) => {
+        const n = 8-index;
+        const {path,x,y,px,py,lightY,colors,shine} = sheet(n);
+        return (
+          <g data-sheet={n}>
+            <defs>
+              <linearGradient id={'face'+n} gradientUnits="userSpaceOnUse" x1={x} y1={lightY} x2="1337" y2="465">
+                {colors.map((color,i) => <stop offset={i/4} stop-color={color}/>)}
+              </linearGradient>
+              <linearGradient id={'shade'+n} gradientUnits="userSpaceOnUse" x1={x} y1={y} x2={px} y2={py}>
+                <stop stop-color="#fff"/><stop offset=".5" stop-color="#d1afff"/><stop offset="1" stop-color="#361467"/>
+              </linearGradient>
+              <linearGradient id={'shine'+n} gradientUnits="userSpaceOnUse" x1={x} y1={y} x2="1337" y2="465">
+                {shine.map(({offset,opacity}) => <stop offset={offset} stop-color="white" stop-opacity={opacity}/>)}
+              </linearGradient>
+            </defs>
+            <path d={path} fill={'url(#face'+n+')'}/>
+            <path d={path} stroke="none" fill={'url(#shade'+n+')'} opacity=".16"/>
+            <path d={path} stroke="none" fill={'url(#shine'+n+')'}/>
+          </g>
+        );
+      })}
+      <path data-fold d={front} fill="url(#paper-tail)"/>
+    </g>
   </svg>
   <button type="button" aria-label="Pausar animación de hojas"><Pause/><Play/></button>
 </ps-paper>
 
 <style>
-  path {filter:drop-shadow(3px 6px 6px #26004752)}
   button {
     position:absolute;right:3.8%;bottom:3rem;display:grid;place-items:center;
     width:2rem;height:2rem;border:1px solid #ffffff75;border-radius:50%;
@@ -46,22 +72,85 @@ const turns = [
   button:not([data-paused]) :global(svg:last-child),
   button[data-paused] :global(svg:first-child) {display:none}
   @media(prefers-reduced-motion:reduce) {
-    path,button {display:none}
+    button {display:none}
   }
 </style>
 <script>
+  import { sheet, folds } from './paperGeometry';
+
+  function bindSheet(group: SVGGElement) {
+    const position = Number(group.dataset.sheet);
+    const paths = group.querySelectorAll('path');
+    const face = group.querySelector('linearGradient')!;
+    const shade = group.querySelector('#shade'+position)!;
+    const gloss = group.querySelector('#shine'+position)!;
+    const colors = face.querySelectorAll('stop');
+    const stops = gloss.querySelectorAll('stop');
+    return (progress: number) => {
+      const s = sheet(position + progress);
+      paths.forEach(path => path.setAttribute('d',s.path));
+      face.setAttribute('x1',String(s.x));
+      face.setAttribute('y1',String(s.lightY));
+      colors.forEach((stop,i) => stop.setAttribute('stop-color',s.colors[i]!));
+      for (const gradient of [shade,gloss]) {
+        gradient.setAttribute('x1',String(s.x));
+        gradient.setAttribute('y1',String(s.y));
+      }
+      shade.setAttribute('x2',String(s.px));
+      shade.setAttribute('y2',String(s.py));
+      stops.forEach((stop,i) => {
+        stop.setAttribute('offset',String(s.shine[i]!.offset));
+        stop.setAttribute('stop-opacity',String(s.shine[i]!.opacity));
+      });
+    };
+  }
+
   class PaperFan extends HTMLElement {
+    private cleanup?: () => void;
+
     connectedCallback() {
-      const fan = this.querySelector('svg')!;
+      const fan = this.querySelector<SVGGElement>('[data-fan]')!;
+      const ribbons = fan.querySelectorAll('[data-fold]');
+      const pages = Array.from(fan.querySelectorAll<SVGGElement>('[data-sheet]'),bindSheet);
       const button = this.querySelector('button')!;
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+      let visible = false, paused = false, phase = 0, previous = 0, frame = 0;
+      const render = (now: number) => {
+        frame = requestAnimationFrame(render);
+        if (previous && now-previous < 1000/60-1) return;
+        if (previous) phase = (phase + Math.min(now-previous,80)/5000)%4;
+        previous = now;
+        const curves = folds(phase);
+        fan.setAttribute('transform','translate(0 '+4*Math.sin(phase*Math.PI/2)+')');
+        ribbons.forEach((path,i) => path.setAttribute('d',curves[i]!));
+        pages.forEach(draw => draw(phase%1));
+      };
+      const sync = () => {
+        cancelAnimationFrame(frame);
+        previous = 0;
+        if (visible && !paused && !reduce.matches && !document.hidden) frame = requestAnimationFrame(render);
+      };
+      const observer = new IntersectionObserver(entries => {
+        visible = entries.some(entry => entry.isIntersecting);
+        sync();
+      });
+      observer.observe(fan);
+      reduce.addEventListener('change',sync);
+      document.addEventListener('visibilitychange',sync);
       button.onclick = () => {
-        const pause = !fan.animationsPaused();
-        if (pause) fan.pauseAnimations();
-        else fan.unpauseAnimations();
-        button.toggleAttribute('data-paused', pause);
-        button.setAttribute('aria-label', (pause ? 'Reanudar' : 'Pausar') + ' animación de hojas');
+        paused = !paused;
+        button.toggleAttribute('data-paused',paused);
+        button.setAttribute('aria-label',(paused ? 'Reanudar' : 'Pausar')+' animación de hojas');
+        sync();
+      };
+      this.cleanup = () => {
+        observer.disconnect();
+        cancelAnimationFrame(frame);
+        reduce.removeEventListener('change',sync);
+        document.removeEventListener('visibilitychange',sync);
       };
     }
+    disconnectedCallback() { this.cleanup?.(); }
   }
   customElements.define('ps-paper', PaperFan);
 </script>
