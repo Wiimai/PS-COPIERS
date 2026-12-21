@@ -8,7 +8,7 @@ import Coverage from '../components/home/Coverage.astro';
 import Proposal from '../components/home/Proposal.astro';
 import Art from '../components/home/EquipmentArt.astro';
 
-import { ArrowUpRight, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight, Check, ShoppingBag, CalendarDays } from '@lucide/astro';
+import { ArrowUpRight, MessagesSquare, FileCheck, Headset, ArrowRight, Check, ShoppingBag, CalendarDays } from '@lucide/astro';
 import '../styles/home.css';
 
 import { Printer, Wrench as Tool, Layers, Calculator } from '@lucide/astro';
@@ -46,15 +46,10 @@ const cards = [
   ['alquiler','Alquiler de equipos','Impresoras Ricoh con servicio técnico e insumos incluidos.',Printer,'rent'],
 ] as const;
 const steps = [
-  ['Contacto','Te asesoramos según lo que necesitás.'],
-  ['Propuesta','Armamos una propuesta a tu medida.'],
-  ['Instalación','Instalamos el equipo en tu empresa.'],
-  ['Acompañamiento','Nos ocupamos del servicio técnico y los insumos.'],
-] as const;
-const sectors = [
-  [Building,'Oficinas y empresas','Si varias áreas comparten equipos, conviene evaluar los picos de uso, la ubicación y el volumen mensual.'],
-  [BriefcaseBusiness,'Estudios profesionales','Para contratos, expedientes y presentaciones, considerá el formato de papel y la frecuencia de digitalización.'],
-  [GraduationCap,'Instituciones educativas','La impresión de material de estudio y evaluaciones puede variar durante el año. Revisá los períodos de mayor demanda.'],
+  [MessagesSquare,'Contanos qué imprimís','Te asesoramos según el tipo de documentos y la cantidad de copias que hacés.'],
+  [FileCheck,'Recibí tu propuesta','Te recomendamos un equipo y un plan de alquiler para tu volumen de impresión.'],
+  [Printer,'Empezá a imprimir','Instalamos la impresora en tu empresa y la dejamos lista para usar.'],
+  [Headset,'Seguí trabajando','Nos ocupamos del soporte técnico y los insumos durante todo el alquiler.'],
 ] as const;
 ---
 <BaseLayout title="PS Copiers | Soluciones de impresión para empresas">
@@ -122,16 +117,16 @@ const sectors = [
         </div>
       </section>
     </Container>
-    <section class="process"><Container class="split">
-      <div class="title"><p class="eyebrow">Cómo empezar</p><h2>Alquilá en cuatro pasos</h2></div>
-      <ol>{steps.map(([name,copy],i)=><li><b>{i+1}</b><strong>{name}</strong>{copy}</li>)}</ol>
+    <section class="process" aria-labelledby="steps-title"><Container>
+      <p class="eyebrow">Cómo empezar</p>
+      <h2 id="steps-title">Tu impresora en <span>cuatro pasos</span></h2>
+      <ol>{steps.map(([Icon,name,copy],i)=><li>
+        <div aria-hidden="true"><Icon/><b>{i+1}</b></div>
+        <h3>{name}</h3><p>{copy}</p>
+      </li>)}</ol>
     </Container></section>
     <Container>
       <Coverage/>
-      <section class="split" id="sectores">
-        <div class="title"><p class="eyebrow">Sectores</p><h2>Cada actividad imprime distinto.</h2></div>
-        <div>{sectors.map(([Icon,name,copy])=><details><summary><Icon/>{name}<Plus/></summary><p>{copy}</p></details>)}</div>
-      </section>
     </Container>
     <section id="contacto"><Container><h2>¿Listo para olvidarte de los problemas de impresión?</h2><Button data-proposal="Asesoramiento general">Solicitar propuesta <ArrowRight/></Button></Container></section>
     <Proposal/>

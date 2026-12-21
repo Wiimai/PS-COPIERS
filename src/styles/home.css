@@ -166,7 +166,6 @@
 }
 .benefits li {display:flex;align-items:center;justify-content:center;gap:1rem;font-size:.9rem;line-height:1.5;padding:.2rem .5rem}
 .benefits li+li {border-left:1px solid var(--line)}
-summary svg {color:var(--brand-primary);width:2.3rem;height:2.3rem;flex:none;stroke-width:1.5}
 .tiles,.split {display:grid;grid-template-columns:26fr 33fr 37fr;gap:.8rem;margin-block:3rem}
 .title {padding:1.25rem 1.6rem 1rem 0}
 .title a {display:inline-block;color:var(--brand-primary);font-size:.88rem;margin-top:1.6rem}
@@ -185,7 +184,14 @@ summary svg {color:var(--brand-primary);width:2.3rem;height:2.3rem;flex:none;str
 .tile h3 {margin:.55rem 0;font-size:clamp(1.12rem,1.6vw,1.6rem)}
 .tile p {max-width:51%;font-weight:400;font-size:.92rem;line-height:1.28}
 .tile b {margin-top:auto;padding-top:1rem;font-size:.88rem;font-weight:650}
-.tile:hover b {text-decoration:underline}
+.tile:is(:hover,:focus-visible) {box-shadow:0 12px 26px -9px #12003755,0 0 0 2px var(--brand-secondary)}
+@media(prefers-reduced-motion:no-preference) {
+  .tile,.tile .art,.tile svg {transition:transform .35s ease,box-shadow .35s ease}
+  .tile:is(:hover,:focus-visible) {transform:translateY(-4px)}
+  .tile:is(:hover,:focus-visible) .art {transform:scale(1.045)}
+  .tile:is(:hover,:focus-visible)>svg {transform:rotate(-10deg) scale(1.12)}
+  .tile:is(:hover,:focus-visible) b svg {transform:translateX(.35rem)}
+}
 .tile .art,.compare .art {right:0;bottom:0;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 40%)}
 .servicio-tecnico {background:var(--brand-primary);color:white}
 .servicio-tecnico>svg {color:var(--brand-secondary)}
@@ -256,20 +262,32 @@ summary svg {color:var(--brand-primary);width:2.3rem;height:2.3rem;flex:none;str
   .purchase {padding-inline:1.1rem 2.25rem}
 }
 
-.process {background:linear-gradient(110deg,#090623,var(--brand-primary));color:white;padding:2rem 0}
-.process .split {margin-block:0}
-.process .eyebrow {color:var(--brand-secondary)}
-.process ol {display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:.86rem}
-.process li {position:relative;padding:0 1rem}
-.process li:not(:last-child):before {content:'';position:absolute;left:50%;width:100%;height:2px;top:1.5rem;background:var(--brand-secondary)}
-.process b {position:relative;display:grid;place-items:center;border-radius:50%;width:3rem;height:3rem;background:var(--brand-secondary);color:var(--brand-primary);font-size:1.2rem;margin:auto}
-.process strong {display:block;font-size:1rem;margin:1rem 0 .4rem}
-details {border-bottom:1px solid var(--line)}
-summary {display:flex;align-items:center;gap:1rem;cursor:pointer;font-weight:600;padding:1rem 0}
-summary svg {width:1.6rem;height:1.6rem}
-summary svg:last-child {margin-left:auto}
-details[open] summary svg:last-child {transform:rotate(45deg)}
-details p {padding:0 1rem 1rem 2.6rem}
+.process {
+  text-align:center;color:white;padding:clamp(2rem,4vw,4rem) 0;
+  background:radial-gradient(ellipse 45% 100% at 85% 120%,#b88af554,transparent),
+    radial-gradient(ellipse 48% 110% at 10% -30%,#b88af557,transparent),var(--brand-primary);
+}
+.process .eyebrow,.process h2 span {color:var(--brand-secondary)}
+.process .eyebrow {margin-bottom:.55rem;letter-spacing:.2em}
+.process h2 {margin-inline:auto;font-size:clamp(1.85rem,3vw,3rem)}
+.process ol {display:grid;grid-template-columns:repeat(4,1fr);margin-top:2rem}
+.process li {position:relative;padding-inline:.65rem}
+.process li:not(:last-child)::before {
+  content:'';position:absolute;top:2.2rem;left:calc(50% + 3rem);width:calc(100% - 6rem);height:2px;
+  background:linear-gradient(90deg,transparent,var(--brand-secondary),transparent);
+}
+.process li div {
+  display:grid;place-items:center;position:relative;margin:auto;width:4.4rem;aspect-ratio:1;
+  border-radius:50%;border:1px solid var(--brand-secondary);
+  background:linear-gradient(145deg,#b88af559,transparent);box-shadow:0 0 26px #b88af530,inset 0 0 14px #b88af533;
+}
+.process li svg {width:2rem;height:2rem}
+.process b {
+  position:absolute;bottom:-.1rem;right:-.25rem;border-radius:50%;width:1.65rem;line-height:1.65rem;
+  background:var(--brand-secondary);color:var(--brand-primary);font-size:.85rem;text-align:center;
+}
+.process h3 {margin:1.25rem 0 .6rem;font-size:clamp(1.05rem,1.48vw,1.4rem)}
+.process li p {max-width:29ch;margin:auto;color:#ffffffd9;font-size:.91rem;text-wrap:pretty}
 #contacto {background:linear-gradient(120deg,#30234c,var(--brand-primary) 65%);color:white}
 #contacto .container {display:flex;align-items:center;justify-content:space-between;padding-block:3rem;gap:2rem}
 #contacto h2 {font-size:clamp(1.8rem,3vw,3rem);max-width:23ch}
@@ -296,9 +314,8 @@ details p {padding:0 1rem 1rem 2.6rem}
   .title {padding:0 0 .5rem}
   .title a {margin-top:.75rem}
   .home .eyebrow {margin-bottom:.8rem}
-  .process .title {text-align:center}
-  .process h2 {margin:auto}
-  .process ol {margin-top:1rem}
+  .process ol {grid-template-columns:1fr 1fr;row-gap:2rem}
+  .process li:nth-child(2)::before {display:none}
 }
 @media(max-width:52rem){
   .lead::before {mask-image:linear-gradient(transparent 56%,black 76% 80%,transparent)}
@@ -318,8 +335,6 @@ details p {padding:0 1rem 1rem 2.6rem}
   .benefits li:nth-child(3) {border:0}
   .benefits .service-icon {width:1.55rem;height:1.55rem}
   .tiles,.split {margin-block:2.5rem}
-  .process ol {grid-template-columns:1fr 1fr;gap:1.5rem 0}
-  .process li:nth-child(2):before {display:none}
   #contacto .container {flex-direction:column;align-items:start}
   .compare .panel {opacity:.35}
   .rental {padding-right:3rem}
@@ -334,7 +349,14 @@ details p {padding:0 1rem 1rem 2.6rem}
   .rental {padding-top:2rem}
   .compare .versus {left:auto;right:1.25rem;top:0;transform:translateY(-50%);width:2.75rem}
   .compare .panel {width:46%;opacity:.2}
-  .process li {padding:0 .35rem}
+  .process ol {grid-template-columns:1fr;gap:1.6rem;text-align:left}
+  .process li {padding:0 0 0 5rem}
+  .process li div {position:absolute;left:0;width:3.5rem}
+  .process li svg {width:1.55rem;height:1.55rem}
+  .process b {bottom:-.4rem;right:-.4rem}
+  .process li::before {display:none}
+  .process h3 {margin-top:0}
+  .process li p {max-width:none}
   .pitch .actions {gap:.8rem}
   .home .title {padding-right:0}
 }

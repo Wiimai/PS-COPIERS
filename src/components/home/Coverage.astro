@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Check, Maximize2, X } from '@lucide/astro';
+import { ArrowRight, Timer, Maximize2, X } from '@lucide/astro';
 import mapUrl from '../../../assets/cobertura.svg?url';
 
 const areas = [
@@ -20,7 +20,7 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
       <img src={mapUrl} width="1280" height="1100" alt={mapDescription} loading="lazy"/>
     </button>
     <ul aria-label="Zonas de referencia">
-      {areas.map(area => <li><span><Check aria-hidden="true"/></span>{area}</li>)}
+      {areas.map(area => <li>{area}</li>)}
     </ul>
     <aside>
       <h3>¿No estás en la lista?</h3>
@@ -29,9 +29,10 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
     </aside>
   </div>
   <div class="experience">
-    <h3>Acompañamos a empresas para que sigan imprimiendo sin interrupciones.</h3>
-    <p><strong>40+</strong> años de experiencia</p>
-    <p><strong>100+</strong> empresas nos eligen</p>
+    <p><strong>40<span>+</span></strong> años de experiencia</p>
+    <p><strong>100<span>+</span></strong> empresas nos eligen</p>
+    <p><strong>98<span>%</span></strong> de los clientes renuevan</p>
+    <p><Timer aria-hidden="true"/>Respuestas inmediatas</p>
   </div>
   <dialog aria-labelledby="map-title">
     <form method="dialog">
@@ -66,21 +67,23 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
   img {display:block;width:100%;height:auto}
   ul {display:grid;gap:.58rem}
   li {display:flex;align-items:center;gap:.65rem;font-size:.9rem;font-weight:520;line-height:1.35}
-  li span {
-    display:grid;place-items:center;background:var(--brand-primary);color:white;
-    border-radius:50%;width:1.05rem;height:1.05rem;flex:none;
+  li::before {
+    content:'';width:1.2rem;height:1.2rem;flex:none;background:var(--brand-secondary);
+    mask:url('../../../assets/icons/Check-circulorelleno.svg') center/contain no-repeat;
   }
-  li span :global(svg) {width:.73rem;height:.73rem;stroke-width:3}
   aside {padding:clamp(1rem,1.65vw,1.85rem);background:linear-gradient(135deg,#f9f6ff,#b88af529);border-radius:1rem}
   aside h3 {font-size:1.05rem}
   aside button {text-align:left}
   .experience {
-    margin-top:2rem;padding-block:1.7rem;display:grid;grid-template-columns:1.65fr 1fr 1fr;
-    align-items:center;border-block:1px solid var(--line);
+    margin-top:2.5rem;padding-block:1.8rem;display:grid;grid-template-columns:repeat(4,1fr);
+    background:linear-gradient(115deg,#b88af540,#b88af510 48%,#b88af53d);
+    border:1px solid #b88af566;border-radius:1.2rem;box-shadow:0 12px 28px -20px #12003755;
   }
-  .experience h3 {max-width:32ch;line-height:1.35;padding-right:1.25rem}
-  .experience p {text-align:center;border-left:1px solid var(--brand-secondary);font-size:.92rem}
-  strong {display:block;font-size:clamp(2rem,3vw,2.9rem);letter-spacing:-.055em;line-height:1.2}
+  .experience p {text-align:center;font-size:.92rem;font-weight:550;text-wrap:balance;padding-inline:.5rem}
+  .experience p+p {border-left:1px solid #b88af599}
+  strong,.experience :global(svg) {display:block;margin:0 auto .55rem;font-size:clamp(2.2rem,3.6vw,3.4rem);letter-spacing:-.055em;line-height:1}
+  strong span {color:var(--brand-secondary)}
+  .experience :global(svg) {width:1em;height:1em;filter:drop-shadow(3px 2px var(--brand-secondary))}
   dialog {width:min(95%,48rem);padding:1rem;border:0;border-radius:1rem;color:var(--brand-primary)}
   dialog::backdrop {background:#120037ad}
   dialog form {display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
@@ -103,8 +106,7 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
     aside {display:block;padding:1.4rem}
     aside button {margin-top:.5rem}
     .experience {grid-template-columns:1fr 1fr;row-gap:1.25rem}
-    .experience h3 {grid-column:1/-1;text-align:center;margin-inline:auto;padding:0}
-    .experience p {padding-inline:.5rem;font-size:.82rem}
-    .experience p:first-of-type {border:none}
+    .experience p {font-size:.82rem}
+    .experience p:nth-child(odd) {border:none}
   }
 </style>

@@ -12,7 +12,6 @@ export const navigation = [
   { label: 'Equipos Ricoh', href: '/equipos/' },
   { label: 'Por qué alquilar', href: '/#alquiler' },
   { label: 'Cobertura', href: '/#cobertura' },
-  { label: 'Sectores', href: '/#sectores' },
   { label: 'Contacto', href: '/#contacto' },
 ] as const;
 
