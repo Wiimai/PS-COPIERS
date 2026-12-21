@@ -1,0 +1,110 @@
+---
+import { ArrowRight, Check, Maximize2, X } from '@lucide/astro';
+import mapUrl from '../../../assets/cobertura.svg?url';
+
+const areas = [
+  'CABA', 'Tigre', 'San Miguel', 'Ituzaingó', 'Morón', 'La Matanza',
+  'Avellaneda', 'Lanús', 'Lomas de Zamora',
+];
+const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, oeste y sur del Gran Buenos Aires.';
+---
+<section id="cobertura" aria-labelledby="coverage-title">
+  <div class="coverage-grid">
+    <div class="intro-zone">
+      <p class="eyebrow">Cobertura</p>
+      <h2 id="coverage-title">Estamos donde nos necesitás.</h2>
+      <p class="description">Cubrimos toda CABA. En el Gran Buenos Aires, confirmá la cobertura según tu dirección.</p>
+      <button type="button" data-map aria-haspopup="dialog">Ampliar mapa <Maximize2/></button>
+    </div>
+    <button type="button" class="map" data-map aria-haspopup="dialog" aria-label="Ampliar mapa de cobertura">
+      <img src={mapUrl} width="1280" height="1100" alt={mapDescription} loading="lazy"/>
+    </button>
+    <ul aria-label="Zonas de referencia">
+      {areas.map(area => <li><span><Check aria-hidden="true"/></span>{area}</li>)}
+    </ul>
+    <aside>
+      <h3>¿No estás en la lista?</h3>
+      <p>Contanos dónde está tu empresa y evaluamos tu caso.</p>
+      <button type="button" data-proposal="Cobertura">Consultar cobertura <ArrowRight/></button>
+    </aside>
+  </div>
+  <div class="experience">
+    <h3>Acompañamos a empresas para que sigan imprimiendo sin interrupciones.</h3>
+    <p><strong>40+</strong> años de experiencia</p>
+    <p><strong>100+</strong> empresas nos eligen</p>
+  </div>
+  <dialog aria-labelledby="map-title">
+    <form method="dialog">
+      <h3 id="map-title">Mapa de cobertura</h3>
+      <button aria-label="Cerrar mapa"><X/></button>
+    </form>
+    <img src={mapUrl} width="1280" height="1100" alt={mapDescription} loading="lazy"/>
+    <p>Cobertura orientativa en el Gran Buenos Aires. Consultanos por otras localidades e islas.</p>
+  </dialog>
+</section>
+<script>
+  document.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('#cobertura [data-map]')) {
+      document.querySelector<HTMLDialogElement>('#cobertura dialog')?.showModal();
+    }
+  });
+</script>
+<style>
+  #cobertura {margin-block:3rem}
+  .coverage-grid {
+    display:grid;grid-template-columns:1.12fr 1.65fr .83fr 1.04fr;
+    gap:clamp(1rem,2.2vw,2rem);align-items:center;
+  }
+  .intro-zone {align-self:start;padding-top:.65rem}
+  .intro-zone .eyebrow {display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
+  .eyebrow::before {content:'';width:2rem;height:2px;background:var(--brand-secondary)}
+  h2 {max-width:15ch}
+  .intro-zone .description,aside p,dialog p {font-size:.93rem;color:#514d60;margin-top:1rem}
+  .intro-zone button,aside button {display:inline-flex;align-items:center;min-height:2.75rem;margin-top:1rem;font-size:.9rem}
+  button :global(svg) {color:var(--brand-primary)}
+  #cobertura .map {border-radius:1rem;overflow:hidden;cursor:zoom-in;background:#f6f5fa}
+  img {display:block;width:100%;height:auto}
+  ul {display:grid;gap:.58rem}
+  li {display:flex;align-items:center;gap:.65rem;font-size:.9rem;font-weight:520;line-height:1.35}
+  li span {
+    display:grid;place-items:center;background:var(--brand-primary);color:white;
+    border-radius:50%;width:1.05rem;height:1.05rem;flex:none;
+  }
+  li span :global(svg) {width:.73rem;height:.73rem;stroke-width:3}
+  aside {padding:clamp(1rem,1.65vw,1.85rem);background:linear-gradient(135deg,#f9f6ff,#b88af529);border-radius:1rem}
+  aside h3 {font-size:1.05rem}
+  aside button {text-align:left}
+  .experience {
+    margin-top:2rem;padding-block:1.7rem;display:grid;grid-template-columns:1.65fr 1fr 1fr;
+    align-items:center;border-block:1px solid var(--line);
+  }
+  .experience h3 {max-width:32ch;line-height:1.35;padding-right:1.25rem}
+  .experience p {text-align:center;border-left:1px solid var(--brand-secondary);font-size:.92rem}
+  strong {display:block;font-size:clamp(2rem,3vw,2.9rem);letter-spacing:-.055em;line-height:1.2}
+  dialog {width:min(95%,48rem);padding:1rem;border:0;border-radius:1rem;color:var(--brand-primary)}
+  dialog::backdrop {background:#120037ad}
+  dialog form {display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
+  dialog form button {width:2.75rem;height:2.75rem}
+  dialog img {max-height:68svh;object-fit:contain;border-radius:.6rem}
+  @media(max-width:68rem) {
+    .coverage-grid {grid-template-columns:1.25fr 1fr;gap:1.5rem}
+    .intro-zone {grid-column:1/-1;padding:0}
+    .intro-zone .description {max-width:64ch}
+    .intro-zone button {margin-top:.3rem}
+    aside {grid-column:1/-1;display:grid;grid-template-columns:1fr auto;column-gap:1rem;align-items:center}
+    aside p {margin-top:.3rem}
+    aside button {grid-column:2;grid-row:1/3;margin:0}
+  }
+  @media(max-width:42rem) {
+    .coverage-grid {grid-template-columns:1fr;gap:1.25rem}
+    .map {width:min(100%,26rem);justify-self:center}
+    ul {grid-template-columns:1fr 1fr;gap:.85rem .45rem}
+    li {font-size:.83rem;gap:.4rem}
+    aside {display:block;padding:1.4rem}
+    aside button {margin-top:.5rem}
+    .experience {grid-template-columns:1fr 1fr;row-gap:1.25rem}
+    .experience h3 {grid-column:1/-1;text-align:center;margin-inline:auto;padding:0}
+    .experience p {padding-inline:.5rem;font-size:.82rem}
+    .experience p:first-of-type {border:none}
+  }
+</style>

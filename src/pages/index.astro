@@ -4,10 +4,11 @@ import Container from '../components/ui/Container.astro';
 import ButtonLink from '../components/ui/ButtonLink.astro';
 import Button from '../components/ui/Button.astro';
 import EquipmentShowcase from '../components/home/EquipmentShowcase.astro';
+import Coverage from '../components/home/Coverage.astro';
 import Proposal from '../components/home/Proposal.astro';
 import Art from '../components/home/EquipmentArt.astro';
 
-import { MapPin, ArrowUpRight, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight, Check, ShoppingBag, CalendarDays } from '@lucide/astro';
+import { ArrowUpRight, Building, GraduationCap, BriefcaseBusiness, Plus, ArrowRight, Check, ShoppingBag, CalendarDays } from '@lucide/astro';
 import '../styles/home.css';
 
 import Printer from '../../assets/icons/Impresora.svg?url';
@@ -116,10 +117,7 @@ const sectors = [
       <ol>{[['Necesidad','¿Qué querés resolver?'],['Volumen','¿Cuánto imprimís por mes?'],['Equipos','¿Qué usás hoy?'],['Ubicación','¿En qué localidad trabajás?']].map(([name,copy],i)=><li><b>{i+1}</b><strong>{name}</strong>{copy}</li>)}</ol>
     </Container></section>
     <Container>
-      <section class="split" id="cobertura">
-        <div class="title"><p class="eyebrow">Cobertura</p><h2>¿Dónde necesitás el servicio?</h2></div>
-        <div class="coverage"><div class="map"><MapPin/></div><div><h3>Consultá por tu zona</h3><p>Indicá tu localidad y el servicio que necesitás para evaluar la cobertura.</p><button data-proposal="Cobertura">Consultar cobertura <ArrowRight/></button></div></div>
-      </section>
+      <Coverage/>
       <section class="split" id="sectores">
         <div class="title"><p class="eyebrow">Sectores</p><h2>Cada actividad imprime distinto.</h2></div>
         <div>{sectors.map(([Icon,name,copy])=><details><summary><Icon/>{name}<Plus/></summary><p>{copy}</p></details>)}</div>
