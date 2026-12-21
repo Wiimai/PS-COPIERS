@@ -74,7 +74,7 @@
 .art.hero {aspect-ratio:1323/1189;isolation:isolate}
 .lead .hero {
   width:min(64%,102dvh);right:-10%;bottom:0;overflow:visible;
-  translate:0 2%;
+  translate:0 5%;
 }
 /* Fundir solo el escenario para mantener nítida la impresora. */
 .hero .stage {
