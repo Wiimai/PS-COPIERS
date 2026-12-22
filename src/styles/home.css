@@ -100,9 +100,9 @@
   mix-blend-mode:screen;
 }
 .hero .stage .halo {position:absolute;inset:0;width:100%;height:100%}
-.hero .platform {top:58%;width:116%}
+.hero .platform {top:56%;left:20%;width:82%;height:37%}
 .hero::before {
-  content:'';position:absolute;inset:69% -30% 0;
+  content:'';position:absolute;inset:66% -8% 6% 12%;
   background:
     radial-gradient(ellipse 5% 48% at 25% 72%,#fff,transparent),
     radial-gradient(ellipse 5% 52% at 70% 68%,#fffe,transparent),
@@ -120,7 +120,7 @@
   to {transform:translate(9%,-6%);opacity:1}
 }
 .hero::after {
-  content:'';position:absolute;inset:0;
+  content:'';position:absolute;inset:-4.4% 0 4.4%;
   background:
     radial-gradient(ellipse 4% 1% at 31.2% 79%,#12003799,transparent),
     radial-gradient(ellipse 4% 1% at 54.8% 82.4%,#12003799,transparent),
@@ -133,7 +133,7 @@
   clip-path:polygon(5.5% 29%,13% 23%,24.8% 18%,30.7% 20.7%,31% 19.7%,36% 18.2%,39.5% 18.8%,40.5% 13.3%,47% 9.5%,52.5% 7.2%,57% 7%,72% 8.2%,82% 10%,84.7% 11.5%,86% 11.5%,87% 20%,85% 76.9%,81% 81%,83% 85%,82% 87%,77% 87%,78% 91%,76% 92%,70% 91%,68% 94.6%,65% 94.5%,64% 92.5%,58.5% 91.5%,58% 93%,55% 92.6%,54.8% 91%,42% 88%,41% 89.5%,38.6% 89%,38% 87%,24% 83%,22% 83%,21% 82%,17.8% 81%,17.2% 67%,15.8% 67%,15.5% 65%,17.2% 64%,17% 62%,14.3% 59%,17% 57.5%,16.3% 42%,13.5% 40%,10.5% 34%);
 }
 .hero .hero-printer {
-  position:absolute;width:48%;left:26%;top:16.6%;z-index:1;
+  position:absolute;width:48%;left:26%;top:12.2%;z-index:1;
 }
 .hero-printer img {
   width:100%;
