@@ -112,14 +112,19 @@
   from {transform:translate(-9%,4%);opacity:.4}
   to {transform:translate(9%,-6%);opacity:1}
 }
-.hero::after {
-  content:'';position:absolute;inset:-4.4% 0 4.4%;
+/* Las tres ruedas se apoyan a distintas alturas en la foto. */
+.hero-printer::before {
+  content:'';position:absolute;inset:0 -25% -25%;z-index:-1;
   background:
-    radial-gradient(ellipse 4% 1% at 31.2% 79%,#12003799,transparent),
-    radial-gradient(ellipse 4% 1% at 54.8% 82.4%,#12003799,transparent),
-    radial-gradient(ellipse 4% 1% at 69.5% 74%,#12003788,transparent),
-    radial-gradient(ellipse 24% 5% at 51% 78%,#120037cf,transparent),
-    radial-gradient(ellipse 28% 4% at 66% 74%,#12003780,transparent);
+    radial-gradient(ellipse 5% 1% at 24% 74.9%,#120037b3,transparent),
+    radial-gradient(ellipse 5% 1% at 56.7% 78.8%,#120037b3,transparent),
+    radial-gradient(ellipse 5% 1% at 77.3% 68.8%,#12003799,transparent),
+    radial-gradient(ellipse 3% 3% at 24% 75%,#12003752,transparent),
+    radial-gradient(ellipse 3% 3% at 56.7% 79%,#12003752,transparent),
+    radial-gradient(ellipse 3% 3% at 77.3% 69%,#12003744,transparent),
+    radial-gradient(ellipse 31% 6% at 45% 74%,#120037b3,transparent),
+    radial-gradient(ellipse 29% 6% at 67% 69%,#12003780,transparent),
+    radial-gradient(ellipse 26% 9% at 40% 81%,#ffffff70,transparent);
 }
 .art .machine {
   width:100%;z-index:1;
@@ -128,13 +133,6 @@
 }
 .hero .hero-printer {
   position:absolute;width:48%;aspect-ratio:1122/1402;left:26%;top:12.2%;z-index:1;
-}
-.hero-printer .reflection {
-  z-index:-1;opacity:.36;pointer-events:none;
-  transform-origin:center 94%;transform:scaleY(-1);
-  /* Suavizar el lateral que se aleja del plano de las ruedas delanteras. */
-  mask-image:radial-gradient(ellipse 53% 29% at 34% 100%,black 28%,transparent 100%);
-  filter:blur(2px);
 }
 .hero-printer img {
   width:100%;
