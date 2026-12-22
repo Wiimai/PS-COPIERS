@@ -1,10 +1,13 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Halo from '../../../assets/hero/aureola.svg';
 import backdrop from '../../../assets/hero/fondo-234.png';
 import heroPrinter from '../../../assets/equipment/ricoh-portada-reflejo.png';
 import printer from '../../../assets/equipment/im-c3000.jpg';
-import artwork from '../../../assets/servicios.png';
+import repair from '../../../assets/services/tecnico.png';
+import toner from '../../../assets/services/insumos.png';
+import rent from '../../../assets/services/alquiler.png';
+import cost from '../../../assets/services/costo.png';
 
 interface Props { view: 'hero' | 'panel' | 'toner' | 'repair' | 'rent' | 'cost' }
 const { view } = Astro.props;
@@ -13,7 +16,7 @@ const printerPhoto = {
   src: heroPrinter, widths: [640, 800, heroPrinter.width], sizes: '(max-width: 52rem) 53vw, 27vw',
   format: 'webp' as const, quality: 95, loading: 'eager' as const,
 };
-const services = !hero && view !== 'panel' ? await getImage({ src: artwork, format: 'webp', quality: 94 }) : null;
+const services = { repair, toner, rent, cost };
 ---
 <span class:list={['art', view]} aria-hidden={!hero}>
   {hero ? (
@@ -27,9 +30,14 @@ const services = !hero && view !== 'panel' ? await getImage({ src: artwork, form
         <Image {...printerPhoto} alt="Multifuncional Ricoh" fetchpriority="high" />
       </span>
     </>
-  ) : services ? (
-    <img src={services.src} alt="" width={artwork.width} height={artwork.height} loading="lazy" />
-  ) : (
+  ) : view === 'panel' ? (
     <img class="machine" src={printer.src} width={printer.width} height={printer.height} alt="" loading="lazy" />
+  ) : (
+    <>
+      {view === 'rent' && <span class="rent-ring"><span /></span>}
+      <Image src={services[view]} alt="" widths={[480, 800, 1120]}
+        sizes="(max-width: 40rem) 95vw, (max-width: 68rem) 48vw, 32vw"
+        format="webp" quality={92} loading="lazy" />
+    </>
   )}
 </span>

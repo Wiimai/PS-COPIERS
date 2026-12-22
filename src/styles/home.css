@@ -171,7 +171,7 @@
   .tile:is(:hover,:focus-visible)>svg {transform:rotate(-10deg) scale(1.12)}
   .tile:is(:hover,:focus-visible) b svg {transform:translateX(.35rem)}
 }
-.tile .art,.compare .art {right:0;bottom:0;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 40%)}
+.compare .art {right:0;bottom:0;z-index:-1;mask-image:linear-gradient(90deg,transparent,black 40%)}
 .servicio-tecnico {background:var(--brand-primary);color:white}
 .servicio-tecnico>svg {color:var(--brand-secondary)}
 .insumos {background:linear-gradient(120deg,#f6f5fa,#ece9f3)}
@@ -180,20 +180,48 @@
 .alquiler {grid-column:span 2;color:white;background:linear-gradient(105deg,var(--brand-primary) 12%,var(--brand-secondary))}
 .alquiler p {max-width:36%;font-size:1rem}
 .alquiler h3 {font-size:clamp(1.3rem,1.8vw,1.8rem)}
-/* Ventanas sobre las ilustraciones de servicios.png (1087 × 471). */
-.tile .art {height:100%;mask-image:linear-gradient(90deg,transparent,black 24%)}
-.tile .art img {height:243%;transform:translate(var(--x),-6.16%)}
-.tile .repair {width:50%;--x:-41.86%}
-.repair img {width:658%}
-.tile .toner {width:53%;--x:-76.08%}
-.toner img {width:506%}
-.tile .cost {
-  width:45%;height:79%;--x:-14.8%;
-  clip-path:polygon(51% 0,100% 0,100% 100%,0 100%,0 47%,31% 47%,31% 28%,51% 28%);
+.tile .art {inset:0;z-index:-1}
+.tile .art img {width:100%;height:100%;object-fit:cover}
+.tile .repair img {width:72%;left:28%;object-position:center 47%}
+.repair::after {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,var(--brand-primary) 29%,#120037eb 42%,#12003777 61%,transparent 86%);
 }
-.tile .cost img {width:914%;height:313%;transform:translate(var(--x),-60%)}
-.tile .rent {width:63%;--x:-52.43%}
-.tile .rent img {width:230%;height:247%;transform:translate(var(--x),-51.4%)}
+.tile .toner img {object-position:24% center}
+.tile .cost img {object-position:58% bottom}
+.tile .rent {
+  background:
+    radial-gradient(ellipse 30% 110% at 76% 55%,#fff9,transparent),
+    radial-gradient(ellipse 47% 150% at 88% 40%,var(--brand-secondary) 15%,transparent),
+    linear-gradient(110deg,var(--brand-primary) 20%,#b88af566);
+}
+.rent::before {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(#ffffff14 1px,transparent 1px),linear-gradient(90deg,#ffffff14 1px,transparent 1px);
+  background-size:24px 24px;mask-image:radial-gradient(ellipse at 64% 45%,black,transparent 65%);
+}
+.tile .rent img {
+  width:45.5%;height:auto;left:auto;right:1%;top:auto;bottom:-3%;
+  clip-path:inset(0 2.6% 1.5% 2.5%);
+}
+.rent-ring {
+  position:absolute;width:65%;aspect-ratio:1;left:39%;top:7%;border-radius:50%;
+  border:1px solid #ffffffa8;box-shadow:0 0 12px #ffffff30,inset 0 0 16px #b88af55c;
+  transform:rotate(-48deg);
+}
+.rent-ring span {
+  position:absolute;left:50%;top:0;translate:-50% -50%;width:4px;height:4px;
+  border-radius:50%;background:white;box-shadow:0 0 6px 3px white,0 0 18px 9px var(--brand-secondary);
+}
+.rent-ring span::before,.rent-ring span::after {
+  content:'';position:absolute;left:50%;top:50%;translate:-50% -50%;width:3rem;height:1px;
+  background:linear-gradient(90deg,transparent,white,transparent);
+}
+.rent-ring span::after {rotate:90deg;width:2rem}
+@media(prefers-reduced-motion:no-preference) {
+  .rent-ring {animation:rent-light 4s ease-in-out infinite alternate}
+  @keyframes rent-light {from {transform:rotate(-78deg)} to {transform:rotate(-25deg)}}
+}
 .split {grid-template-columns:26fr 71fr;align-items:center}
 .panel {width:100%;aspect-ratio:1}
 .panel .machine {width:295%;left:-98%;top:-40%}
@@ -282,12 +310,12 @@
   .tiles {grid-template-columns:repeat(2,1fr)}
   .tiles .title {grid-row:auto;grid-column:1/-1}
   .alquiler {grid-column:auto}
-  .tile .rent {
-    width:52%;height:auto;aspect-ratio:1.65;max-height:77%;
-    mask-image:linear-gradient(90deg,transparent,black 22%),linear-gradient(transparent,black 17%);
-    mask-composite:intersect;
+  .tile .rent::after {
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(110deg,var(--brand-primary) 24%,transparent 70%);
   }
-  .tile .rent img {width:304%;transform:translate(-62.4%,-51.4%)}
+  .tile .rent img {width:64%;right:-14%}
+  .rent-ring {width:80%;left:49%;top:38%}
   .alquiler p {max-width:52%;font-size:.9rem}
   .split {grid-template-columns:1fr}
   .title {padding:0 0 .5rem}
