@@ -112,19 +112,15 @@
   from {transform:translate(-9%,4%);opacity:.4}
   to {transform:translate(9%,-6%);opacity:1}
 }
-/* Las tres ruedas se apoyan a distintas alturas en la foto. */
+/* El PNG incluye el reflejo. Solo añadimos sombra bajo el equipo. */
 .hero-printer::before {
   content:'';position:absolute;inset:0 -25% -25%;z-index:-1;
   background:
     radial-gradient(ellipse 5% 1% at 24% 74.9%,#120037b3,transparent),
     radial-gradient(ellipse 5% 1% at 56.7% 78.8%,#120037b3,transparent),
     radial-gradient(ellipse 5% 1% at 77.3% 68.8%,#12003799,transparent),
-    radial-gradient(ellipse 3% 3% at 24% 75%,#12003752,transparent),
-    radial-gradient(ellipse 3% 3% at 56.7% 79%,#12003752,transparent),
-    radial-gradient(ellipse 3% 3% at 77.3% 69%,#12003744,transparent),
     radial-gradient(ellipse 31% 6% at 45% 74%,#120037b3,transparent),
-    radial-gradient(ellipse 29% 6% at 67% 69%,#12003780,transparent),
-    radial-gradient(ellipse 26% 9% at 40% 81%,#ffffff70,transparent);
+    radial-gradient(ellipse 29% 6% at 67% 69%,#12003780,transparent);
 }
 .art .machine {
   width:100%;z-index:1;
@@ -132,12 +128,13 @@
   clip-path:polygon(5.5% 29%,13% 23%,24.8% 18%,30.7% 20.7%,31% 19.7%,36% 18.2%,39.5% 18.8%,40.5% 13.3%,47% 9.5%,52.5% 7.2%,57% 7%,72% 8.2%,82% 10%,84.7% 11.5%,86% 11.5%,87% 20%,85% 76.9%,81% 81%,83% 85%,82% 87%,77% 87%,78% 91%,76% 92%,70% 91%,68% 94.6%,65% 94.5%,64% 92.5%,58.5% 91.5%,58% 93%,55% 92.6%,54.8% 91%,42% 88%,41% 89.5%,38.6% 89%,38% 87%,24% 83%,22% 83%,21% 82%,17.8% 81%,17.2% 67%,15.8% 67%,15.5% 65%,17.2% 64%,17% 62%,14.3% 59%,17% 57.5%,16.3% 42%,13.5% 40%,10.5% 34%);
 }
 .hero .hero-printer {
-  position:absolute;width:48%;aspect-ratio:1122/1402;left:26%;top:12.2%;z-index:1;
+  position:absolute;width:48.8%;aspect-ratio:1022/1254;left:26%;top:12.7%;z-index:1;
 }
 .hero-printer img {
   width:100%;
   /* Ocultar los restos blancos del margen izquierdo del PNG. */
-  clip-path:inset(0 0 0 4.25%);
+  clip-path:inset(0 0 0 4.2%);
+  mask-image:linear-gradient(black 80%,transparent 96%);
 }
 .benefits .service-icon {filter:brightness(.18) saturate(6)}
 .service-icon {width:2.6rem;height:auto;flex:none}
