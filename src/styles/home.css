@@ -43,7 +43,7 @@
     radial-gradient(ellipse 38% 45% at 83% 0%,#b88af590,transparent),
     radial-gradient(ellipse 41% 67% at 71% 56%,var(--brand-secondary),transparent),
     linear-gradient(110deg,white 26%,#b88af547 47%,var(--brand-primary) 94%);
-  mask-image:linear-gradient(black 75%,#000d 82%,#0003 92%,transparent);
+  mask-image:linear-gradient(black 62%,transparent 90%);
 }
 .lead .container {position:relative;display:flex;align-items:center;padding-top:4rem}
 @media(min-width:52.01rem) {
@@ -85,9 +85,9 @@
   mask-composite:intersect;
 }
 .hero .halo-background {
-  width:120%;left:-15%;top:-12%;
-  mask-image:linear-gradient(90deg,transparent,black 32% 90%,transparent),
-    linear-gradient(transparent 9%,black 37% 62%,transparent 75%);
+  width:max(132%,74vw);height:123%;left:-29%;top:-16%;
+  mask-image:linear-gradient(90deg,transparent,#0003 12%,black 44%),
+    linear-gradient(transparent,black 30% 65%,transparent 96%);
   mask-composite:intersect;
 }
 .hero .stage::before {
@@ -100,15 +100,6 @@
   mix-blend-mode:screen;
 }
 .hero .stage .halo {position:absolute;inset:0;width:100%;height:100%}
-.hero .platform {top:49.5%;left:-9%;width:111%;height:50%}
-.hero::before {
-  content:'';position:absolute;inset:66% -8% 6% -16%;
-  background:
-    radial-gradient(ellipse 5% 48% at 25% 72%,#fff,transparent),
-    radial-gradient(ellipse 5% 52% at 70% 68%,#fffe,transparent),
-    radial-gradient(ellipse 48% 10% at 50% 55%,#fff,transparent),
-    radial-gradient(ellipse 45% 43% at 50% 54%,#12003788,#b88af566 65%,transparent);
-}
 @media (prefers-reduced-motion:no-preference) {
   .hero .stage::before {animation:ps-luz 12s ease-in-out infinite alternate}
   .halo .orbita {transform-origin:500px 521px;animation:ps-giro 16s linear infinite}
@@ -125,7 +116,8 @@
     radial-gradient(ellipse 4% 1% at 31.2% 79%,#12003799,transparent),
     radial-gradient(ellipse 4% 1% at 54.8% 82.4%,#12003799,transparent),
     radial-gradient(ellipse 4% 1% at 69.5% 74%,#12003788,transparent),
-    radial-gradient(ellipse 26% 4% at 50% 79%,#12003770,transparent);
+    radial-gradient(ellipse 24% 5% at 51% 78%,#120037cf,transparent),
+    radial-gradient(ellipse 28% 4% at 66% 74%,#12003780,transparent);
 }
 .art .machine {
   width:100%;z-index:1;
@@ -133,7 +125,21 @@
   clip-path:polygon(5.5% 29%,13% 23%,24.8% 18%,30.7% 20.7%,31% 19.7%,36% 18.2%,39.5% 18.8%,40.5% 13.3%,47% 9.5%,52.5% 7.2%,57% 7%,72% 8.2%,82% 10%,84.7% 11.5%,86% 11.5%,87% 20%,85% 76.9%,81% 81%,83% 85%,82% 87%,77% 87%,78% 91%,76% 92%,70% 91%,68% 94.6%,65% 94.5%,64% 92.5%,58.5% 91.5%,58% 93%,55% 92.6%,54.8% 91%,42% 88%,41% 89.5%,38.6% 89%,38% 87%,24% 83%,22% 83%,21% 82%,17.8% 81%,17.2% 67%,15.8% 67%,15.5% 65%,17.2% 64%,17% 62%,14.3% 59%,17% 57.5%,16.3% 42%,13.5% 40%,10.5% 34%);
 }
 .hero .hero-printer {
-  position:absolute;width:48%;left:26%;top:12.2%;z-index:1;
+  position:absolute;width:48%;aspect-ratio:1122/1402;left:26%;top:12.2%;z-index:1;
+}
+.hero-printer .reflection {
+  position:absolute;inset:0 0 -32%;z-index:-1;opacity:.4;pointer-events:none;
+  mask-image:linear-gradient(black 69%,transparent 98%);
+  filter:blur(.65px);
+}
+/* Cada cara se refleja sobre la línea de apoyo de sus ruedas. */
+.reflection .front {
+  transform-origin:60% 98.5%;transform:skewY(14deg) scaleY(-1);
+  clip-path:inset(0 36.5% 0 4.25%);
+}
+.reflection .side {
+  transform-origin:63.5% 98.85%;transform:skewY(-50deg) scaleY(-1);
+  clip-path:inset(0 0 0 63.5%);
 }
 .hero-printer img {
   width:100%;
@@ -301,6 +307,11 @@
   .process li:nth-child(2)::before {display:none}
 }
 @media(max-width:52rem){
+  .hero .halo-background {
+    width:130%;left:-15%;
+    mask-image:linear-gradient(90deg,transparent,black 24% 84%,transparent),
+      linear-gradient(transparent 12%,black 44% 68%,transparent 95%);
+  }
   .lead::before {mask-image:linear-gradient(transparent 56%,black 76% 80%,transparent)}
   .lead-track {--overlap:4rem}
   .scene {display:block;order:2;flex:1;position:relative;min-height:calc(12rem + var(--overlap));margin-top:.5rem}

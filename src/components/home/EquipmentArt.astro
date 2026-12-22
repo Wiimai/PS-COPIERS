@@ -1,8 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Halo from '../../../assets/hero/aureola.svg';
-import platform from '../../../assets/hero/base-fina.png';
-import backdrop from '../../../assets/hero/fondo-violeta.png';
+import backdrop from '../../../assets/hero/fondo-reflejo.png';
 import heroPrinter from '../../../assets/equipment/ricoh-portada-definitiva.png';
 import printer from '../../../assets/equipment/im-c3000.jpg';
 import artwork from '../../../assets/servicios.png';
@@ -10,22 +9,26 @@ import artwork from '../../../assets/servicios.png';
 interface Props { view: 'hero' | 'panel' | 'toner' | 'repair' | 'rent' | 'cost' }
 const { view } = Astro.props;
 const hero = view === 'hero';
+const printerPhoto = {
+  src: heroPrinter, widths: [640, 800, 1122], sizes: '(max-width: 52rem) 53vw, 27vw',
+  format: 'webp' as const, quality: 95, loading: 'eager' as const,
+};
 const services = !hero && view !== 'panel' ? await getImage({ src: artwork, format: 'webp', quality: 94 }) : null;
 ---
 <span class:list={['art', view]} aria-hidden={!hero}>
   {hero ? (
     <>
       <Image src={backdrop} alt="" class="halo-background" widths={[480, 800, 1254]}
-        sizes="(max-width: 52rem) 130vw, 66vw" format="webp" quality={88} loading="eager" />
+        sizes="(max-width: 52rem) 140vw, 73vw" format="webp" quality={94} loading="eager" />
       <span class="stage" aria-hidden="true">
         <Halo class="halo" />
       </span>
-      <Image src={platform} alt="" class="platform" widths={[768, 1080, 1600, 2172]}
-        sizes="(max-width: 52rem) 120vw, 61vw" format="webp" quality={94} loading="eager" />
       <span class="hero-printer">
-        <Image src={heroPrinter} alt="Multifuncional Ricoh" widths={[640, 800, 1122]}
-          sizes="(max-width: 52rem) 53vw, 27vw" format="webp" quality={95}
-          fetchpriority="high" loading="eager" />
+        <Image {...printerPhoto} alt="Multifuncional Ricoh" fetchpriority="high" />
+        <span class="reflection" aria-hidden="true">
+          <Image {...printerPhoto} alt="" class="front" />
+          <Image {...printerPhoto} alt="" class="side" />
+        </span>
       </span>
     </>
   ) : services ? (
