@@ -130,18 +130,11 @@
   position:absolute;width:48%;aspect-ratio:1122/1402;left:26%;top:12.2%;z-index:1;
 }
 .hero-printer .reflection {
-  position:absolute;inset:0 0 -32%;z-index:-1;opacity:.4;pointer-events:none;
-  mask-image:linear-gradient(black 69%,transparent 98%);
-  filter:blur(.65px);
-}
-/* Cada cara se refleja sobre la línea de apoyo de sus ruedas. */
-.reflection .front {
-  transform-origin:60% 98.5%;transform:skewY(14deg) scaleY(-1);
-  clip-path:inset(0 36.5% 0 4.25%);
-}
-.reflection .side {
-  transform-origin:63.5% 98.85%;transform:skewY(-50deg) scaleY(-1);
-  clip-path:inset(0 0 0 63.5%);
+  z-index:-1;opacity:.36;pointer-events:none;
+  transform-origin:center 94%;transform:scaleY(-1);
+  /* Suavizar el lateral que se aleja del plano de las ruedas delanteras. */
+  mask-image:radial-gradient(ellipse 53% 29% at 34% 100%,black 28%,transparent 100%);
+  filter:blur(2px);
 }
 .hero-printer img {
   width:100%;

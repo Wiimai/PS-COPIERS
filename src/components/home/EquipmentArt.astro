@@ -25,10 +25,7 @@ const services = !hero && view !== 'panel' ? await getImage({ src: artwork, form
       </span>
       <span class="hero-printer">
         <Image {...printerPhoto} alt="Multifuncional Ricoh" fetchpriority="high" />
-        <span class="reflection" aria-hidden="true">
-          <Image {...printerPhoto} alt="" class="front" />
-          <Image {...printerPhoto} alt="" class="side" />
-        </span>
+        <Image {...printerPhoto} alt="" class="reflection" aria-hidden="true" />
       </span>
     </>
   ) : services ? (
