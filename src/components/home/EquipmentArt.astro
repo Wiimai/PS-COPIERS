@@ -1,7 +1,7 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import Halo from '../../../assets/hero/aureola.svg';
-import backdrop from '../../../assets/hero/fondo-reflejo.png';
+import backdrop from '../../../assets/hero/fondo-234.png';
 import heroPrinter from '../../../assets/equipment/ricoh-portada-definitiva.png';
 import printer from '../../../assets/equipment/im-c3000.jpg';
 import artwork from '../../../assets/servicios.png';
@@ -19,7 +19,7 @@ const services = !hero && view !== 'panel' ? await getImage({ src: artwork, form
   {hero ? (
     <>
       <Image src={backdrop} alt="" class="halo-background" widths={[480, 800, 1254]}
-        sizes="(max-width: 52rem) 140vw, 73vw" format="webp" quality={94} loading="eager" />
+        sizes="(max-width: 52rem) 119vw, 55vw" format="webp" quality={94} loading="eager" />
       <span class="stage" aria-hidden="true">
         <Halo class="halo" />
       </span>
