@@ -131,7 +131,6 @@
   clip-path:inset(0 0 0 4.2%);
   mask-image:linear-gradient(black 80%,transparent 96%);
 }
-.benefits .service-icon {filter:brightness(.18) saturate(6)}
 .service-icon {width:2.6rem;height:auto;flex:none}
 .benefits {
   position:relative;display:grid;grid-template-columns:repeat(4,1fr);align-items:center;
