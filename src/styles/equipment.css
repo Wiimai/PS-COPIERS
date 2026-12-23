@@ -42,7 +42,7 @@ ps-equipment {display:block}
 #equipos article:nth-of-type(2) img {height:60%}
 #equipos article:nth-of-type(3) img {height:85%}
 #equipos article:nth-of-type(4) img {height:81%}
-#equipos article:nth-of-type(5) img {width:56%;height:84%}
+#equipos article:nth-of-type(5) img {width:49%;height:84%}
 #equipos article {--shift:clamp(.45rem,22cqh - 2rem,12cqh);--offset:var(--shift)}
 #equipos article[data-reversed] {--offset:calc(-1 * var(--shift))}
 #equipos article p {
@@ -55,8 +55,12 @@ ps-equipment {display:block}
 }
 #equipos article p+p {top:calc(46% + var(--offset));left:75%}
 @media(min-width:48.01rem){
-  #equipos article:last-child p {width:20%;font-size:clamp(.8rem,1.12vw,1rem)}
-  #equipos article:last-child p+p {left:79%}
+  #equipos article p {width:max-content;min-width:24%;font-size:min(1.44cqw,1rem)}
+  #equipos article p+p {left:auto;right:1%}
+  @container (width < 56rem) {
+    #equipos article p {font-size:.8rem;padding-inline:.55em}
+    #equipos article:last-child img {width:46%}
+  }
 }
 #equipos article strong {display:block;letter-spacing:-.035em;color:var(--brand-primary);font-size:1.28em;margin-bottom:.2em}
 #equipos article strong::before {content:'';display:block;width:1.8em;height:3px;border-radius:1rem;background:linear-gradient(90deg,var(--brand-primary),var(--brand-secondary));margin-bottom:.55em}
@@ -110,6 +114,14 @@ ps-equipment[data-playing] .toggle svg:last-child,ps-equipment:not([data-playing
   #equipos h3 {top:calc(100% + 6.3rem)}
   #equipos .track button {font-size:clamp(.65rem,2.8vw,.8rem);padding-inline:0}
   #equipos .toggle {width:34px;height:34px;margin-top:5px}
+}
+@media(max-width:25rem){
+  #equipos .display {margin-bottom:10.5rem}
+  #equipos article p,#equipos article p+p {width:64%;top:calc(100% + .5rem);translate:0 0}
+  #equipos article p+p {left:26%;top:calc(100% + 4.35rem)}
+  #equipos article[data-reversed] p {left:26%}
+  #equipos article[data-reversed] p+p {left:10%}
+  #equipos h3 {top:calc(100% + 8.5rem)}
 }
 @media(max-height:40rem){
   #equipos {padding-block:.5rem}
