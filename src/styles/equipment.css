@@ -2,10 +2,14 @@
   text-align:center;position:relative;isolation:isolate;overflow:hidden;
   padding:1rem 0;
   background:
-    radial-gradient(ellipse 24% 28% at 43% 36%,#ffffffeb,transparent),
-    radial-gradient(ellipse 32% 24% at 72% 55%,#b88af573,transparent),
-    radial-gradient(ellipse 38% 34% at 56% 45%,#12003736,transparent),
-    radial-gradient(ellipse 55% 42% at 40% 46%,#b88af58c,transparent),white;
+    radial-gradient(ellipse 60% 45% at 50% 44%,#b88af56b,transparent),
+    white;
+}
+#equipos::after {
+  content:'';position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(115deg,#b88af5,#120037,#b88af5,#120037,#b88af5,#120037,#b88af5);
+  mask-image:radial-gradient(ellipse 57% 40% at 50% 44%,black,transparent);
+  opacity:.22;
 }
 #equipos::before {
   content:'';position:absolute;inset:0;z-index:-1;
