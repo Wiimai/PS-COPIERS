@@ -29,7 +29,17 @@
 .benefits-panel {
   position:relative;z-index:1;padding-bottom:clamp(2.5rem,5svh,4rem);
   margin-top:calc(-2 * var(--overlap) - 1rem);
-  background:linear-gradient(transparent var(--overlap),white calc(2 * var(--overlap) + 1rem));
+}
+.benefits-panel::before {
+  content:'';position:absolute;inset:0 0 -1px;z-index:-1;pointer-events:none;
+  /* Los dos extremos suben desde la mitad de la barra de beneficios. */
+  --curve:ellipse 165% calc(2.5 * var(--overlap));
+  --axis:calc(-1.4 * var(--overlap));
+  background:radial-gradient(ellipse 42% 100% at 8% 100%,#b88af52e,transparent),var(--brand-primary);
+  mask:
+    radial-gradient(var(--curve) at right var(--axis),transparent 99.6%,black 100%) left/13% 100% no-repeat,
+    radial-gradient(var(--curve) at left var(--axis),transparent 99.6%,black 100%) right/13% 100% no-repeat,
+    linear-gradient(transparent calc(1.1 * var(--overlap)),black 0) center/75% 100% no-repeat;
 }
 .scene {display:contents}
 .lead {
