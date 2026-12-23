@@ -9,7 +9,7 @@ export const site = {
 export const navigation = [
   { label: 'Inicio', href: '/#inicio' },
   { label: 'Servicios', href: '/#servicios' },
-  { label: 'Equipos Ricoh', href: '/equipos/' },
+  { label: 'Nuestros Equipos', href: '/equipos/' },
   { label: 'Por qué alquilar', href: '/#alquiler' },
   { label: 'Cobertura', href: '/#cobertura' },
   { label: 'Contacto', href: '/#contacto' },

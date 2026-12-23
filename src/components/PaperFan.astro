@@ -1,5 +1,4 @@
 ---
-import { Pause, Play } from '@lucide/astro';
 import { sheet, folds } from './paperGeometry';
 
 const gradients = [
@@ -58,23 +57,8 @@ const [tail,wave,front] = folds(0);
       <path data-fold d={front} fill="url(#paper-tail)"/>
     </g>
   </svg>
-  <button type="button" aria-label="Pausar animación de hojas"><Pause/><Play/></button>
 </ps-paper>
 
-<style>
-  button {
-    position:absolute;right:3.8%;bottom:3rem;display:grid;place-items:center;
-    width:2rem;height:2rem;border:1px solid #ffffff75;border-radius:50%;
-    background:#12003799;color:white;cursor:pointer;
-  }
-  button:hover {background:var(--brand-primary)}
-  button :global(svg) {width:.85rem;height:.85rem;fill:currentColor}
-  button:not([data-paused]) :global(svg:last-child),
-  button[data-paused] :global(svg:first-child) {display:none}
-  @media(prefers-reduced-motion:reduce) {
-    button {display:none}
-  }
-</style>
 <script>
   import { sheet, folds } from './paperGeometry';
 
@@ -112,9 +96,8 @@ const [tail,wave,front] = folds(0);
       const fan = this.querySelector<SVGGElement>('[data-fan]')!;
       const ribbons = fan.querySelectorAll('[data-fold]');
       const pages = Array.from(fan.querySelectorAll<SVGGElement>('[data-sheet]'),bindSheet);
-      const button = this.querySelector('button')!;
       const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-      let visible = false, paused = false, phase = 0, previous = 0, frame = 0;
+      let visible = false, phase = 0, previous = 0, frame = 0;
       const render = (now: number) => {
         frame = requestAnimationFrame(render);
         if (previous && now-previous < 1000/60-1) return;
@@ -128,7 +111,7 @@ const [tail,wave,front] = folds(0);
       const sync = () => {
         cancelAnimationFrame(frame);
         previous = 0;
-        if (visible && !paused && !reduce.matches && !document.hidden) frame = requestAnimationFrame(render);
+        if (visible && !reduce.matches && !document.hidden) frame = requestAnimationFrame(render);
       };
       const observer = new IntersectionObserver(entries => {
         visible = entries.some(entry => entry.isIntersecting);
@@ -137,12 +120,6 @@ const [tail,wave,front] = folds(0);
       observer.observe(fan);
       reduce.addEventListener('change',sync);
       document.addEventListener('visibilitychange',sync);
-      button.onclick = () => {
-        paused = !paused;
-        button.toggleAttribute('data-paused',paused);
-        button.setAttribute('aria-label',(paused ? 'Reanudar' : 'Pausar')+' animación de hojas');
-        sync();
-      };
       this.cleanup = () => {
         observer.disconnect();
         cancelAnimationFrame(frame);

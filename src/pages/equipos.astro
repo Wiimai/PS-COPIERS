@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, File, Search } from '@lucide/astro';
+import { ArrowRight, MessagesSquare, Search } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EquipmentCard from '../components/EquipmentCard.astro';
 import PaperFan from '../components/PaperFan.astro';
@@ -8,12 +8,12 @@ import Proposal from '../components/home/Proposal.astro';
 import { catalog } from '../data/catalog';
 import '../styles/catalog.css';
 ---
-<BaseLayout title="Equipos Ricoh en alquiler | PS Copiers" description="Compará impresoras y multifunciones Ricoh en alquiler para empresas. Filtrá por modelo, color y formato y consultá sus características.">
+<BaseLayout title="Nuestros Equipos en alquiler | PS Copiers" description="Compará impresoras y multifunciones Ricoh en alquiler para empresas. Filtrá por modelo, color y formato y consultá sus características.">
   <div class="catalog-banner">
     <PaperFan/>
     <div>
       <p class="eyebrow">Catálogo de alquiler</p>
-      <h1>Equipos Ricoh<span>.</span></h1>
+      <h1>Nuestros Equipos<span>.</span></h1>
       <p>Encontrá la impresora ideal para tu empresa.</p>
     </div>
   </div>
@@ -39,7 +39,11 @@ import '../styles/catalog.css';
       <button>Limpiar filtros</button>
     </div>
     <section class="other-model">
-      <File/><h2>¿Buscás otro modelo?</h2>
+      <MessagesSquare aria-hidden="true"/>
+      <div>
+        <h2>¿Buscás otro modelo?</h2>
+        <p>Contanos cuál tenés en mente y te ayudamos a encontrarlo.</p>
+      </div>
       <Button data-proposal="Alquiler de equipos">Consultar disponibilidad <ArrowRight/></Button>
     </section>
   </ps-catalog>
