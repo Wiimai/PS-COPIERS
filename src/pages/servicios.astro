@@ -1,20 +1,16 @@
 ---
-import { getImage } from 'astro:assets';
-import { ArrowRight, Droplet, Printer, Wrench } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, Droplet, Wrench } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import Proposal from '../components/home/Proposal.astro';
 import { services } from '../data/site';
-import artwork from '../../assets/services/servicios.png';
+
 import '../styles/catalog.css';
 import '../styles/services.css';
 
-// Only the three product areas from the supplied artwork are visible.
-const photos = await getImage({ src: artwork, format: 'webp', quality: 94 });
-const cards = [
-  [services[0].id, Printer, 49, 'Alquiler de equipos', 'Elegimos con vos la impresora que mejor se adapta a lo que imprimís cada mes.'],
-  [services[1].id, Wrench, 410, 'Servicio técnico', 'Nos ocupamos del mantenimiento y las reparaciones durante el alquiler.'],
-  [services[2].id, Droplet, 770, 'Tóner e insumos', 'El alquiler incluye insumos originales para tu equipo.'],
+const included = [
+  [services[1].id, Wrench, 'Servicio técnico', 'El alquiler incluye mantenimiento y reparaciones.'],
+  [services[2].id, Droplet, 'Tóner e insumos', 'Te proveemos el tóner y los insumos originales para tu equipo.'],
 ] as const;
 const questions = [
   ['¿Cómo elijo el equipo adecuado?', 'Contanos cuántas páginas imprimís al mes, en qué formatos y si necesitás color, copias o escaneo. Con esos datos te recomendamos un equipo.'],
@@ -42,21 +38,26 @@ const questions = [
   </div>
   <div class="offer">
     <div class="service-details">
-      {cards.map(([id,Icon,x,title,text])=>(
-        <article class="service-detail" id={id}>
-          <svg aria-hidden="true" viewBox={x+' 374 342 220'}>
-            <image href={photos.src} width="1163" height="1352"/>
-          </svg>
-          <h2><Icon aria-hidden="true"/>{title}</h2>
-          <p>{text}</p>
-        </article>
-      ))}
+      <section class="service-detail" id="alquiler">
+        <p class="eyebrow">El servicio</p>
+        <h2>Alquiler de equipos</h2>
+        <p>Te ayudamos a elegir la impresora según lo que imprimís y cuántas copias hacés por mes.</p>
+        <a href="/equipos/">Ver equipos <ArrowUpRight aria-hidden="true"/></a>
+      </section>
+      <div>
+        {included.map(([id,Icon,title,text])=>(
+          <article class="service-detail" id={id}>
+            <Icon aria-hidden="true"/>
+            <div><h2>{title}</h2><p>{text}</p></div>
+          </article>
+        ))}
+      </div>
     </div>
     <section class="plan" id="costo-por-impresion">
       <svg aria-hidden="true" viewBox="0 0 260 145">
         <defs>
           <linearGradient id="paper" x2=".7" y2="1"><stop stop-color="#b88af5"/><stop offset="1" stop-color="#fff"/></linearGradient>
-          <filter id="shade" x="-30%" y="-50%" width="160%" height="210%"><feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#120037" flood-opacity=".3"/></filter>
+          <filter id="shade" x="-30%" y="-50%" width="160%" height="210%"><feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#55179b" flood-opacity=".46"/></filter>
         </defs>
         {[43,22,0].map(y=><path d="M10 52Q80 34 137 8Q184 31 247 45L157 96Z" transform={'translate(0 '+y+')'} fill="url(#paper)" filter="url(#shade)"/>)}
       </svg>

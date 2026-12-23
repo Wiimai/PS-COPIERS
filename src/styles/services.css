@@ -1,23 +1,38 @@
 .site-shell:has(.offer) .site-header[data-menu-open] {background:#120037}
 
 .site-shell:has(.offer) {padding-top:0}
-.catalog-banner.service-banner {padding:clamp(7rem,10vw,10rem) 0 3.5rem;background:radial-gradient(ellipse at 65% 80%,#b88af518,transparent 40%)}
+.service-banner {background:radial-gradient(ellipse at 65% 80%,#b88af518,transparent 40%)}
 .service-banner>svg {position:absolute;bottom:0;right:0;width:min(69%,65rem);z-index:-1}
-.service-banner h1 {font-size:clamp(3.5rem,7vw,6rem)}
-.service-banner p:last-child {line-height:1.3;margin:0}
+@media(max-width:50rem){
+  .service-banner>svg {width:130%}
+}
 .offer {
-  background:white;color:var(--brand-primary);padding:clamp(2rem,4.5vw,4rem) max(4%,50% - 39rem);
+  background:white;color:var(--brand-primary);padding:clamp(2rem,3.9vw,4rem) max(4%,50% - 39rem);
   font-size:clamp(1rem,1.52vw,1.25rem);line-height:1.4
 }
 .offer [id] {scroll-margin-top:7rem}
 .offer p {margin:0}
 .offer h2,.service-end h2 {font-weight:800;letter-spacing:-.04em}
-.service-details {display:grid;grid-template-columns:repeat(3,1fr);gap:1vw}
-.service-detail {overflow:hidden;border:1px solid #b88af588;border-radius:.8rem}
-.service-detail>svg {display:block;width:100%}
-.offer :is(#alquiler,.service-detail) h2 {display:flex;align-items:center;gap:5%;max-width:none;line-height:1.2;font-size:clamp(1rem,2.18vw,1.9rem);margin:5% 5% 3%}
-.service-detail h2 svg {width:1.75em;height:1.75em;stroke-width:1.4}
-.service-detail p {margin:0 6.5% 6%}
+.service-details {
+  display:grid;grid-template-columns:1fr 1fr;gap:5%;padding:0 1% 2.5%;
+  font-size:clamp(1rem,1.76vw,1.5rem);line-height:1.32;letter-spacing:-.025em
+}
+.service-details section {max-width:21em}
+.service-details .eyebrow {
+  display:flex;align-items:center;gap:.8em;color:#68119f;
+  font-weight:800;font-size:.8em;letter-spacing:.21em
+}
+.service-details .eyebrow:before {content:'';width:2.7em;height:4px;background:#b88af5}
+.offer #alquiler h2 {font-size:clamp(2rem,3.55vw,3rem);max-width:none;margin:.46em 0}
+.service-details a {display:inline-flex;align-items:center;gap:.2em;margin-top:1em;text-decoration:none;color:#7010aa;font-weight:750}
+.service-details a:hover {text-decoration:underline}
+.service-details article {display:flex;align-items:center;gap:4.5%}
+.service-details article+article {margin-top:5.5%;padding-top:5.5%;border-top:1px solid #b88af588}
+.service-details article svg {
+  flex:none;width:17%;height:auto;stroke-width:1.5;padding:3.6%;border-radius:18%;
+  background:linear-gradient(125deg,#b88af547,#b88af526)
+}
+.service-details article h2 {font-size:1.35em;margin-bottom:.1em}
 .plan,.faq,.service-end {display:flex;align-items:center}
 .plan {margin:3% 0;background:#b88af539;border-radius:1rem;padding:0 2%;font-size:.95em}
 .plan>svg {width:25%}
@@ -37,19 +52,15 @@
 .service-end .button {background:white;gap:1.5rem;font-weight:700;font-size:1.15rem;padding:.85rem 2.5rem}
 .service-end .button:hover {background:#b88af5}
 @media(max-width:55rem){
-  .service-details {grid-template-columns:1fr;gap:1rem}
-  .service-detail>svg {float:left;width:45%;margin-right:4%}
-  .offer :is(#alquiler,.service-detail) h2 {margin:4% 0 2%;font-size:clamp(1.1rem,2.8vw,1.4rem)}
   .plan {padding:1.5rem 1rem}
   .plan>svg {display:none}
   .service-end {flex-wrap:wrap}
   .faq h2 {width:38%}
 }
 @media(max-width:40rem){
-  .catalog-banner.service-banner {padding:6rem 0 6rem}
-  .service-banner>svg {width:98%}
-  .service-detail>svg {float:none;width:100%}
-  .offer :is(#alquiler,.service-detail) h2 {margin:5%;font-size:clamp(1.2rem,6vw,1.65rem)}
+  .service-details {grid-template-columns:1fr;gap:2rem;font-size:1.1rem}
+  .service-details article svg {max-width:4.5rem;padding:.75rem}
+  .service-details section {max-width:none}
   .plan,.faq,.service-end {flex-direction:column;align-items:stretch;gap:1rem;margin-block:1.5rem}
   .plan>svg {display:block;align-self:center;width:45%}
   .plan div+div {border:0;border-top:1px solid #b88af5;padding-top:1rem}
