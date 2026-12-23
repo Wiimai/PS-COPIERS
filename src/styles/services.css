@@ -36,12 +36,12 @@
 .plan {
   margin:clamp(2rem,3vw,3rem) 0;
   background:linear-gradient(110deg,#f0e6ff,#faf7ff 54%,#f1e8ff) padding-box,
-    conic-gradient(from var(--plan-angle),#b88af555 55%,#b88af5 74%,#fff 83%,#b88af5 89%,#b88af555) border-box;
-  border:1.5px solid transparent;border-radius:1rem;padding:.6rem 2%;
+    conic-gradient(from var(--plan-angle),var(--brand-secondary) 50%,var(--brand-primary) 68%,white 82%,var(--brand-secondary)) border-box;
+  border:2px solid transparent;border-radius:1rem;padding:.6rem 2%;
   box-shadow:0 7px 24px #12003709
 }
 @media(prefers-reduced-motion:no-preference){
-  .plan {animation:plan-glow 9s linear infinite}
+  .plan {animation:plan-glow 6s linear infinite}
 }
 .plan>svg {width:19%;max-width:12rem}
 .plan div {flex:1;padding:0 3%}
