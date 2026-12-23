@@ -54,6 +54,19 @@ const questions = [
       </div>
     </div>
     <section class="plan" id="costo-por-impresion">
+      <svg class="plan-border" aria-hidden="true" fill="none" stroke-width="4">
+        <!-- Superponer trazos cada vez más cortos suaviza los extremos del reflejo. -->
+        {['#120037', '#fff'].map((color, i) =>
+          <g stroke={color} stroke-opacity=".12">
+            {Array.from({length: 24}, (_, step) => {
+              const start = i ? 325 + step * 3 : step * 5;
+              const length = i ? 150 - step * 6 : 380 - step * 10;
+              return <rect width="100%" height="100%" rx="16" pathLength="1000"
+                stroke-dasharray={`0 ${start} ${length} ${1000 - start - length}`}/>;
+            })}
+          </g>
+        )}
+      </svg>
       <svg aria-hidden="true" viewBox="0 0 260 145">
         <defs>
           <linearGradient id="paper" x2=".7" y2="1"><stop stop-color="#b88af5"/><stop offset="1" stop-color="#fff"/></linearGradient>

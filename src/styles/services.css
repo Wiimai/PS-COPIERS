@@ -31,19 +31,22 @@
 }
 .service-details article h2,.plan h2 {font-size:clamp(1.15rem,1.45vw,1.45rem);margin-bottom:.28rem}
 .plan,.faq,.service-end {display:flex;align-items:center}
-@property --plan-angle {syntax:'<angle>';inherits:false;initial-value:0deg}
-@keyframes plan-glow {to {--plan-angle:1turn}}
+@keyframes plan-glow {to {stroke-dashoffset:-1000}}
 .plan {
+  position:relative;
   margin:clamp(2rem,3vw,3rem) 0;
-  background:linear-gradient(110deg,#f0e6ff,#faf7ff 54%,#f1e8ff) padding-box,
-    conic-gradient(from var(--plan-angle),var(--brand-secondary) 50%,var(--brand-primary) 68%,white 82%,var(--brand-secondary)) border-box;
-  border:2px solid transparent;border-radius:1rem;padding:.6rem 2%;
+  background:linear-gradient(110deg,#f0e6ff,#faf7ff 54%,#f1e8ff) padding-box;
+  border:2px solid var(--brand-secondary);border-radius:1rem;padding:.6rem 2%;
   box-shadow:0 7px 24px #12003709
 }
-@media(prefers-reduced-motion:no-preference){
-  .plan {animation:plan-glow 6s linear infinite}
+.plan-border {
+  position:absolute;inset:-2px;width:calc(100% + 4px);height:calc(100% + 4px);
+  border-radius:inherit;overflow:hidden;pointer-events:none
 }
-.plan>svg {width:19%;max-width:12rem}
+@media(prefers-reduced-motion:no-preference){
+  .plan-border {animation:plan-glow 6s linear infinite}
+}
+.plan>svg:not(.plan-border) {width:19%;max-width:12rem}
 .plan div {flex:1;padding:0 3%}
 .plan div+div {border-left:1px solid #b88af5;padding-right:0}
 .faq h2 {width:32%;text-wrap:balance}
@@ -62,7 +65,7 @@
 .service-end .button:hover {background:#b88af5}
 @media(max-width:55rem){
   .plan {padding:1.35rem 1rem}
-  .plan>svg {display:none}
+  .plan>svg:not(.plan-border) {display:none}
   .offer,.service-end {padding-inline:5%}
   .service-details article {gap:.8rem}
   .service-details article svg {width:3rem;padding:.7rem}
@@ -76,7 +79,7 @@
   .service-details {grid-template-columns:1fr;gap:1.6rem}
   .service-details section {max-width:none}
   .plan,.faq,.service-end {flex-direction:column;align-items:stretch;gap:1rem}
-  .plan>svg {display:block;align-self:center;width:36%}
+  .plan>svg:not(.plan-border) {display:block;align-self:center;width:36%}
   .plan div+div {border:0;border-top:1px solid #b88af5;padding-top:1rem}
   .faq h2 {width:auto}
   .service-end {text-align:center;align-items:center}
