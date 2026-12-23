@@ -30,7 +30,7 @@ const questions = [
   <div class="offer">
     <div class="service-details">
       <section class="service-detail" id="alquiler">
-        <p class="eyebrow">El servicio</p>
+        <p class="eyebrow">Tu plan</p>
         <h2>Alquiler de equipos</h2>
         <p>Te ayudamos a elegir la impresora según lo que imprimís y cuántas copias hacés por mes.</p>
         <a href="/equipos/">Ver equipos <ArrowUpRight aria-hidden="true"/></a>
@@ -45,9 +45,9 @@ const questions = [
       </div>
     </div>
     <section class="plan" id="costo-por-impresion">
-      <svg class="plan-border" aria-hidden="true" fill="none" stroke-width="4">
+      <svg class="plan-border" aria-hidden="true" fill="none" stroke-width="2">
         <!-- Superponer trazos cada vez más cortos suaviza los extremos del reflejo. -->
-        {['#120037', '#fff'].map((color, i) =>
+        {['#b88af5', '#fff'].map((color, i) =>
           <g stroke={color} stroke-opacity=".12">
             {Array.from({length: 24}, (_, step) => {
               const start = i ? 325 + step * 3 : step * 5;
@@ -73,7 +73,7 @@ const questions = [
       <div>{questions.map(([q,a],i)=>
         <details id={i===2 ? services[4].id : undefined}>
           <summary>{q}</summary>
-          <p>{a}</p>
+          <div class="answer"><p>{a}</p></div>
         </details>
       )}</div>
     </section>
