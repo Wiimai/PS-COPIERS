@@ -1,0 +1,44 @@
+<ps-scroll aria-hidden="true"></ps-scroll>
+
+<style>
+  ps-scroll {display:none}
+  @media (pointer:fine) and (forced-colors:none) {
+    @supports (animation-timeline:scroll()) and (scrollbar-width:none) {
+      :global(html:has(ps-scroll:defined)) {scrollbar-width:none}
+      ps-scroll:defined {
+        display:block;position:fixed;right:0;top:0;z-index:1000;
+        width:14px;height:clamp(48px,13vh,112px);touch-action:none;user-select:none;
+        visibility:hidden;animation:scan linear both;animation-timeline:scroll(root);
+      }
+      ps-scroll::before {
+        content:'';position:absolute;inset:3px 4px;border-radius:1rem;
+        background:linear-gradient(90deg,var(--brand-primary),var(--brand-secondary) 35%,white 50%,var(--brand-secondary) 65%,var(--brand-primary));
+        box-shadow:0 0 5px #b88af566;
+      }
+      ps-scroll:is(:hover,:active)::before {inset-inline:3px}
+    }
+  }
+  @keyframes scan {
+    from {visibility:visible;transform:translateY(0)}
+    to {visibility:visible;transform:translateY(calc(100vh - 100%))}
+  }
+</style>
+
+<script>
+  class ScrollIndicator extends HTMLElement {
+    connectedCallback() {
+      this.onpointerdown = event => {
+        if (event.button !== 0 || !event.isPrimary) return;
+        this.setPointerCapture(event.pointerId);
+        const grip = event.clientY - this.getBoundingClientRect().top;
+        this.onpointermove = move => {
+          if (move.pointerId !== event.pointerId) return;
+          const progress = (move.clientY - grip) / (innerHeight - this.offsetHeight);
+          scrollTo({top:progress * (document.documentElement.scrollHeight - innerHeight),behavior:'instant'});
+        };
+      };
+      this.onlostpointercapture = () => { this.onpointermove = null; };
+    }
+  }
+  customElements.define('ps-scroll', ScrollIndicator);
+</script>

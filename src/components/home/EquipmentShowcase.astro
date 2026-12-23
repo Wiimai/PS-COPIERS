@@ -71,6 +71,10 @@ const initial = 2;
       };
       const pause = () => { playing = false; sync(); };
       const choose = (next: number) => {
+        // Alternate on every change, including the wrap from the fifth model to the first.
+        if (next !== index) {
+          slides[next]!.toggleAttribute('data-reversed', !slides[index]!.hasAttribute('data-reversed'));
+        }
         index = next;
         slides.forEach((slide,i) => slide.setAttribute('aria-hidden', String(i !== index)));
         labels.forEach((label,i) => label.setAttribute('aria-pressed', String(i === index)));

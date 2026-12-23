@@ -2,6 +2,7 @@
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/layout/Header.astro';
 import Footer from '../components/layout/Footer.astro';
+import ScrollIndicator from '../components/layout/ScrollIndicator.astro';
 import { site } from '../data/site';
 import { contentSecurityPolicy } from '../../config/security';
 import faviconUrl from '../../assets/brand/originals/logo-icon.svg?url';
@@ -32,5 +33,6 @@ const { title, description = site.description } = Astro.props;
       <main id="contenido" class="page-main" tabindex="-1"><slot /></main>
       <Footer />
     </div>
+    <ScrollIndicator />
   </body>
 </html>

@@ -19,15 +19,7 @@
 }
 
 @media (forced-colors:none) {
-  html::-webkit-scrollbar {width:14px}
-  html::-webkit-scrollbar-track {background:linear-gradient(90deg,white 44%,#b88af566 44% 56%,white 56%)}
-  html::-webkit-scrollbar-thumb {
-    border:2px solid white;border-radius:1rem;min-height:3rem;
-    background:linear-gradient(90deg,var(--brand-primary),var(--brand-secondary) 39%,white 49% 51%,var(--brand-secondary) 61%,var(--brand-primary));
-  }
-  @supports not selector(::-webkit-scrollbar) {
-    html {scrollbar-color:var(--brand-primary) #b88af540;scrollbar-width:thin}
-  }
+  html {scrollbar-color:var(--brand-secondary) transparent;scrollbar-width:thin}
 }
 dialog:modal {
   outline:1px solid var(--brand-secondary);
