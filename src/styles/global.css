@@ -263,42 +263,6 @@ h2 {
   scroll-margin-top: 2rem;
 }
 
-.service-overview {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem 4rem;
-  list-style: none;
-  padding: 0;
-  margin: 3rem 0 0;
-}
-
-.service-overview a {
-  color: var(--brand-white);
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.service-overview a:hover {
-  color: var(--brand-secondary);
-}
-
-.service-overview p,
-.service-detail p {
-  max-width: 60ch;
-  color: var(--text-secondary);
-  margin: 1rem 0 0;
-}
-
-.service-detail {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem 4rem;
-}
-
-.service-detail p {
-  margin: 0;
-}
-
 .page-actions {
   padding-block: 1rem 4rem;
 }
@@ -326,12 +290,6 @@ h2 {
 
   .intro {
     padding-block: 0.5rem 3.5rem;
-  }
-
-  .service-overview,
-  .service-detail {
-    grid-template-columns: 1fr;
-    gap: 2rem;
   }
 
   #primary-nav {

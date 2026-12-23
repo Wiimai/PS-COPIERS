@@ -10,7 +10,7 @@ export default defineConfig({
   build: { inlineStylesheets: 'never' },
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   vite: {
-    build: { assetsInlineLimit: 0, sourcemap: false },
+    build: { cssCodeSplit: false, assetsInlineLimit: 0, sourcemap: false },
     server: { strictPort: true },
   },
   integrations: [{

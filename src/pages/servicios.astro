@@ -1,24 +1,81 @@
 ---
+import { getImage } from 'astro:assets';
+import { ArrowRight, Droplet, Printer, Wrench } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Container from '../components/ui/Container.astro';
-import ButtonLink from '../components/ui/ButtonLink.astro';
-import Section from '../components/ui/Section.astro';
+import Button from '../components/ui/Button.astro';
+import Proposal from '../components/home/Proposal.astro';
 import { services } from '../data/site';
+import artwork from '../../assets/services/servicios.png';
+import '../styles/catalog.css';
+import '../styles/services.css';
+
+// Only the three product areas from the supplied artwork are visible.
+const photos = await getImage({ src: artwork, format: 'webp', quality: 94 });
+const cards = [
+  [services[0].id, Printer, 49, 'Alquiler de equipos', 'Elegimos con vos la impresora que mejor se adapta a lo que imprimís cada mes.'],
+  [services[1].id, Wrench, 410, 'Servicio técnico', 'Nos ocupamos del mantenimiento y las reparaciones durante el alquiler.'],
+  [services[2].id, Droplet, 770, 'Tóner e insumos', 'El alquiler incluye insumos originales para tu equipo.'],
+] as const;
+const questions = [
+  ['¿Cómo elijo el equipo adecuado?', 'Contanos cuántas páginas imprimís al mes, en qué formatos y si necesitás color, copias o escaneo. Con esos datos te recomendamos un equipo.'],
+  ['¿Ofrecen servicio técnico para mi propia impresora?', 'Sí. También hacemos mantenimiento y reparaciones de equipos propios. Contanos qué modelo tenés y qué problema presenta.'],
+  ['¿Puedo comprar un equipo?', services[4].detail],
+];
 ---
 <BaseLayout title="Servicios de impresión empresarial | PS Copiers" description="Alquilá impresoras con servicio técnico incluido o consultá por mantenimiento y reparación de tus propios equipos.">
-  <Container>
-    <div class="page-intro">
-      <p class="eyebrow">Servicios</p>
-      <h1>Impresión pensada para <span>tu empresa.</span></h1>
-      <p class="intro-description">Cada empresa trabaja de una forma distinta. Encontrá la alternativa que acompaña tus necesidades.</p>
+  <div class="catalog-banner service-banner">
+    <svg aria-hidden="true" viewBox="0 0 800 260" fill="none">
+      <defs>
+        <radialGradient id="wave"><stop stop-color="#fff"/><stop offset=".055" stop-color="#b88af5"/><stop offset="1" stop-color="#b88af5" stop-opacity=".15"/></radialGradient>
+        <radialGradient id="spark"><stop stop-color="#fff"/><stop offset=".22" stop-color="#b88af5" stop-opacity=".65"/><stop offset="1" stop-color="#b88af5" stop-opacity="0"/></radialGradient>
+      </defs>
+      <g stroke="url(#wave)" stroke-width=".95">
+        <path d={Array.from({length:15},(_,i)=>'M'+(30+i*20)+' 270 Q'+(268+i*6)+' '+(201+i*.65)+' 370 188 Q590 '+(160-15*i)+' 800 '+(239-i*15)).join(' ')}/>
+      </g>
+      <ellipse cx="370" cy="188" rx="26" ry="9" fill="url(#spark)" transform="rotate(-22 370 188)"/>
+    </svg>
+    <div>
+      <p class="eyebrow">Alquiler de impresoras</p>
+      <h1>Servicios<span>.</span></h1>
+      <p>El equipo, el soporte técnico y los insumos en una sola cuota.</p>
     </div>
+  </div>
+  <div class="offer">
     <div class="service-details">
-      {services.map((service) => (
-        <Section id={service.id} title={service.title} class="service-detail">
-          <p>{service.detail}</p>
-        </Section>
+      {cards.map(([id,Icon,x,title,text])=>(
+        <article class="service-detail" id={id}>
+          <svg aria-hidden="true" viewBox={x+' 374 342 220'}>
+            <image href={photos.src} width="1163" height="1352"/>
+          </svg>
+          <h2><Icon aria-hidden="true"/>{title}</h2>
+          <p>{text}</p>
+        </article>
       ))}
     </div>
-    <div class="page-actions"><ButtonLink href="/" variant="secondary">Volver al inicio</ButtonLink></div>
-  </Container>
+    <section class="plan" id="costo-por-impresion">
+      <svg aria-hidden="true" viewBox="0 0 260 145">
+        <defs>
+          <linearGradient id="paper" x2=".7" y2="1"><stop stop-color="#b88af5"/><stop offset="1" stop-color="#fff"/></linearGradient>
+          <filter id="shade" x="-30%" y="-50%" width="160%" height="210%"><feDropShadow dx="0" dy="10" stdDeviation="7" flood-color="#120037" flood-opacity=".3"/></filter>
+        </defs>
+        {[43,22,0].map(y=><path d="M10 52Q80 34 137 8Q184 31 247 45L157 96Z" transform={'translate(0 '+y+')'} fill="url(#paper)" filter="url(#shade)"/>)}
+      </svg>
+      <div><h2>Cuota fija en pesos.</h2><p>Elegimos el plan según la cantidad de páginas que imprimís por mes.</p></div>
+      <div><h2>¿Y si imprimís más?</h2><p>Consultanos por el costo por copia para tu volumen de impresión.</p></div>
+    </section>
+    <section class="faq">
+      <h2>Preguntas frecuentes</h2>
+      <div>{questions.map(([q,a],i)=>
+        <details id={i===2 ? services[4].id : undefined}>
+          <summary>{q}</summary>
+          <p>{a}</p>
+        </details>
+      )}</div>
+    </section>
+  </div>
+  <div class="service-end page-actions">
+    <h2>¿Hablamos de <span>tu empresa?</span></h2>
+    <Button data-proposal={services[0].title}>Solicitar propuesta <ArrowRight/></Button>
+  </div>
+  <Proposal/>
 </BaseLayout>

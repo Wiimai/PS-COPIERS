@@ -13,7 +13,7 @@ export const site = {
 
 export const navigation = [
   { label: 'Inicio', href: '/#inicio' },
-  { label: 'Servicios', href: '/#servicios' },
+  { label: 'Servicios', href: '/servicios/' },
   { label: 'Nuestros Equipos', href: '/equipos/' },
   { label: 'Por qué alquilar', href: '/#alquiler' },
   { label: 'Cobertura', href: '/#cobertura' },
