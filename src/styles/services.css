@@ -77,7 +77,22 @@
   .faq .answer {overflow:hidden}
 }
 .faq p {padding:0 2rem 1rem 0}
-.service-end {justify-content:space-between;gap:1.5rem;padding-block:2.3rem;background:radial-gradient(ellipse 45% 180% at 85% 90%,#b88af54d,transparent)}
+.service-end {
+  --service-arc:ellipse 85% 400% at 44% -300%;
+  position:relative;justify-content:space-between;gap:1.5rem;padding-block:2.3rem calc(2.3rem + clamp(1rem,2vw,2rem));
+  background:radial-gradient(ellipse 45% 180% at 85% 90%,#b88af54d,transparent)
+}
+.service-end::before,.service-end::after {
+  content:'';position:absolute;inset:auto 0 0;height:clamp(1.5rem,3vw,3rem);pointer-events:none
+}
+.service-end::before {
+  background:radial-gradient(var(--service-arc),transparent 99.1%,var(--brand-primary) 99.95%)
+}
+.service-end::after {
+  background:linear-gradient(90deg,#b88af56b,#b88af534 24%,#b88af5 64%,#fff 76%,#b88af580 96%);
+  mask:radial-gradient(var(--service-arc),transparent 98.5%,black 99.2%,transparent 100%)
+}
+.page-main:has(.service-end) + .site-footer {border-top-color:transparent}
 .service-end h2 {font-size:clamp(1.55rem,2.5vw,2.4rem)}
 .service-end span {color:#b88af5}
 .service-end .button {background:white;gap:1rem;font-size:.92rem;padding:.8rem 1.5rem}
