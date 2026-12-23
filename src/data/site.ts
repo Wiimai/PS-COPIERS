@@ -1,4 +1,9 @@
+const phone = '+54 9 11 5021 7536';
+const digits = phone.replace(/\D/g, '');
 export const site = {
+  phone,
+  tel: 'tel:+' + digits,
+  whatsapp: 'https://wa.me/' + digits,
   name: 'PS Copiers',
   language: 'es-AR',
   description:

@@ -1,3 +1,10 @@
+.whatsapp {
+  position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));z-index:20;
+  display:flex;padding:.7rem;border-radius:50%;color:white;background:#120037;
+  border:2px solid #b88af5;box-shadow:0 5px 20px #12003744;
+}
+.whatsapp:hover {background:#b88af5;color:#120037}
+
 :root {
   --brand-primary: #120037;
   --brand-secondary: #b88af5;
