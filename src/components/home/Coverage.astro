@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, MapPin, Maximize2, Timer, X } from '@lucide/astro';
+import { ArrowRight, MapPin, Maximize2, X } from '@lucide/astro';
 import mapUrl from '../../../assets/cobertura.svg?url';
 
 const areas = [
@@ -29,10 +29,10 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
     </aside>
   </div>
   <div class="experience">
-    <p><strong><span>+</span>40</strong> años de experiencia</p>
-    <p><strong><span>+</span>100</strong> empresas nos eligen</p>
-    <p><strong>99<span>%</span></strong> de los clientes renuevan</p>
-    <p><strong><Timer aria-hidden="true"/>-12<span>hs</span></strong> Respuesta rápida</p>
+    <p><strong><span>+</span>40</strong> Años de experiencia</p>
+    <p><strong><span>+</span>100</strong> Empresas nos eligen</p>
+    <p><strong>99<span>%</span></strong> Tasa de renovación</p>
+    <p><strong>12&thinsp;<span>hs</span></strong> Tiempo máximo de respuesta</p>
   </div>
   <dialog aria-labelledby="map-title">
     <form method="dialog">
@@ -87,7 +87,6 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
   .experience p+p {border-image:linear-gradient(transparent,var(--brand-secondary),transparent) 1;border-left:1px solid}
   strong {display:block;margin:0 auto .55rem;font-size:clamp(2.2rem,3.6vw,3.4rem);letter-spacing:-.055em;line-height:1}
   strong span {color:var(--brand-secondary);font-size:.82em}
-  .experience :global(svg) {display:inline-block;width:.7em;height:.7em;margin-right:.12em;filter:drop-shadow(2px 2px var(--brand-secondary))}
   dialog {width:min(94%,54rem);padding:0;border:0;border-radius:1.2rem;color:var(--brand-primary)}
   dialog::backdrop {background:#120037ad}
   dialog form,.map-info {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.4rem}
