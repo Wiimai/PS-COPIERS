@@ -43,14 +43,20 @@ ps-equipment {display:block}
 #equipos article:nth-of-type(3) img {height:85%}
 #equipos article:nth-of-type(4) img {height:81%}
 #equipos article:nth-of-type(5) img {width:62%;height:84%}
-#equipos article p {position:absolute;top:34%;left:2%;width:24%;text-align:left;font-size:clamp(.85rem,1.48vw,1.16rem);line-height:1.4;color:#474957}
+#equipos article p {
+  position:absolute;top:31%;left:1%;width:24%;text-align:left;
+  font-size:clamp(.83rem,1.17vw,1rem);line-height:1.4;color:#474957;
+  padding:1em 1.1em;border-radius:1em;border:1px solid #b88af56b;
+  background:linear-gradient(120deg,#fffffffa,#ffffffc9);
+  box-shadow:0 10px 28px -16px #12003744,inset 0 1px white;
+}
 #equipos article p+p {top:51%;left:75%}
 @media(min-width:48.01rem){
   #equipos article:last-child p {top:5%;width:20%;font-size:clamp(.8rem,1.12vw,1rem)}
   #equipos article:last-child p+p {left:79%}
 }
-#equipos article strong {display:block;letter-spacing:-.035em;color:var(--brand-primary);font-size:1.42em}
-#equipos article strong::before {content:'';display:block;width:2em;height:2px;background:var(--brand-primary);margin-bottom:.65em}
+#equipos article strong {display:block;letter-spacing:-.035em;color:var(--brand-primary);font-size:1.28em;margin-bottom:.2em}
+#equipos article strong::before {content:'';display:block;width:1.8em;height:3px;border-radius:1rem;background:linear-gradient(90deg,var(--brand-primary),var(--brand-secondary));margin-bottom:.55em}
 #equipos h3 {position:absolute;inset:calc(100% + .25rem) 0 auto;font-size:clamp(1.2rem,2vw,1.6rem)}
 #equipos .controls {display:flex;width:min(96%,66rem);margin:auto;align-items:start}
 #equipos .track {position:relative;display:grid;grid-template-columns:repeat(5,1fr);flex:1}
@@ -92,11 +98,11 @@ ps-equipment[data-playing] .toggle svg:last-child,ps-equipment:not([data-playing
 @media(max-width:48rem){
   #equipment-title span {display:block}
   #equipos .display {width:122%;height:min(55vw,max(9rem,100svh - 32rem));margin-left:-11%;margin-bottom:7rem}
-  #equipos article p {top:calc(100% + .65rem);left:10%;width:39%;text-align:center;font-size:.76rem}
+  #equipos article p {top:calc(100% + .65rem);left:10%;width:39%;text-align:center;font-size:.76rem;padding:.55em .35em;line-height:1.25}
   #equipos article p+p {top:calc(100% + .65rem);left:51%}
-  #equipos article strong {font-size:1.2em}
-  #equipos article strong::before {margin:0 auto .45rem}
-  #equipos h3 {top:calc(100% + 5rem)}
+  #equipos article strong {font-size:1.1em}
+  #equipos article strong::before {display:none}
+  #equipos h3 {top:calc(100% + 5.3rem)}
   #equipos .track button {font-size:clamp(.65rem,2.8vw,.8rem);padding-inline:0}
   #equipos .toggle {width:34px;height:34px;margin-top:5px}
 }

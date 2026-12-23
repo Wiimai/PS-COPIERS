@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Timer, Maximize2, X } from '@lucide/astro';
+import { ArrowRight, MapPin, Maximize2, Timer, X } from '@lucide/astro';
 import mapUrl from '../../../assets/cobertura.svg?url';
 
 const areas = [
@@ -29,25 +29,29 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
     </aside>
   </div>
   <div class="experience">
-    <p><strong>40<span>+</span></strong> años de experiencia</p>
-    <p><strong>100<span>+</span></strong> empresas nos eligen</p>
+    <p><strong><span>+</span>40</strong> años de experiencia</p>
+    <p><strong><span>+</span>100</strong> empresas nos eligen</p>
     <p><strong>98<span>%</span></strong> de los clientes renuevan</p>
-    <p><Timer aria-hidden="true"/>Respuestas inmediatas</p>
+    <p><Timer aria-hidden="true"/>Respuestas en -24hs</p>
   </div>
   <dialog aria-labelledby="map-title">
     <form method="dialog">
-      <h3 id="map-title">Mapa de cobertura</h3>
+      <h3 id="map-title"><MapPin aria-hidden="true"/> Mapa de cobertura</h3>
       <button aria-label="Cerrar mapa"><X/></button>
     </form>
     <img src={mapUrl} width="1280" height="1100" alt={mapDescription} loading="lazy"/>
-    <p>Cobertura orientativa en el Gran Buenos Aires. Consultanos por otras localidades e islas.</p>
+    <div class="map-info">
+      <p>Cubrimos toda CABA. En el Gran Buenos Aires, el mapa es orientativo. Consultanos por otras localidades e islas.</p>
+      <button type="button" data-proposal="Cobertura">Consultar cobertura <ArrowRight/></button>
+    </div>
   </dialog>
 </section>
 <script>
   document.addEventListener('click', event => {
-    if (event.target instanceof Element && event.target.closest('#cobertura [data-map]')) {
-      document.querySelector<HTMLDialogElement>('#cobertura dialog')?.showModal();
-    }
+    if (!(event.target instanceof Element)) return;
+    const map = document.querySelector<HTMLDialogElement>('#cobertura dialog');
+    if (event.target.closest('#cobertura [data-map]')) map?.showModal();
+    if (event.target.closest('#cobertura dialog [data-proposal]')) map?.close();
   });
 </script>
 <style>
@@ -76,19 +80,26 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
   aside button {text-align:left}
   .experience {
     margin-top:2.5rem;padding-block:1.8rem;display:grid;grid-template-columns:repeat(4,1fr);
-    background:linear-gradient(115deg,#b88af540,#b88af510 48%,#b88af53d);
-    border:1px solid #b88af566;border-radius:1.2rem;box-shadow:0 12px 28px -20px #12003755;
+    background:radial-gradient(ellipse at 50% 140%,#b88af540,transparent 68%),linear-gradient(115deg,#b88af524,white 48%,#b88af524);
+    border:1px solid #b88af577;border-radius:1.2rem;box-shadow:0 15px 35px -20px #b88af5aa,inset 0 2px white;
   }
   .experience p {text-align:center;font-size:.92rem;font-weight:550;text-wrap:balance;padding-inline:.5rem}
-  .experience p+p {border-left:1px solid #b88af599}
-  strong,.experience :global(svg) {display:block;margin:0 auto .55rem;font-size:clamp(2.2rem,3.6vw,3.4rem);letter-spacing:-.055em;line-height:1}
-  strong span {color:var(--brand-secondary)}
-  .experience :global(svg) {width:1em;height:1em;filter:drop-shadow(3px 2px var(--brand-secondary))}
-  dialog {width:min(95%,48rem);padding:1rem;border:0;border-radius:1rem;color:var(--brand-primary)}
+  .experience p+p {border-image:linear-gradient(transparent,var(--brand-secondary),transparent) 1;border-left:1px solid}
+  strong {display:block;margin:0 auto .55rem;font-size:clamp(2.2rem,3.6vw,3.4rem);letter-spacing:-.055em;line-height:1}
+  strong span {color:var(--brand-secondary);font-size:.82em}
+  .experience :global(svg) {display:block;margin:0 auto .55rem;width:clamp(2.2rem,3.6vw,3.4rem);height:auto;filter:drop-shadow(3px 2px var(--brand-secondary))}
+  dialog {width:min(94%,54rem);padding:0;border:0;border-radius:1.2rem;color:var(--brand-primary)}
   dialog::backdrop {background:#120037ad}
-  dialog form {display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem}
-  dialog form button {width:2.75rem;height:2.75rem}
-  dialog img {max-height:68svh;object-fit:contain;border-radius:.6rem}
+  dialog form,.map-info {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.4rem}
+  dialog form {position:sticky;top:0;background:linear-gradient(115deg,var(--brand-primary),#120037dd);color:white}
+  dialog h3 {display:flex;align-items:center;gap:.7rem}
+  dialog h3 :global(svg) {color:var(--brand-secondary)}
+  dialog form button {width:2.5rem;height:2.5rem;border-radius:50%;background:#ffffff20;flex:none}
+  dialog form button :global(svg) {color:white}
+  dialog img {max-height:60svh;object-fit:contain;background:linear-gradient(90deg,#b88af51a,white,#b88af51a)}
+  .map-info {border-top:1px solid #b88af566;flex-wrap:wrap}
+  .map-info p {margin:0;flex:1 1 22rem}
+  .map-info button {display:flex;align-items:center;font-size:.9rem;min-height:2.75rem}
   @media(max-width:68rem) {
     .coverage-grid {grid-template-columns:1.25fr 1fr;gap:1.5rem}
     .intro-zone {grid-column:1/-1;padding:0}

@@ -182,10 +182,10 @@
 .alquiler h3 {font-size:clamp(1.3rem,1.8vw,1.8rem)}
 .tile .art {inset:0;z-index:-1}
 .tile .art img {width:100%;height:100%;object-fit:cover}
-.tile .repair img {width:72%;left:28%;object-position:center 47%}
+.tile .repair img {width:65%;left:35%;object-position:center 47%}
 .repair::after {
   content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg,var(--brand-primary) 29%,#120037eb 42%,#12003777 61%,transparent 86%);
+  background:linear-gradient(90deg,var(--brand-primary) 35%,#120037eb 46%,#12003777 64%,transparent 88%);
 }
 .tile .toner img {object-position:24% center}
 .tile .cost img {object-position:58% bottom}
@@ -230,9 +230,13 @@
 #alquiler .title button {display:inline-flex;align-items:center;gap:.35rem;font-size:.92rem;min-height:2.75rem}
 .compare {
   isolation:isolate;display:grid;grid-template-columns:40% 60%;
-  border:1px solid var(--line);box-shadow:0 16px 36px -20px #12003740;
+  box-shadow:0 5px 8px -5px #12003766,6px 19px 35px -17px #12003780;
   background:radial-gradient(ellipse 40% 85% at 100% 75%,#b88af588,transparent),var(--brand-primary);
 }
+@property --sweep {
+  syntax:'<angle>';inherits:false;initial-value:0deg;
+}
+@keyframes border-flow {to {--sweep:360deg}}
 .compare::before,.compare::after {
   content:'';position:absolute;inset:0;z-index:-1;
   background:var(--brand-secondary);clip-path:polygon(0 0,43% 0,37% 100%,0 100%);
@@ -242,6 +246,15 @@
   inset:2px 4px 2px 2px;background:white;
   box-shadow:inset 8px 0 22px #b88af53d;
   clip-path:polygon(0 0,calc(43% - 2px) 0,calc(37% - 2px) 100%,0 100%);
+}
+.compare::before,.compare .purchase {
+  --edge:conic-gradient(from var(--sweep) at var(--center,20%) 50%,var(--brand-secondary),#b88af5 48%,#120037 70%,white 83%,var(--brand-secondary) 99%);
+}
+.compare::before {background:var(--edge)}
+.rental::after {
+  content:'';position:absolute;inset:0;border-radius:0 .85rem .85rem 0;pointer-events:none;
+  mask-image:linear-gradient(90deg,transparent 5%,black 18%);
+  box-shadow:inset -3px -5px 9px #12003752,inset -1px 1px 2px #ffffff55;
 }
 .compare .panel {
   width:27%;right:-6%;
@@ -281,7 +294,16 @@
 .process li {position:relative;padding-inline:.65rem}
 .process li:not(:last-child)::before {
   content:'';position:absolute;top:2.2rem;left:calc(50% + 3rem);width:calc(100% - 6rem);height:2px;
-  background:linear-gradient(90deg,transparent,var(--brand-secondary),transparent);
+  background:linear-gradient(90deg,#b88af566 32%,white 50%,#b88af566 68%) 100% 0/300% 100%;
+  mask-image:linear-gradient(90deg,transparent,black 22% 78%,transparent);
+  filter:drop-shadow(0 0 3px var(--brand-secondary));
+}
+@keyframes step-light {0% {background-position:100% 0} 40%,100% {background-position:0 0}}
+@media(prefers-reduced-motion:no-preference) {
+  .compare::before {animation:border-flow 6s linear infinite}
+  .process li::before {animation:step-light 4.8s ease-in-out infinite}
+  .process li:nth-child(2)::before {animation-delay:1.4s}
+  .process li:nth-child(3)::before {animation-delay:2.8s}
 }
 .process li div {
   display:grid;place-items:center;position:relative;margin:auto;width:4.4rem;aspect-ratio:1;
@@ -295,10 +317,26 @@
 }
 .process h3 {margin:1.25rem 0 .6rem;font-size:clamp(1.05rem,1.48vw,1.4rem)}
 .process li p {max-width:29ch;margin:auto;color:#ffffffd9;font-size:.91rem;text-wrap:pretty}
-#contacto {background:linear-gradient(120deg,#30234c,var(--brand-primary) 65%);color:white}
-#contacto .container {display:flex;align-items:center;justify-content:space-between;padding-block:3rem;gap:2rem}
-#contacto h2 {font-size:clamp(1.8rem,3vw,3rem);max-width:23ch}
-#contacto .button {background:white;color:var(--brand-primary);flex:none}
+#contacto {
+  color:white;position:relative;overflow:hidden;
+  background:radial-gradient(ellipse 45% 130% at 83% 110%,#b88af578,transparent),
+    radial-gradient(ellipse 40% 120% at 0 0,#b88af535,transparent),var(--brand-primary);
+}
+#contacto::before {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:repeating-radial-gradient(ellipse 43% 140% at 103% 130%,transparent 0 calc(10% - 1px),#b88af54a 10%);
+  mask-image:linear-gradient(110deg,transparent 50%,black);
+}
+#contacto .container {position:relative;display:flex;align-items:center;justify-content:space-between;padding-block:clamp(3rem,5vw,5rem);gap:2rem}
+#contacto .eyebrow {display:flex;gap:.7rem;align-items:center;color:var(--brand-secondary);margin-bottom:1rem}
+#contacto .eyebrow svg {width:1.35rem;height:1.35rem}
+#contacto h2 {font-size:clamp(1.85rem,3.3vw,3.5rem);line-height:1.1;max-width:23ch;text-wrap:balance}
+#contacto h2 span {color:var(--brand-secondary)}
+#contacto h2+p {max-width:54ch;margin-top:1.1rem;color:#ffffffdb}
+.contact-action {display:grid;gap:.8rem;text-align:center;flex:none}
+#contacto .button {background:white;color:var(--brand-primary);padding:1.15rem 2rem;box-shadow:0 0 32px #b88af566}
+#contacto .button:hover {background:var(--brand-secondary)}
+.contact-action small {font-size:.78rem;color:#ffffffda}
 
 @media(max-width:68rem){
   .lead .container {width:90%}
@@ -357,7 +395,8 @@
   .alquiler p {max-width:52%}
   .compare::before,.compare::after {display:none}
   .purchase,.rental {padding:1.6rem 1.25rem 2rem}
-  .purchase {background:white;border:2px solid var(--brand-secondary);border-radius:.8rem .8rem 0 0;box-shadow:inset 0 0 22px #b88af54d}
+  .purchase {--center:50%;background:linear-gradient(white,white) padding-box,var(--edge) border-box;border:2px solid transparent;border-radius:.8rem .8rem 0 0;box-shadow:inset 0 0 22px #b88af54d}
+  @media(prefers-reduced-motion:no-preference) {.purchase {animation:border-flow 6s linear infinite}}
   .rental {padding-top:2rem}
   .compare .versus {left:auto;right:1.25rem;top:0;transform:translateY(-50%);width:2.75rem}
   .compare .panel {width:46%;opacity:.2}

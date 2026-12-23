@@ -60,7 +60,7 @@ const steps = [
           <Container>
             <div class="scene"><Art view="hero" /></div>
             <div class="pitch">
-              <span class="pitch-label">Alquiler de impresoras multifunción</span>
+              <span class="pitch-label">Servicio y alquiler de impresoras</span>
               <h1>Tu empresa nunca<br/> debería detenerse<br/> por una <span>impresora</span>.</h1>
               <p>Alquilá tu impresora con servicio técnico incluido para que tu equipo siga trabajando.</p>
               <div class="actions"><ButtonLink href="#contacto">Solicitar propuesta <ArrowRight /></ButtonLink>
@@ -128,7 +128,17 @@ const steps = [
     <Container>
       <Coverage/>
     </Container>
-    <section id="contacto"><Container><h2>¿Listo para olvidarte de los problemas de impresión?</h2><Button data-proposal="Asesoramiento general">Solicitar propuesta <ArrowRight/></Button></Container></section>
+    <section id="contacto" aria-labelledby="contact-title"><Container>
+      <div>
+        <p class="eyebrow"><MessagesSquare aria-hidden="true"/> Hablemos de tu empresa</p>
+        <h2 id="contact-title">¿Listo para olvidarte de los <span>problemas de impresión?</span></h2>
+        <p>Contanos qué imprimís y en qué cantidad. Te ayudamos a elegir el equipo y el plan de alquiler para tu empresa.</p>
+      </div>
+      <div class="contact-action">
+        <Button data-proposal="Asesoramiento general">Solicitar propuesta <ArrowRight/></Button>
+        <small>Prepará tu consulta para copiar y compartir.</small>
+      </div>
+    </Container></section>
     <Proposal/>
   </div>
 </BaseLayout>
