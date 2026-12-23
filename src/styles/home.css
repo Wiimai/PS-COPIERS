@@ -238,23 +238,20 @@
   syntax:'<angle>';inherits:false;initial-value:0deg;
 }
 @keyframes border-flow {to {--sweep:360deg}}
-.compare::before,.compare::after {
-  content:'';position:absolute;inset:0;z-index:-1;
-  background:var(--brand-secondary);clip-path:polygon(0 0,43% 0,37% 100%,0 100%);
-  border-radius:.8rem 0 0 .8rem;
+.compare::before {
+  content:'';position:absolute;inset:0;z-index:1;pointer-events:none;
+  padding:2px;border-radius:inherit;
+  background:conic-gradient(from var(--sweep),var(--brand-secondary) 50%,#120037 68%,white 82%,var(--brand-secondary));
+  mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);
+  mask-composite:exclude;
 }
 .compare::after {
-  inset:2px 4px 2px 2px;background:white;
+  content:'';position:absolute;inset:0;z-index:-1;background:white;
   box-shadow:inset 8px 0 22px #b88af53d;
-  clip-path:polygon(0 0,calc(43% - 2px) 0,calc(37% - 2px) 100%,0 100%);
+  clip-path:polygon(0 0,43% 0,37% 100%,0 100%);
 }
-.compare::before,.compare .purchase {
-  --edge:conic-gradient(from var(--sweep) at var(--center,20%) 50%,var(--brand-secondary),#b88af5 48%,#120037 70%,white 83%,var(--brand-secondary) 99%);
-}
-.compare::before {background:var(--edge)}
 .rental::after {
   content:'';position:absolute;inset:0 0 0 -6%;border-radius:0 .85rem .85rem 0;pointer-events:none;
-  border:2px solid var(--brand-secondary);border-left:0;
   clip-path:polygon(10.4% 0,100% 0,100% 100%,1% 100%);
   box-shadow:inset 0 0 16px #b88af56b,inset -2px 0 3px #ffffff88;
 }
@@ -336,17 +333,19 @@
   background:var(--brand-primary);
 }
 #contacto::after {
-  content:'';position:absolute;inset:-18% -12%;pointer-events:none;
-  z-index:-1;
-  background:radial-gradient(ellipse 45% 130% at 83% 110%,#b88af578,transparent),
-    radial-gradient(ellipse 40% 120% at 0 0,#b88af535,transparent);
+  content:'';position:absolute;inset:0 0 0 55%;pointer-events:none;z-index:-1;
+  mask-image:linear-gradient(90deg,transparent,black 60%);
+  background:
+    radial-gradient(ellipse 38% 44% at 53% 49%,#b88af599,transparent),
+    radial-gradient(ellipse 42% 40% at 58% 50%,#b88af55c,transparent);
+  background-size:160% 185%;
+  background-position:20% 0,80% 100%;
 }
 @keyframes contact-light {
-  from {transform:translate(7%,10%)}
-  to {transform:translate(-9%,-13%)}
+  to {background-position:75% 95%,5% 15%}
 }
 @media(prefers-reduced-motion:no-preference) {
-  #contacto::after {animation:contact-light 8s ease-in-out infinite alternate}
+  #contacto::after {animation:contact-light 6s ease-in-out infinite alternate}
 }
 #contacto::before {
   content:'';position:absolute;inset:0;pointer-events:none;
@@ -412,19 +411,20 @@
   .benefits .service-icon {width:1.55rem;height:1.55rem}
   .tiles,.split {margin-block:2.5rem}
   #contacto .container {flex-direction:column;align-items:start}
+  #contacto::after {left:73%}
   .compare .panel {opacity:.35}
   .rental {padding-right:3rem}
 }
 @media(max-width:40rem){
+  #contacto::after {left:60%;mask-image:radial-gradient(ellipse at right bottom,black,transparent 68%)}
   .tiles,.compare {grid-template-columns:1fr}
   .tile {min-height:13.5rem}
   .alquiler p {max-width:52%}
-  .compare::before,.compare::after {display:none}
+  .compare::after {display:none}
   .purchase,.rental {padding:1.6rem 1.25rem 2rem}
-  .purchase {--center:50%;background:linear-gradient(white,white) padding-box,var(--edge) border-box;border:2px solid transparent;border-radius:.8rem .8rem 0 0;box-shadow:inset 0 0 22px #b88af54d}
-  @media(prefers-reduced-motion:no-preference) {.purchase {animation:border-flow 6s linear infinite}}
+  .purchase {background:white;box-shadow:inset 0 0 22px #b88af54d}
   .rental {padding-top:2rem}
-  .rental::after {left:0;clip-path:none;border:2px solid var(--brand-secondary);border-top:0;border-radius:0 0 .85rem .85rem}
+  .rental::after {left:0;clip-path:none;border-radius:0 0 .85rem .85rem}
   .compare .versus {left:auto;right:1.25rem;top:0;transform:translateY(-50%);width:2.75rem}
   .compare .panel {width:46%;opacity:.2}
   .process ol {grid-template-columns:1fr;gap:1.6rem;text-align:left}
