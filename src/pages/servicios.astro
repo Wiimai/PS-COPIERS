@@ -20,16 +20,7 @@ const questions = [
 ---
 <BaseLayout title="Servicios de impresión empresarial | PS Copiers" description="Alquilá impresoras con servicio técnico incluido o consultá por mantenimiento y reparación de tus propios equipos.">
   <div class="catalog-banner service-banner">
-    <svg aria-hidden="true" viewBox="0 0 800 260" fill="none">
-      <defs>
-        <radialGradient id="wave"><stop stop-color="#fff"/><stop offset=".055" stop-color="#b88af5"/><stop offset="1" stop-color="#b88af5" stop-opacity=".15"/></radialGradient>
-        <radialGradient id="spark"><stop stop-color="#fff"/><stop offset=".22" stop-color="#b88af5" stop-opacity=".65"/><stop offset="1" stop-color="#b88af5" stop-opacity="0"/></radialGradient>
-      </defs>
-      <g stroke="url(#wave)" stroke-width=".95">
-        <path d={Array.from({length:15},(_,i)=>'M'+(30+i*20)+' 270 Q'+(268+i*6)+' '+(201+i*.65)+' 370 188 Q590 '+(160-15*i)+' 800 '+(239-i*15)).join(' ')}/>
-      </g>
-      <ellipse cx="370" cy="188" rx="26" ry="9" fill="url(#spark)" transform="rotate(-22 370 188)"/>
-    </svg>
+    <ps-lineas aria-hidden="true"><canvas></canvas></ps-lineas>
     <div>
       <p class="eyebrow">Alquiler de impresoras</p>
       <h1>Servicios<span>.</span></h1>
@@ -92,4 +83,5 @@ const questions = [
     <Button data-proposal={services[0].title}>Solicitar propuesta <ArrowRight/></Button>
   </div>
   <Proposal/>
+  <script src="../scripts/service-lines.ts"></script>
 </BaseLayout>
