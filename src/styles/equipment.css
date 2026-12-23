@@ -2,8 +2,8 @@
   text-align:center;position:relative;isolation:isolate;overflow:hidden;
   padding:1rem 0;
   background:
-    radial-gradient(ellipse 36% 38% at 63% 45%,#b88af54d,transparent),
-    radial-gradient(ellipse 58% 45% at 43% 45%,#b88af554,transparent),white;
+    radial-gradient(ellipse 40% 38% at 57% 45%,#12003738,transparent),
+    radial-gradient(ellipse 58% 45% at 46% 45%,#b88af5ac,transparent),white;
 }
 #equipos::before {
   content:'';position:absolute;inset:0;z-index:-1;

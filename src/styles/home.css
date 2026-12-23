@@ -139,6 +139,16 @@
 }
 .benefits li {display:flex;align-items:center;justify-content:center;gap:1rem;font-size:.9rem;line-height:1.5;padding:.2rem .5rem}
 .benefits li+li {border-left:1px solid var(--line)}
+@media(hover:hover) {
+  .benefits li:hover {
+    position:relative;background:white;border-radius:.75rem;border-color:transparent;
+    box-shadow:0 8px 22px #12003715,0 0 16px #b88af554;
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .benefits li {transition:translate .25s,box-shadow .25s}
+    .benefits li:hover {translate:0 -4px}
+  }
+}
 .tiles,.split {display:grid;grid-template-columns:26fr 33fr 37fr;gap:.8rem;margin-block:3rem}
 .title {padding:1.25rem 1.6rem 1rem 0}
 .title a {display:inline-block;color:var(--brand-primary);font-size:.88rem;margin-top:1.6rem}
@@ -294,13 +304,13 @@
   filter:drop-shadow(0 0 3px var(--brand-secondary));
 }
 @keyframes step-light {0% {background-position:100% 0} 40%,100% {background-position:0 0}}
-@keyframes step-reflection {from {background-position:100% 0} 8%,to {background-position:0 0}}
+@keyframes step-reflection {from {background-position:100% 0} 12%,to {background-position:0 0}}
 @media(prefers-reduced-motion:no-preference) and (forced-colors:none) {
   .process h2 span {
     display:inline-block;
     background:linear-gradient(110deg,var(--brand-secondary) 42%,white 50%,var(--brand-secondary) 58%) 100% 0/260% 100%;
     background-clip:text;color:transparent;
-    animation:step-reflection 10s linear 1s infinite;
+    animation:step-reflection 6.5s linear 1s infinite;
   }
 }
 @media(prefers-reduced-motion:no-preference) {
@@ -322,9 +332,21 @@
 .process h3 {margin:1.25rem 0 .6rem;font-size:clamp(1.05rem,1.48vw,1.4rem)}
 .process li p {max-width:29ch;margin:auto;color:#ffffffd9;font-size:.91rem;text-wrap:pretty}
 #contacto {
-  color:white;position:relative;overflow:hidden;
+  color:white;position:relative;overflow:hidden;isolation:isolate;
+  background:var(--brand-primary);
+}
+#contacto::after {
+  content:'';position:absolute;inset:-18% -12%;pointer-events:none;
+  z-index:-1;
   background:radial-gradient(ellipse 45% 130% at 83% 110%,#b88af578,transparent),
-    radial-gradient(ellipse 40% 120% at 0 0,#b88af535,transparent),var(--brand-primary);
+    radial-gradient(ellipse 40% 120% at 0 0,#b88af535,transparent);
+}
+@keyframes contact-light {
+  from {transform:translate(7%,10%)}
+  to {transform:translate(-9%,-13%)}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #contacto::after {animation:contact-light 8s ease-in-out infinite alternate}
 }
 #contacto::before {
   content:'';position:absolute;inset:0;pointer-events:none;

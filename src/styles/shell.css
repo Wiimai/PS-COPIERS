@@ -34,11 +34,17 @@ body {
 .button.nav-cta { margin-left:1vw; min-height:2.8rem }
 .button.nav-cta::after {content:'→';font-size:1.2rem;line-height:1}
 .button:hover {filter:brightness(1.2)}
-.site-footer {background:var(--brand-primary); color:white}
-.foot {display:grid;grid-template-columns:1.2fr 1fr 1.4fr 1fr;gap:2rem;padding-block:3rem;font-size:.85rem}
+.site-footer {
+  color:var(--brand-primary);border-top:3px solid var(--brand-secondary);
+  background:radial-gradient(ellipse at 0 100%,#b88af534,transparent 55%),white;
+}
+.foot .light {display:none}
+.foot .dark {display:block}
+.foot {display:grid;grid-template-columns:1.3fr 1fr 1.5fr .8fr;gap:clamp(1rem,3vw,3rem);padding-block:3rem;font-size:.85rem}
 .foot strong {display:block;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;margin:.6rem 0 1rem}
-.foot a:not(.brand-link),.foot p {display:block;color:#e3dfed;text-decoration:none;margin:.4rem 0}
-.foot a:hover {text-decoration:underline}
+.foot strong::after {content:'';display:block;width:2rem;height:3px;background:var(--brand-secondary);margin-top:.5rem}
+.foot a:not(.brand-link),.foot p {display:block;color:#514d60;text-decoration:none;margin:.55rem 0}
+.foot a:not(.brand-link):hover {color:var(--brand-primary);text-decoration:underline var(--brand-secondary) 2px;text-underline-offset:4px}
 .skip-link {z-index:9}
 @media(max-width:68rem){
   .header-inner {flex-wrap:wrap;gap:.5rem}
