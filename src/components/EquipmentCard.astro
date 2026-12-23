@@ -1,6 +1,8 @@
 ---
 import { Gauge, Droplet, FileText, ArrowUpRight, ArrowRight, X } from '@lucide/astro';
 import Button from './ui/Button.astro';
+import { Image } from 'astro:assets';
+import backdrop from '../../assets/equipment/fondo-catalogo.png';
 import type { Equipment } from '../data/catalog';
 
 interface Props { equipment: Equipment; }
@@ -17,7 +19,10 @@ const specs = [
 ];
 ---
 <article class="model" data-type={type} data-color={color ? 'color' : 'mono'} data-format={format} data-name={'Ricoh '+model}>
-  <div class="product-photo"><img src={src} alt="" width="510" height="510" loading="lazy"/></div>
+  <div class="product-photo">
+    <Image class="scene-bg" src={backdrop} width={800} quality={90} alt="" />
+    <img src={src} alt="" width="510" height="510" loading="lazy"/>
+  </div>
   <h2>Ricoh {model}</h2>
   <p>{type}</p>
   <ul aria-label="Características principales">
@@ -31,7 +36,10 @@ const specs = [
   <button class="view-model" aria-label={'Ver equipo Ricoh '+model} aria-haspopup="dialog">Ver equipo <ArrowUpRight/></button>
   <dialog aria-labelledby={'details-'+photo}>
     <form method="dialog"><button aria-label="Cerrar detalles"><X/></button></form>
-    <div class="detail-photo"><img src={src} width="510" height="510" alt={'Ricoh '+model} loading="lazy"/></div>
+    <div class="detail-photo">
+      <Image class="scene-bg" src={backdrop} width={800} quality={90} alt="" />
+      <img src={src} width="510" height="510" alt={'Ricoh '+model} loading="lazy"/>
+    </div>
     <div class="specs">
       <p class="eyebrow">{type} · {format}</p>
       <h2 id={'details-'+photo}>Ricoh {model}</h2>
