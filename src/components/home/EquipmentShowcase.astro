@@ -1,6 +1,6 @@
 ---
 import { ArrowRight, Pause, Play } from '@lucide/astro';
-import Button from '../ui/Button.astro';
+import ButtonLink from '../ui/ButtonLink.astro';
 import desktop from '../../../assets/equipment/P311.svg?url';
 import office from '../../../assets/equipment/IM430F.svg?url';
 import team from '../../../assets/equipment/IMC3000.svg?url';
@@ -25,7 +25,7 @@ const initial = 2;
       <div class="rings" aria-hidden="true"><i></i><i></i></div>
       <div class="plinth" aria-hidden="true"></div>
       {models.map(([,model,src,a,b,c,d],i) =>
-        <article aria-hidden={i!==initial} data-model={model}>
+        <article aria-hidden={i!==initial}>
           <img src={src} alt={'Ilustración Ricoh '+model} loading="lazy" />
           <p><strong>{a}</strong>{b}</p>
           <p><strong>{c}</strong>{d}</p>
@@ -41,7 +41,7 @@ const initial = 2;
       </div>
       <button type="button" class="toggle" aria-label="Reproducir"><Pause/><Play/></button>
     </div>
-    <Button data-proposal="Asesoramiento general" data-model={models[initial][1]}>Solicitar propuesta <ArrowRight/></Button>
+    <ButtonLink href="/equipos/">Ver nuestros equipos <ArrowRight/></ButtonLink>
     <p class="availability">Configuraciones ilustrativas. Consultá disponibilidad.</p>
   </ps-equipment>
 </section>
@@ -53,7 +53,6 @@ const initial = 2;
       const labels = [...this.querySelectorAll<HTMLButtonElement>('.track button')];
       const range = this.querySelector('input')!;
       const toggle = this.querySelector<HTMLButtonElement>('.toggle')!;
-      const quote = this.querySelector<HTMLButtonElement>('[data-proposal]')!;
       const display = this.querySelector('.display')!;
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       let index = slides.findIndex(slide => slide.getAttribute('aria-hidden') === 'false');
@@ -80,12 +79,10 @@ const initial = 2;
         labels.forEach((label,i) => label.setAttribute('aria-pressed', String(i === index)));
         range.valueAsNumber = index;
         range.setAttribute('aria-valuetext', labels[index]!.textContent!);
-        quote.dataset.model = slides[index]!.dataset.model!;
       };
       labels.forEach((label,i) => label.onclick = () => { pause(); choose(i); });
       range.oninput = () => { pause(); choose(range.valueAsNumber); };
       toggle.onclick = () => { playing = !playing; sync(); };
-      quote.onclick = pause;
       const observer = new IntersectionObserver(([entry]) => {
         visible = (entry?.intersectionRatio ?? 0) >= .35;
         sync();

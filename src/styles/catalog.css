@@ -67,7 +67,7 @@ ps-catalog :is(button,input,select) {font:inherit;letter-spacing:inherit;color:i
 .view-model svg {color:#8c3cea;width:1.25rem}
 .model:has(.view-model:is(:hover,:focus-visible)) {border-color:#9661d4;box-shadow:0 6px 20px #41138322}
 .other-model {
-  background:repeating-radial-gradient(circle at 92% 180%,transparent 0 23px,#b88af550 24px,transparent 25px),linear-gradient(110deg,#b88af554,white 45%,#b88af588);
+  background:linear-gradient(110deg,#b88af538,white 45%,#b88af558);
   margin-top:1.8rem;border-radius:1rem;border:1px solid #b88af588;gap:1.4rem;padding:1.7rem 4%;
 }
 .other-model>svg {flex:none;width:4rem;height:4rem;padding:.9rem;border-radius:50%;stroke-width:1.6;color:white;background:var(--brand-primary);box-shadow:0 0 0 6px #b88af555}
