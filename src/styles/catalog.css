@@ -1,9 +1,9 @@
 .site-shell:has(ps-catalog) {padding-top:0;background:#faf9fe}
-.site-shell:has(ps-catalog) .site-header:not(.floating) {background:linear-gradient(#180431,transparent)}
+.site-shell:has(ps-catalog) .site-header:not(.floating) {background:linear-gradient(var(--brand-primary),transparent)}
 .site-shell:has(ps-catalog) .site-header[data-menu-open] {background:var(--brand-primary)}
 .catalog-banner {
   position:relative;isolation:isolate;overflow:hidden;
-  background:radial-gradient(ellipse 64% 64% at 70% 80%,#481378,#230545 60%,#15012f);
+  background:var(--brand-primary);
   padding:clamp(7rem,9.4vw,9rem) 0 clamp(6rem,8.5vw,9rem);
 }
 .catalog-banner .paper-fan {
