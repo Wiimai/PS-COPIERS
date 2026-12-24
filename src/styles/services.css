@@ -50,7 +50,8 @@
 @media(prefers-reduced-motion:no-preference){
   .plan-border {animation:plan-glow 6s linear infinite}
 }
-.plan>svg:not(.plan-border) {width:19%;max-width:12rem}
+.plan ps-hojas {display:grid;place-items:center;width:19%;max-width:12rem;pointer-events:none}
+.plan canvas {display:block;width:100%;max-width:9rem;height:auto}
 .plan div {flex:1;padding:0 3%}
 .plan div+div {border-left:1px solid #b88af5;padding-right:0}
 .faq h2 {width:32%;text-wrap:balance}
@@ -100,7 +101,7 @@
 .service-end .button:hover {background:#b88af5}
 @media(max-width:55rem){
   .plan {padding:1.35rem 1rem}
-  .plan>svg:not(.plan-border) {display:none}
+  .plan ps-hojas {width:15%}
   .offer,.service-end {padding-inline:5%}
   .service-details article {gap:.8rem}
   .service-details article svg {width:3rem;padding:.7rem}
@@ -113,7 +114,7 @@
   .service-details {grid-template-columns:1fr;gap:1.6rem}
   .service-details section {max-width:none}
   .plan,.faq,.service-end {flex-direction:column;align-items:stretch;gap:1rem}
-  .plan>svg:not(.plan-border) {display:block;align-self:center;width:36%}
+  .plan ps-hojas {align-self:center;width:36%}
   .plan div+div {border:0;border-top:1px solid #b88af5;padding-top:1rem}
   .faq h2 {width:auto}
   .service-end {text-align:center;align-items:center}
