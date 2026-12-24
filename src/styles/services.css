@@ -54,6 +54,7 @@
 .plan canvas {display:block;width:100%;max-width:9rem;height:auto}
 .plan div {flex:1;padding:0 3%}
 .plan div+div {border-left:1px solid #b88af5;padding-right:0}
+.faq {align-items:flex-start}
 .faq h2 {width:32%;text-wrap:balance}
 .faq h2:before {content:'';display:block;width:2.5rem;height:3px;background:var(--brand-secondary);margin-bottom:.8rem}
 .faq>div {flex:1}
