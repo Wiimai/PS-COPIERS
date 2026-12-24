@@ -1,22 +1,26 @@
 .site-shell:has(.offer) .site-header[data-menu-open] {background:var(--brand-primary)}
-.site-shell:has(.offer) {padding-top:0}
+.site-shell:has(.offer) {padding-top:0;--plan-overlap:3.5rem}
 .catalog-banner.service-banner {
-  padding:clamp(7rem,9vw,8rem) 0 clamp(4rem,6vw,6rem);
-  background:radial-gradient(ellipse at 65% 80%,#b88af518,transparent 40%)
+  background:radial-gradient(ellipse 42% 75% at 68% 82%,#b88af531,transparent),var(--brand-primary)
 }
-.service-banner ps-lineas {position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden;transform:scaleX(-1)}
+.service-banner ps-lineas {position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.service-banner ps-lineas::before {
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(#b88af51c 1px,transparent 1px),linear-gradient(90deg,#b88af51c 1px,transparent 1px);
+  background-size:1.8rem 1.8rem;
+  mask-image:radial-gradient(ellipse 28% 64% at 67% 68%,black,transparent)
+}
 .service-banner canvas {
-  position:absolute;right:40%;bottom:0;width:100%;height:100%;
-  mask-image:linear-gradient(to left,transparent,black 16%)
+  position:absolute;right:0;bottom:calc(var(--plan-overlap) - 2px);
+  width:100%;height:72%;filter:brightness(1.25)
 }
-@media(max-width:749px){
-  .service-banner canvas {right:13%;width:145%;height:45%}
-}
-.service-banner h1 {font-size:clamp(2.4rem,4.05vw,3.65rem);font-weight:730;letter-spacing:-.058em}
 .service-banner .eyebrow,.service-details .eyebrow {font-size:.78rem;letter-spacing:.14em;font-weight:700}
 .service-banner p:last-child {font-size:clamp(1rem,1.2vw,1.16rem)}
 .offer,.service-end {padding:clamp(2rem,3.6vw,3.5rem) max(7.5%,50% - 38rem)}
-.offer {background:white;color:var(--brand-primary);font-size:.94rem;line-height:1.55}
+.offer {
+  display:grid;gap:clamp(2rem,3vw,3rem);padding-top:0;
+  background:white;color:var(--brand-primary);font-size:.94rem;line-height:1.55
+}
 .offer [id] {scroll-margin-top:7rem}
 .offer p {margin:0;color:#514d60}
 .offer h2,.service-end h2 {font-weight:700;letter-spacing:-.04em}
@@ -41,10 +45,10 @@
 @keyframes plan-glow {to {stroke-dashoffset:-1000}}
 .plan {
   position:relative;
-  margin:clamp(2rem,3vw,3rem) 0;
+  margin-top:calc(-1 * var(--plan-overlap));
   background:linear-gradient(110deg,#f0e6ff,#faf7ff 54%,#f1e8ff) padding-box;
   border:1px solid #d8baff;border-radius:1rem;padding:.6rem 2%;
-  box-shadow:0 7px 24px #12003709
+  box-shadow:0 12px 24px -8px #b88af582,0 4px 12px #1200370a
 }
 .plan-border {
   position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);
@@ -112,7 +116,8 @@
   .service-end {flex-wrap:wrap}
 }
 @media(max-width:50rem){
-  .catalog-banner.service-banner {padding:6rem 0 clamp(6rem,19vw,10rem)}
+  .catalog-banner.service-banner {padding:6rem 0 calc(var(--plan-overlap) + clamp(6rem,19vw,10rem))}
+  .service-banner canvas {width:145%;height:clamp(7rem,22vw,11rem);bottom:calc(var(--plan-overlap) - 1rem)}
 }
 @media(max-width:40rem){
   .service-details {grid-template-columns:1fr;gap:1.6rem}

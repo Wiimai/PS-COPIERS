@@ -28,22 +28,6 @@ const questions = [
     </div>
   </div>
   <div class="offer">
-    <div class="service-details">
-      <section class="service-detail" id="alquiler">
-        <p class="eyebrow">Tu plan</p>
-        <h2>Alquiler de equipos</h2>
-        <p>Te ayudamos a elegir la impresora según lo que imprimís y cuántas copias hacés por mes.</p>
-        <a href="/equipos/">Ver equipos <ArrowUpRight aria-hidden="true"/></a>
-      </section>
-      <div>
-        {included.map(([id,Icon,title,text])=>(
-          <article class="service-detail" id={id}>
-            <Icon aria-hidden="true"/>
-            <div><h2>{title}</h2><p>{text}</p></div>
-          </article>
-        ))}
-      </div>
-    </div>
     <section class="plan" id="costo-por-impresion">
       <svg class="plan-border" aria-hidden="true" fill="none" stroke-width="2">
         <!-- Superponer trazos cada vez más cortos suaviza los extremos del reflejo. -->
@@ -62,6 +46,22 @@ const questions = [
       <div><h2>Cuota fija en pesos.</h2><p>Elegimos el plan según la cantidad de páginas que imprimís por mes.</p></div>
       <div><h2>¿Y si imprimís más?</h2><p>Consultanos por el costo por copia para tu volumen de impresión.</p></div>
     </section>
+    <div class="service-details">
+      <section class="service-detail" id="alquiler">
+        <p class="eyebrow">Tu plan</p>
+        <h2>Alquiler de equipos</h2>
+        <p>Te ayudamos a elegir la impresora según lo que imprimís y cuántas copias hacés por mes.</p>
+        <a href="/equipos/">Ver equipos <ArrowUpRight aria-hidden="true"/></a>
+      </section>
+      <div>
+        {included.map(([id,Icon,title,text])=>(
+          <article class="service-detail" id={id}>
+            <Icon aria-hidden="true"/>
+            <div><h2>{title}</h2><p>{text}</p></div>
+          </article>
+        ))}
+      </div>
+    </div>
     <section class="faq">
       <h2>Preguntas frecuentes</h2>
       <div>{questions.map(([q,a],i)=>
