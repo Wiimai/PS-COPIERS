@@ -142,13 +142,13 @@ textarea {
   margin-left: -1.35rem;
 }
 
-.intro {
-  padding-block: 1rem 5rem;
-}
-
-.page-intro {
-  padding-block: 1rem 3.5rem;
-}
+.site-shell:has(.intro) {background:white;color:#120037}
+.intro {min-height:calc(100svh - 6rem);display:grid;place-items:center;align-content:center;text-align:center;padding:2rem 1rem 5rem;position:relative}
+.intro h1 {max-width:none;font-size:clamp(2rem,5vw,5rem);font-weight:800}
+.intro p {font-size:clamp(1rem,2vw,1.5rem);margin:.6rem 0 2rem}
+.intro .button {background:#120037;color:white}
+.intro svg:first-child {width:min(95%,56vw,94svh)}
+.intro svg:last-child {position:absolute;bottom:0;right:0;width:70%;pointer-events:none}
 
 .eyebrow {
   margin: 0 0 1.5rem;
@@ -183,12 +183,7 @@ h2 {
   text-wrap: balance;
 }
 
-.intro-description {
-  max-width: 45ch;
-  margin: 2rem 0 0;
-  color: var(--text-secondary);
-  font-size: clamp(1rem, 2vw, 1.25rem);
-}
+
 
 .footer-inner svg {position:absolute;top:0;left:0}
 
@@ -247,19 +242,8 @@ h2 {
   cursor: not-allowed;
 }
 
-.section {
-  padding-block: 3.5rem;
-  border-top: 1px solid var(--border-subtle);
-  scroll-margin-top: 2rem;
-}
-
-.page-actions {
-  padding-block: 1rem 4rem;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
+@media (prefers-reduced-motion:reduce) {
+  ::view-transition-old(root),::view-transition-new(root) {animation:none}
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -278,9 +262,7 @@ h2 {
     margin-left: -1.15rem;
   }
 
-  .intro {
-    padding-block: 0.5rem 3.5rem;
-  }
+  .intro svg:first-child {width:100%}
 
   #primary-nav {
     width: 100%;

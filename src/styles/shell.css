@@ -10,7 +10,7 @@ body {
   padding: 1.25rem 0; color:white;
   transition:transform .24s,background .24s;
 }
-.site-shell:has(.home) .site-header:not(.floating) { color:var(--brand-primary) }
+.site-shell:has(.home,.intro) .site-header:not(.floating) { color:var(--brand-primary) }
 .site-header.floating {
   top:.5rem; margin:auto; width:min(96%,90rem); border-radius:1rem;
   background:color-mix(in srgb,var(--brand-primary) 96%,transparent); backdrop-filter:blur(18px);
@@ -21,8 +21,8 @@ body {
 .brand-link { width:8.4rem; height:3.8rem; overflow:hidden; flex:none }
 .brand-link .brand-logo {width:109%;margin:0 0 0 -4%;position:relative;top:50%;transform:translateY(-50%)}
 .brand-logo.dark {display:none}
-.site-shell:has(.home) .site-header:not(.floating) .light {display:none}
-.site-shell:has(.home) .site-header:not(.floating) .dark {display:block}
+.site-shell:has(.home,.intro) .site-header:not(.floating) .light {display:none}
+.site-shell:has(.home,.intro) .site-header:not(.floating) .dark {display:block}
 #primary-nav { margin-left:auto; gap:clamp(.85rem,2vw,2.5rem); flex-wrap:nowrap }
 #primary-nav a {font-size:.86rem;font-weight:550;white-space:nowrap}
 #primary-nav a {position:relative}
@@ -36,7 +36,7 @@ body {
   #primary-nav a:is(:hover,:focus-visible,[aria-current])::after {animation:nav-light 3s infinite}
   @keyframes nav-light {40%,100% {background-position:0}}
   .button:enabled:hover,a.button:hover {translate:0 -2px}
-  .foot a,.foot b,.footer-inner a,.title a,.watch,.service-details a,.intro-zone button,aside button,.map-info button {transition:color .22s}
+  .foot a,.foot b,.footer-inner a,.title a,.watch,.service-details a,.intro-zone button,aside button {transition:color .22s}
   .button svg,.nav-cta::after {transition:translate .22s}
   .button:hover svg,.nav-cta:hover::after {translate:3px}
   .filters button,dialog .close,dialog form button {transition:box-shadow .2s,background-color .2s}
@@ -46,12 +46,12 @@ body {
   background:var(--brand-primary); color:white;
   font-size:.91rem; gap:1rem; border:none; box-shadow:0 7px 24px #12003721;
 }
-.site-header.floating .nav-cta,.site-shell:not(:has(.home)) .nav-cta {background:var(--brand-secondary);color:var(--brand-primary)}
+.site-header.floating .nav-cta,.site-shell:not(:has(.home,.intro)) .nav-cta {background:var(--brand-secondary);color:var(--brand-primary)}
 .button.nav-cta { margin-left:1vw; min-height:2.8rem }
 .button.nav-cta::after {content:'→';font-size:1.2rem;line-height:1}
 :is(.filters button,dialog .close,dialog form button):hover {box-shadow:0 0 0 2px #b88af5}
 .site-shell .button:is(:hover,:focus-visible):not(:disabled) {box-shadow:0 6px 18px #b88af580,0 0 0 2px #b88af5}
-.site-shell :is(.title a,.watch,.service-details a,.intro-zone button,aside button,.map-info button,.site-footer a):is(:hover,:focus-visible) {color:#b88af5;text-decoration:none}
+.site-shell :is(.title a,.watch,.service-details a,.intro-zone button,aside button,.site-footer a):is(:hover,:focus-visible) {color:#b88af5;text-decoration:none}
 .site-footer {
   color:white;border-top:2px solid var(--brand-secondary);
   background:var(--brand-primary);
@@ -78,7 +78,7 @@ body {
   [data-enhanced] .header-inner .menu-toggle.button {display:inline-flex}
   #primary-nav {order:3;width:100%;flex-wrap:wrap;gap:.2rem 1.5rem;padding:1rem 0}
   [data-enhanced]:not([data-menu-open]) #primary-nav {display:none}
-  .site-shell:has(.home) .site-header[data-menu-open]:not(.floating) {background:white;mix-blend-mode:normal}
+  .site-shell:has(.home,.intro) .site-header[data-menu-open]:not(.floating) {background:white;mix-blend-mode:normal}
   .site-header:not([data-enhanced]) {position:static;background:white;color:var(--brand-primary)}
 }
 @media(max-width:48rem){

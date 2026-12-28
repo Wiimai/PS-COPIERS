@@ -1,15 +1,37 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Container from '../components/ui/Container.astro';
 import ButtonLink from '../components/ui/ButtonLink.astro';
 ---
 <BaseLayout title="Página no encontrada | PS Copiers">
-  <Container>
-    <div class="intro">
-      <p class="eyebrow">Página no encontrada</p>
-      <h1>Volvamos al <span>inicio.</span></h1>
-      <p class="intro-description">La dirección que buscás no está disponible.</p>
-      <div class="actions"><ButtonLink href="/">Ir al inicio</ButtonLink></div>
-    </div>
-  </Container>
+  <div class="intro">
+    <svg viewBox="0 0 900 425" role="img" aria-label="Error 404">
+      <defs>
+        <radialGradient id="shadow"><stop stop-color="#b88af5"/><stop offset="1" stop-color="#b88af5" stop-opacity="0"/></radialGradient>
+        <linearGradient id="case" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#b88af5" stop-opacity=".65"/></linearGradient>
+      </defs>
+      <ellipse cx="450" cy="378" rx="395" ry="42" fill="url(#shadow)"/>
+      {[0,645].map(x=><path transform={`translate(${x})`} fill="#120037" fill-rule="evenodd" d="M125 68H222V250H247V319H222V375H145V319H4V250ZM145 142L79 250H145Z"/>)}
+      <g stroke="#120037" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" fill="white">
+        <path fill="#b88af5" d="M320 155L334 103H566L580 155Z"/>
+        <path d="M357 155L362 75L356 45Q385 29 433 30L502 6L528 75L526 120L534 155Z"/>
+        <path fill="#b88af5" opacity=".5" stroke="none" d="M502 12L486 50L466 68L456 105L416 123L450 96L459 62L481 47ZM522 80L463 142H527Z"/>
+        <path stroke="#b88af5" stroke-width="13" d="M562 54L577 22M584 66L609 49"/>
+        <rect x="273" y="144" width="354" height="224" rx="44" fill="url(#case)"/>
+        <path d="M274 257H626M386 199Q401 198 410 186M486 187Q495 198 509 199"/>
+        {[405,488].map(cx=><ellipse cx={cx} cy="216" rx="9" ry="13" fill="#120037" stroke="none"/>)}
+        <circle cx="594" cy="224" r="24" fill="url(#shadow)" stroke="none"/>
+        <circle cx="594" cy="224" r="12" fill="#b88af5" stroke-width="4"/>
+        <rect x="337" y="286" width="222" height="42" rx="6" fill="#120037"/>
+        <path d="M381 291H537C514 322 523 413 450 410C411 410 378 376 317 394C351 359 354 314 381 291Z"/>
+        <path d="M450 407Q465 406 468 385C474 364 490 388 505 376Q486 409 450 407Z" stroke-width="2" fill="#b88af5"/>
+        <path stroke="#b88af5" stroke-width="11" d="M391 327L476 335M383 348L445 354"/>
+      </g>
+    </svg>
+    <h1>Se nos trabó la <span>página.</span></h1>
+    <p>No encontramos la página que buscás.</p>
+    <ButtonLink href="/">←  Volver al inicio</ButtonLink>
+    <svg viewBox="0 0 1000 160" aria-hidden="true" fill="none" stroke="#b88af5" opacity=".5">
+      {Array.from({length:5},(_,i)=><path d={`M0 ${165+i*13} C450 ${98+i*12} 710 ${210-i*6} 1000 ${5+i*20}`}/>)}
+    </svg>
+  </div>
 </BaseLayout>

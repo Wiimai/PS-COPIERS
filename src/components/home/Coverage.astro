@@ -36,13 +36,19 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
   </div>
   <dialog aria-labelledby="map-title">
     <form method="dialog">
-      <h3 id="map-title"><MapPin aria-hidden="true"/> Mapa de cobertura</h3>
+      <h3 id="map-title"><MapPin aria-hidden="true"/> Mapa de cobertura<span>.</span></h3>
+      <svg aria-hidden="true" viewBox="0 0 600 80" preserveAspectRatio="none" fill="none" stroke="#b88af5" stroke-width=".65">
+        {Array.from({length:14},(_,i)=><path d={`M0 ${90+i*5} Q160 ${i*4} 330 40 T650 ${90-i*14}`}/>)}
+      </svg>
       <button aria-label="Cerrar mapa"><X/></button>
     </form>
     <img src={mapUrl} width="1280" height="1100" alt={mapDescription} loading="lazy"/>
     <div class="map-info">
-      <p>Cubrimos toda CABA. En el Gran Buenos Aires, el mapa es orientativo. Consultanos por otras localidades e islas.</p>
-      <button type="button" data-proposal="Cobertura">Consultar cobertura <ArrowRight/></button>
+      <div class="eyebrow">Zonas de atención</div>
+      <div class="zone"><h3>CABA</h3><p>Llegamos a todos los barrios de la ciudad.</p></div>
+      <div class="zone"><h3>Gran Buenos Aires</h3><p>La zona marcada en el mapa es orientativa.</p></div>
+      <div class="query"><h3>¿Llegamos a tu zona?</h3><p>Decinos tu barrio o localidad y te confirmamos la cobertura. También podés consultar por las islas.</p></div>
+      <button class="button button--primary" type="button" data-proposal="Cobertura">Consultar cobertura <ArrowRight/></button>
     </div>
   </dialog>
 </section>
@@ -87,18 +93,27 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
   .experience p+p {border-image:linear-gradient(transparent,var(--brand-secondary),transparent) 1;border-left:1px solid}
   strong {display:block;margin:0 auto .55rem;font-size:clamp(2.2rem,3.6vw,3.4rem);letter-spacing:-.055em;line-height:1}
   strong span {color:var(--brand-secondary);font-size:.82em}
-  dialog {width:min(94%,54rem);padding:0;border:0;border-radius:1.2rem;color:var(--brand-primary)}
+  dialog {width:min(94%,68rem,150svh);padding:0;border:0;border-radius:1.2rem;color:var(--brand-primary)}
   dialog::backdrop {background:#120037ad}
-  dialog form,.map-info {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.4rem}
-  dialog form {position:sticky;top:0;background:linear-gradient(115deg,var(--brand-primary),#120037dd);color:white}
-  dialog h3 {display:flex;align-items:center;gap:.7rem}
-  dialog h3 :global(svg) {color:var(--brand-secondary)}
-  dialog form button {width:2.5rem;height:2.5rem;border-radius:50%;background:#ffffff20;flex:none}
-  dialog form button :global(svg) {color:white}
-  dialog img {max-height:60svh;object-fit:contain;background:linear-gradient(90deg,#b88af51a,white,#b88af51a)}
-  .map-info {border-top:1px solid #b88af566;flex-wrap:wrap}
-  .map-info p {margin:0;flex:1 1 22rem}
-  .map-info button {display:flex;align-items:center;font-size:.9rem;min-height:2.75rem}
+  dialog[open] {display:grid;max-height:92svh;overscroll-behavior:contain}
+  @media(min-width:45rem) {
+    dialog[open] {grid-template-columns:2fr minmax(17rem,1fr)}
+  }
+  dialog form {grid-column:1/-1;position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.4rem;background:linear-gradient(110deg,#120037,#120037ee),white;color:white}
+  dialog form>svg {position:absolute;right:0;width:62%;height:100%;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#120037,transparent)}
+  dialog form h3 {display:flex;align-items:center;font-size:clamp(1rem,2.4vw,1.6rem)}
+  dialog h3 :global(svg),dialog span {color:#b88af5;margin-right:.6rem}
+  dialog form button {width:2.5rem;height:2.5rem;border-radius:50%;background:#ffffff20}
+  dialog button :global(svg) {color:white;margin:0}
+  dialog img {height:100%;object-fit:contain;background:#f6f5fa}
+  .map-info {display:grid;align-content:center;gap:clamp(1rem,2vw,2rem);padding:clamp(1rem,2.6vw,2.5rem)}
+  .map-info .eyebrow {display:flex;align-items:center;gap:.7rem;margin:0}
+  .map-info p {margin-top:.45rem}
+  .zone {padding-left:1.5rem}
+  .zone h3::before {content:'';float:left;margin:.4em 0 0 -1.5rem;width:.7em;height:.7em;border-radius:.2rem;background:#120037}
+  .zone+.zone h3::before {background:#b88af5}
+  .query {border-top:1px solid #b88af566;padding-top:1.5rem}
+  .map-info button {justify-content:space-between;font-size:.9rem}
   @media(max-width:68rem) {
     .coverage-grid {grid-template-columns:1.25fr 1fr;gap:1.5rem}
     .intro-zone {grid-column:1/-1;padding:0}
