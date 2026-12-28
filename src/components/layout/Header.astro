@@ -45,7 +45,7 @@ import { navigation } from '../../data/site';
     let raised = false;
     let proposalMotion: Animation | undefined;
     const updateProposal = (refresh = false) => {
-      const expand = phone.matches && location.pathname === '/' && scrollY < 48 && !header.hasAttribute('data-menu-open');
+      const expand = phone.matches && !!document.querySelector('.home') && scrollY <= 1 && !header.hasAttribute('data-menu-open');
       if (!refresh && raised === expand) return;
       const button = document.querySelector<HTMLElement>('.dock button');
       if (!button) return;
@@ -57,16 +57,26 @@ import { navigation } from '../../data/site';
       const description = document.querySelector('.pitch p.phone');
       if (expand && description) {
         const resting = button.getBoundingClientRect().top;
-        const target = description.getBoundingClientRect().bottom + scrollY + 34;
+        const target = description.getBoundingClientRect().bottom + scrollY + 28;
         const lift = Math.max(0, resting - target);
-        transform = 'translateY(-' + lift + 'px) scale(' + (lift > 25 ? 1.24 : 1) + ')';
+        transform = 'translateY(-' + lift + 'px) scale(1.3)';
       }
       proposalMotion = button.animate([{transform: start}, {transform}], {
         duration: refresh || motion.matches ? 0 : 440, easing: 'ease-in-out', fill: 'forwards',
       });
     };
-    document.addEventListener('astro:page-load', () => updateProposal(true));
-    window.addEventListener('resize', () => updateProposal(true));
+    const measureProposal = () => updateProposal(true);
+    const layout = new ResizeObserver(measureProposal);
+    const connectProposal = () => {
+      layout.disconnect();
+      const pitch = document.querySelector('.pitch');
+      if (pitch) layout.observe(pitch);
+      measureProposal();
+    };
+    document.addEventListener('astro:page-load', connectProposal);
+    window.addEventListener('resize', measureProposal);
+    window.visualViewport?.addEventListener('resize', measureProposal);
+    connectProposal();
 
     const setMenu = (open: boolean) => {
       if (open === header.hasAttribute('data-menu-open')) return;
@@ -115,6 +125,16 @@ import { navigation } from '../../data/site';
     header.addEventListener('click', e => {
       if (e.target instanceof Element && e.target.closest('a')) closeMenu();
     });
+    document.addEventListener('click', event => {
+      if (!phone.matches || !document.querySelector('.home') || !(event.target instanceof Element)) return;
+      const homeLink = event.target.closest('a[href="/#inicio"]');
+      if (!homeLink || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      closeMenu();
+      history.replaceState(history.state, '', location.pathname + location.search);
+      window.scrollTo({ top: 0, behavior: motion.matches ? 'instant' : 'smooth' });
+    }, true);
+
     let last = scrollY;
     const scrollHeader = () => {
       updateProposal();
