@@ -243,7 +243,7 @@ h2 {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .pitch, .catalog-banner > div {
+  .catalog-banner > div {
     transition: opacity 240ms ease-out;
     @starting-style {
       opacity: .7;
