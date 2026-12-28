@@ -163,7 +163,6 @@
 .tiles,.split {display:grid;grid-template-columns:26fr 33fr 37fr;gap:.8rem;margin-block:3rem}
 .title {padding:1.25rem 1.6rem 1rem 0}
 .title a {display:inline-block;color:var(--brand-primary);font-size:.88rem;margin-top:1.6rem}
-.title a:hover,.home :where(button:not(.button)):hover {text-decoration:underline}
 .tile,.compare {position:relative;border-radius:.85rem;background:var(--paper);overflow:hidden}
 .tiles .title {padding-right:.5rem;align-self:center}
 .tiles h2 {font-size:clamp(1.75rem,2.55vw,2.6rem);line-height:1.06}

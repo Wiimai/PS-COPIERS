@@ -51,7 +51,7 @@ body {
 .button.nav-cta::after {content:'→';font-size:1.2rem;line-height:1}
 :is(.filters button,dialog .close,dialog form button):hover {box-shadow:0 0 0 2px #b88af5}
 .site-shell .button:is(:hover,:focus-visible):not(:disabled) {box-shadow:0 6px 18px #b88af580,0 0 0 2px #b88af5}
-.site-shell :is(.title a,.watch,.service-details a,.intro-zone button,aside button,.map-info button,.site-footer a):is(:hover,:focus-visible) {color:#b88af5;text-decoration:underline;text-underline-offset:.25em}
+.site-shell :is(.title a,.watch,.service-details a,.intro-zone button,aside button,.map-info button,.site-footer a):is(:hover,:focus-visible) {color:#b88af5;text-decoration:none}
 .site-footer {
   color:white;border-top:2px solid var(--brand-secondary);
   background:var(--brand-primary);
