@@ -178,12 +178,10 @@ h2 {
 }
 
 .footer-inner svg {position:absolute;top:0;left:0;overflow:hidden}
-@media (prefers-reduced-motion:no-preference) {
-  .footer-inner path {animation:wave-left 14s linear infinite}
-}
-@keyframes wave-left {
-  from {transform:translateX(25%)}
-  to {transform:translateX(-80%)}
+.footer-inner path:first-child {display:none}
+@media (prefers-reduced-motion:reduce) {
+  .footer-inner path:first-child {display:block}
+  .footer-inner path:last-child {display:none}
 }
 
 .footer-inner {

@@ -31,8 +31,16 @@ import { navigation, site } from '../../data/site';
     </div>
   </Container>
   <Container class="footer-inner">
-    <svg aria-hidden="true" viewBox="0 0 1000 8" preserveAspectRatio="none" width="100%" height="8">
-      <path d="M-1100 7H750C761 7 762 2 774 2S787 7 798 7H2100" stroke="#b88af5" fill="none" vector-effect="non-scaling-stroke"/>
+    <svg aria-hidden="true" viewBox="0 0 1000 12" preserveAspectRatio="none" width="100%" height="12" stroke="#b88af5" fill="none">
+      <path d="M0 8H750C761 8 762 3 774 3S787 8 798 8H1000" vector-effect="non-scaling-stroke"/>
+      <path vector-effect="non-scaling-stroke">
+        <animateTransform attributeName="transform" type="translate" from="1080 0" to="-80 0" dur="10s" repeatCount="indefinite"/>
+        <animate attributeName="d" dur="2.8s" repeatCount="indefinite"
+          calcMode="spline" keyTimes="0;.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"
+          values="M-1100 8H-52C-30 8 -24 4 0 4S24 10 40 10S58 8 76 8H1100;
+                  M-1100 8H-38C-16 8 -18 1 0 1S20 9 32 9S46 8 66 8H1100;
+                  M-1100 8H-52C-30 8 -24 4 0 4S24 10 40 10S58 8 76 8H1100"/>
+      </path>
     </svg>
     <span>© {new Date().getFullYear()} PS Copiers</span>
     <a href="#contenido">Volver arriba ↑</a>
