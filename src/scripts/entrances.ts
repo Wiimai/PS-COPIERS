@@ -21,7 +21,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const seen = new Set<string>();
 const running = new Set<Animation>();
 let observer: IntersectionObserver | undefined;
-let hasLoadedPage = false;
+
 
 function stopEntrances() {
   observer?.disconnect();
@@ -34,16 +34,19 @@ function watchSections() {
   if (!('IntersectionObserver' in window) || !Element.prototype.animate) return;
 
   const targets = new Map<Element, { key: string; effect: keyof typeof starts }>();
+  // The first observer delivery describes content already painted by the browser.
+  const pending = new Set<Element>();
   observer = new IntersectionObserver((entries, current) => {
     let delay = 0;
     for (const entry of entries) {
+      const initial = pending.delete(entry.target);
       if (!entry.isIntersecting) continue;
       const block = entry.target;
       current.unobserve(block);
       const { key, effect } = targets.get(block)!;
       seen.add(key);
       try { sessionStorage.setItem(key, '1'); } catch { /* In-memory history still works. */ }
-      if (reduced.matches || block.matches(':focus-within')) continue;
+      if (initial || reduced.matches || block.matches(':focus-within')) continue;
 
       // Keep already visible text readable on initial load or a direct anchor visit.
       const inView = entry.intersectionRatio > .5;
@@ -67,24 +70,12 @@ function watchSections() {
       targets.set(block, { key, effect });
     });
   }
-  for (const block of targets.keys()) observer.observe(block);
+  for (const block of targets.keys()) {
+    pending.add(block);
+    observer.observe(block);
+  }
 }
 
 document.addEventListener('astro:before-swap', stopEntrances);
-document.addEventListener('astro:page-load', () => {
-  watchSections();
-  // ClientRouter already fades the incoming page. Only the initial load needs its own fade.
-  if (hasLoadedPage) return;
-  hasLoadedPage = true;
-  if (reduced.matches || !Element.prototype.animate) return;
-  document.querySelectorAll('.pitch, .hero-printer, .catalog-banner > div, .intro').forEach(block => {
-    if (block.getBoundingClientRect().top >= window.innerHeight) return;
-    const animation = block.animate([{ opacity: .86 }, { opacity: 1 }], {
-      duration: 300,
-      easing: 'ease-out',
-    });
-    running.add(animation);
-    animation.onfinish = () => running.delete(animation);
-  });
-});
+document.addEventListener('astro:page-load', watchSections);
 reduced.addEventListener('change', watchSections);

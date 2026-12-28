@@ -7,7 +7,7 @@ import ScrollIndicator from '../components/layout/ScrollIndicator.astro';
 import { site } from '../data/site';
 import { contentSecurityPolicy } from '../../config/security';
 import faviconUrl from '../../assets/brand/originals/PS-Icon.png?url';
-import '@fontsource-variable/inter/index.css';
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/shell.css';
 
@@ -24,6 +24,7 @@ const { title, description = site.description } = Astro.props;
     <meta name="description" content={description} />
     {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" type="image/png" href={faviconUrl} />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin="anonymous" />
     <title>{title}</title>
     <ClientRouter fallback="swap" />
   </head>
