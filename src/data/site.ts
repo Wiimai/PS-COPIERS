@@ -1,6 +1,7 @@
 const phone = '+54 9 11 5021 7536';
 const digits = phone.replace(/\D/g, '');
 export const site = {
+  email: 'pablosanchezcopiadoras@gmail.com',
   phone,
   tel: 'tel:+' + digits,
   whatsapp: 'https://wa.me/' + digits,

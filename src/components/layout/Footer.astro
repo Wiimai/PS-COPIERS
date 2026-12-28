@@ -1,15 +1,40 @@
 ---
 import Container from '../ui/Container.astro';
 import Logo from '../brand/Logo.astro';
-import { navigation, services, site } from '../../data/site';
+import WhatsApp from '../ui/WhatsApp.astro';
+import { Phone, Mail, Clock, MapPin } from '@lucide/astro';
+import { navigation, site } from '../../data/site';
 ---
 <footer class="site-footer" transition:persist="site-footer">
   <Container class="foot">
-    <div><Logo /><p>Soluciones de impresión<br />para empresas.</p></div>
-    <div><strong>Navegación</strong>{navigation.slice(0,4).map(n=><a href={n.href}>{n.label}</a>)}</div>
-    <div><strong>Servicios</strong>{services.map(s=><a href={'/servicios/#'+s.id}>{s.title}</a>)}</div>
-    <div><strong>PS Copiers</strong>{navigation.slice(4).map(n=><a href={n.href}>{n.label}</a>)}
-      <a href={site.tel}>Llamar al {site.phone}</a>
+    <div>
+      <Logo />
+      <p>Alquiler y servicio técnico de impresoras para empresas.</p>
+      <a href="/#contacto"><b>Solicitar propuesta ↗</b></a>
     </div>
+    <div>
+      <strong>Navegación</strong>
+      {navigation.slice(1,4).map(n=><a href={n.href}>{n.label}</a>)}
+      <a href="/servicios/#preguntas-frecuentes">Preguntas frecuentes</a>
+    </div>
+    <div>
+      <strong>Contacto</strong>
+      <a href={site.tel}><Phone/><span>{site.phone}</span></a>
+      <a href={site.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsApp/>Escribinos por WhatsApp</a>
+      <a href={'mailto:'+site.email}><Mail/>{site.email}</a>
+      <p><Clock/>Lunes a viernes de 9 a 18 h</p>
+    </div>
+    <div>
+      <strong>Cobertura</strong>
+      <p><MapPin/>Toda CABA y zonas del Gran Buenos Aires.</p>
+      <a href="/#cobertura"><b>Ver mapa de cobertura ↗</b></a>
+    </div>
+  </Container>
+  <Container class="footer-inner">
+    <svg aria-hidden="true" viewBox="0 0 1000 8" preserveAspectRatio="none" width="100%" height="8">
+      <path d="M0 7H750C761 7 762 2 774 2S787 7 798 7H1000" stroke="#b88af5" fill="none" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span>© {new Date().getFullYear()} PS Copiers</span>
+    <a href="#contenido">Volver arriba ↑</a>
   </Container>
 </footer>

@@ -130,12 +130,6 @@ textarea {
   border-bottom: 2px solid transparent;
 }
 
-#primary-nav a:hover,
-#primary-nav a[aria-current='page'] {
-  color: var(--brand-secondary);
-  border-color: currentColor;
-}
-
 .menu-toggle.button {
   display: none;
 }
@@ -196,11 +190,11 @@ h2 {
   font-size: clamp(1rem, 2vw, 1.25rem);
 }
 
-.site-footer {
-  border-top: 1px solid var(--border-subtle);
-}
+.footer-inner svg {position:absolute;top:0;left:0}
 
 .footer-inner {
+  position:relative;
+  padding-right:4rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -210,9 +204,7 @@ h2 {
   font-size: 0.875rem;
 }
 
-.site-footer p {
-  margin: 0;
-}
+
 
 .actions {
   display: flex;
@@ -248,9 +240,7 @@ h2 {
   border-color: var(--border-subtle);
 }
 
-.button:hover {
-  border-color: var(--brand-white);
-}
+
 
 .button:disabled {
   opacity: 0.5;
@@ -278,7 +268,7 @@ h2 {
   }
 
   .button {
-    transition: border-color 150ms ease;
+    transition:translate .22s,box-shadow .22s,background-color .22s,color .22s;
   }
 }
 
