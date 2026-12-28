@@ -1,4 +1,5 @@
 ---
+import { House, ArrowRight } from '@lucide/astro';
 import WhatsApp from "../components/ui/WhatsApp.astro";
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/layout/Header.astro';
@@ -18,7 +19,7 @@ const { title, description = site.description } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={contentSecurityPolicy} />}
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#120037" />
     <meta name="description" content={description} />
     {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
@@ -34,6 +35,14 @@ const { title, description = site.description } = Astro.props;
       <main id="contenido" class="page-main" tabindex="-1"><slot /></main>
       <Footer />
     </div>
+    <nav class="dock" aria-label="Accesos rápidos">
+      <svg aria-hidden="true" viewBox="0 0 400 70" preserveAspectRatio="none" width="100%" height="70">
+        <path fill="white" d="M0 70V20Q0 0 20 0H58C88 0 77 49 116 49H284C323 49 312 0 342 0H380Q400 0 400 20V70Z"/>
+      </svg>
+      <a href="/#inicio"><House size={30}/>Inicio</a>
+      <button type="button" class="button" data-proposal="Asesoramiento general">Solicitar propuesta <ArrowRight size={18}/></button>
+      <a href={site.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsApp/>WhatsApp</a>
+    </nav>
     <a class="whatsapp" href={site.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Contactar a PS Copiers por WhatsApp" title="Escribinos por WhatsApp">
       <WhatsApp />
     </a>

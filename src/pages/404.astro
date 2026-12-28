@@ -1,4 +1,5 @@
 ---
+import Proposal from '../components/home/Proposal.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ButtonLink from '../components/ui/ButtonLink.astro';
 ---
@@ -34,4 +35,5 @@ import ButtonLink from '../components/ui/ButtonLink.astro';
       {Array.from({length:5},(_,i)=><path d={`M0 ${165+i*13} C450 ${98+i*12} 710 ${210-i*6} 1000 ${5+i*20}`}/>)}
     </svg>
   </div>
+  <Proposal/>
 </BaseLayout>

@@ -19,7 +19,7 @@
   --text-secondary: #d5d5d5;
   --border-subtle: rgb(255 255 255 / 18%);
 
-  font-family: 'Segoe UI', Arial, sans-serif;
+  font-family: 'Inter Variable', Arial, sans-serif;
   color: var(--brand-white);
   background: var(--brand-primary);
   font-synthesis: none;
@@ -128,47 +128,13 @@ textarea {
   transform: translateY(0);
 }
 
-.header-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-
-}
-
-.brand-link {
-  display: block;
-  border-radius: 0.25rem;
-}
-
-#primary-nav {
-  display: flex;
-
-}
-
-#primary-nav a {
-  display: inline-flex;
-  min-height: 2.75rem;
-  align-items: center;
-  text-decoration: none;
-  border-bottom: 2px solid transparent;
-}
-
 .menu-toggle.button {
   display: none;
 }
 
-/* El original tiene un lienzo cuadrado; se conserva sin modificar. */
-.brand-logo {
-  display: block;
-  width: 13rem;
-  height: auto;
-  margin-left: -1.35rem;
-}
-
 .site-shell:has(.intro) {background:white;color:#120037}
 .intro {min-height:calc(100svh - 6rem);display:grid;place-items:center;align-content:center;text-align:center;padding:2rem 1rem 5rem;position:relative}
-.intro h1 {max-width:none;font-size:clamp(2rem,5vw,5rem);font-weight:800}
+.intro h1 {font-size:clamp(2rem,5vw,5rem);font-weight:800}
 .intro p {font-size:clamp(1rem,2vw,1.5rem);margin:.6rem 0 2rem}
 .intro .button {background:#120037;color:white}
 .intro svg:first-child {width:min(95%,56vw,94svh)}
@@ -184,9 +150,9 @@ textarea {
 }
 
 h1 {
-  max-width: 16ch;
+
   margin: 0;
-  font-size: clamp(2.5rem, 5.8vw, 5.25rem);
+
   font-weight: 600;
   line-height: 1.08;
   letter-spacing: -0.045em;
