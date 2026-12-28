@@ -126,7 +126,7 @@ body {
 
   }
   .wide,.header-inner .nav-cta,.menu-toggle span {display:none}
-  .header-inner .menu-toggle.button {margin-left:auto;border:0}
+  .header-inner .menu-toggle.button {margin-left:auto;border:0;padding:0;width:44px;height:44px}
   .foot>div:nth-child(3) {grid-row:2}
   .foot {padding-block:1rem 3rem}
   .footer-inner {font-size:.75rem}
