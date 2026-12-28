@@ -178,11 +178,7 @@ h2 {
 }
 
 .footer-inner svg {position:absolute;top:0;left:0;overflow:hidden}
-.footer-inner path:first-child {display:none}
-@media (prefers-reduced-motion:reduce) {
-  .footer-inner path:first-child {display:block}
-  .footer-inner path:last-child {display:none}
-}
+
 
 .footer-inner {
   position:relative;
