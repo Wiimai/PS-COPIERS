@@ -1,7 +1,6 @@
 // Animate only the outer blocks. The carousel, lights and hover effects run independently.
 const groups = [
-  ['.pitch > *, .page-intro > *, .catalog-banner > div > *, .intro', 'headline'],
-  ['.hero-printer, .compare, .coverage-grid .map', 'focus'],
+  ['.compare, .coverage-grid .map', 'focus'],
   ['.benefits, .filters, .other-model, .page-actions', 'lift'],
   ['#equipos .kicker, #equipment-title, .tiles .title, .split .title, .process .eyebrow, #steps-title', 'headline'],
   ['ps-equipment', 'focus'],
@@ -22,6 +21,7 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const seen = new Set<string>();
 const running = new Set<Animation>();
 let observer: IntersectionObserver | undefined;
+let hasLoadedPage = false;
 
 function stopEntrances() {
   observer?.disconnect();
@@ -71,5 +71,20 @@ function watchSections() {
 }
 
 document.addEventListener('astro:before-swap', stopEntrances);
-document.addEventListener('astro:page-load', watchSections);
+document.addEventListener('astro:page-load', () => {
+  watchSections();
+  // ClientRouter already fades the incoming page. Only the initial load needs its own fade.
+  if (hasLoadedPage) return;
+  hasLoadedPage = true;
+  if (reduced.matches || !Element.prototype.animate) return;
+  document.querySelectorAll('.pitch, .hero-printer, .catalog-banner > div, .intro').forEach(block => {
+    if (block.getBoundingClientRect().top >= window.innerHeight) return;
+    const animation = block.animate([{ opacity: .86 }, { opacity: 1 }], {
+      duration: 300,
+      easing: 'ease-out',
+    });
+    running.add(animation);
+    animation.onfinish = () => running.delete(animation);
+  });
+});
 reduced.addEventListener('change', watchSections);
