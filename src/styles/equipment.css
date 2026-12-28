@@ -61,11 +61,11 @@ ps-equipment {display:block}
   box-shadow:0 10px 28px -16px #12003744,inset 0 1px #ffffff0d;
 }
 #equipos article p+p {top:calc(46% + var(--offset));left:75%}
-@media(min-width:48.01rem){
+@media(min-width:40.01rem){
   #equipos article p {width:max-content;min-width:24%;font-size:min(1.44cqw,1rem)}
   #equipos article p+p {left:auto;right:1%}
   @container (width < 56rem) {
-    #equipos article p {font-size:.8rem;padding-inline:.55em}
+    #equipos article p {font-size:1.52cqw;padding-inline:.55em}
     #equipos article:last-child img {width:46%}
   }
 }
@@ -109,34 +109,29 @@ ps-equipment[data-playing] .toggle svg:last-child,ps-equipment:not([data-playing
   to {transform:scale(1)}
 }
 @keyframes show-detail {from {opacity:0;transform:translateY(.4rem)}}
-@media(max-width:48rem){
+.pager {display:none}
+@media(max-width:68rem){
+  #equipos article {--shift:0px}
+}
+@media(max-width:40rem){
   #equipment-title span {display:block}
-  #equipos .display {width:122%;height:min(55vw,max(9rem,100svh - 32rem));margin-left:-11%;margin-bottom:8rem}
-  #equipos article:nth-of-type(5) img {width:62%}
-  #equipos article {--shift:.4rem}
-  #equipos article p {top:calc(100% + 3rem - var(--offset));left:10%;width:39%;text-align:center;font-size:.76rem;padding:.55em .35em;line-height:1.25}
-  #equipos article p+p {top:calc(100% + 3rem + var(--offset));left:51%}
-  #equipos article strong {font-size:1.1em}
-  #equipos article strong::before {display:none}
-  #equipos h3 {top:calc(100% + 6.3rem)}
-  #equipos .track button {font-size:clamp(.65rem,2.8vw,.8rem);padding-inline:0}
-  #equipos .toggle {width:34px;height:34px;margin-top:5px}
-}
-@media(max-width:25rem){
-  #equipos .display {margin-bottom:10.5rem}
-  #equipos article p,#equipos article p+p {width:64%;top:calc(100% + .5rem);translate:0 0}
-  #equipos article p+p {left:26%;top:calc(100% + 4.35rem)}
-  #equipos article[data-reversed] p {left:26%}
-  #equipos article[data-reversed] p+p {left:10%}
-  #equipos h3 {top:calc(100% + 8.5rem)}
-}
-@media(max-height:40rem){
-  #equipos {padding-block:.5rem}
-  #equipos .button {margin-top:.5rem;padding-block:.65rem}
-  #equipos .availability {margin-top:.25rem}
-  #equipos .display {height:min(45vw,max(9rem,100svh - 24rem))}
-}
-@media(max-width:48rem) and (max-height:40rem){
-  #equipos {scroll-margin-top:5rem}
-  #equipos .display {height:min(55vw,max(8rem,100svh - 29rem))}
+  #equipos .display {width:120%;height:58vw;margin:0 -10% 9rem}
+  .rings {width:100%;max-width:none}
+  .rings i {width:76%}
+  .rings i+i {width:80%}
+  .rings::before {width:72%}
+  #equipos article img {height:53%}
+  #equipos article:nth-of-type(5) img {width:65%}
+  #equipos article p {top:calc(100% + 3rem);translate:none;left:12%;width:37%;font-size:clamp(.69rem,2.9vw,.8rem);padding:.7em;line-height:1.2;min-height:5.4rem}
+  #equipos article p+p {top:calc(100% + 3rem);left:51%}
+  #equipos article strong {font-size:1.15em}
+  #equipos .controls {flex-wrap:wrap;justify-content:center;align-items:center}
+  .pager {display:flex;width:100%;align-items:center;justify-content:center}
+  .pager b {width:11rem}
+  #equipos .pager button,#equipos .toggle {width:36px;height:36px;border:1px solid;border-radius:50%;color:white;font-size:1.5rem;line-height:1}
+  #equipos .track {flex:none;margin-right:.6rem}
+  #equipos .track button {font-size:0;padding:0;width:30px;height:44px}
+  #equipos .track button::before {width:10px;height:10px;border-width:1px;box-shadow:none}
+  #equipos .track button:not([aria-pressed=true])::before {background:none}
+  .track input,.rail {display:none}
 }

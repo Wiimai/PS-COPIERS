@@ -34,6 +34,11 @@ const initial = 2;
       )}
     </div>
     <div class="controls" role="group" aria-label="Selector de equipos">
+      <div class="pager">
+        <button aria-label="Equipo anterior">‹</button>
+        <b aria-live="polite">{models[initial][0]}</b>
+        <button aria-label="Equipo siguiente">›</button>
+      </div>
       <div class="track">
         <input aria-label="Tipo de uso" type="range" min="0" max={models.length-1} value={initial} aria-valuetext={models[initial][0]} />
         <div class="rail"></div>
@@ -69,6 +74,7 @@ const initial = 2;
         }
       };
       const pause = () => { playing = false; sync(); };
+      const category = this.querySelector('.pager b')!;
       const choose = (next: number) => {
         // Alternate on every change, including the wrap from the fifth model to the first.
         if (next !== index) {
@@ -77,10 +83,17 @@ const initial = 2;
         index = next;
         slides.forEach((slide,i) => slide.setAttribute('aria-hidden', String(i !== index)));
         labels.forEach((label,i) => label.setAttribute('aria-pressed', String(i === index)));
+        category.textContent = labels[index]!.textContent;
         range.valueAsNumber = index;
         range.setAttribute('aria-valuetext', labels[index]!.textContent!);
       };
       labels.forEach((label,i) => label.onclick = () => { pause(); choose(i); });
+      this.querySelectorAll<HTMLButtonElement>('.pager button').forEach((button, i) => {
+        button.onclick = () => {
+          pause();
+          choose((index + (i ? 1 : -1) + slides.length) % slides.length);
+        };
+      });
       range.oninput = () => { pause(); choose(range.valueAsNumber); };
       toggle.onclick = () => { playing = !playing; sync(); };
       const observer = new IntersectionObserver(([entry]) => {

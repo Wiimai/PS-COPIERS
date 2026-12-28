@@ -34,8 +34,8 @@ const rentalBenefits = [
 ];
 
 const benefits = [
-  [Experience,'Más de 40 años','de experiencia'],
-  [Wrench,'Servicio técnico','y mantenimiento'],
+  [Experience,'Más de 40 años','de experiencia','+40 años','de experiencia'],
+  [Wrench,'Servicio técnico','y mantenimiento','Servicio técnico','incluido'],
   [People,'+100 empresas','nos eligen'],
   [FastResponse,'Respuesta','inmediata'],
 ] as const;
@@ -58,11 +58,20 @@ const steps = [
       <div class="hero-panel">
         <div class="lead">
           <Container>
-            <div class="scene"><Art view="hero" /></div>
+            <div class="scene"><Art view="hero" />
+              <svg class="phone fold" viewBox="0 0 400 104" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sheet" x2=".25" y2="1">
+                    <stop stop-color="#b88af5"/><stop offset=".76" stop-color="white"/><stop offset="1" stop-color="#b88af5"/>
+                  </linearGradient>
+                </defs>
+                <path fill="url(#sheet)" d="M0 58C110 59 164 147 380 2Q357 12 324 84C273 48 246 123 100 77Q47 58 0 58"/>
+              </svg></div>
             <div class="pitch">
               <span class="pitch-label">Servicio y alquiler de impresoras</span>
-              <h1>Tu empresa nunca<br/> debería detenerse<br/> por una <span>impresora</span>.</h1>
-              <p>Alquilá tu impresora con servicio técnico incluido para que tu equipo siga trabajando.</p>
+              <h1>Tu empresa <span class="phone">no se detiene<em>.</em></span><span class="wide">nunca<br/> debería detenerse<br/> por una <span>impresora</span>.</span></h1>
+              <p class="phone">Alquiler de impresoras con servicio técnico e insumos incluidos.</p>
+              <p class="wide">Alquilá tu impresora con servicio técnico incluido para que tu equipo siga trabajando.</p>
               <div class="actions"><ButtonLink href="#contacto">Solicitar propuesta <ArrowRight /></ButtonLink>
               <a class="watch" href="/equipos/"><ArrowUpRight /> Ver equipos</a></div>
             </div>
@@ -71,7 +80,17 @@ const steps = [
       </div>
       <div class="benefits-panel">
         <Container>
-          <ul class="benefits">{benefits.map(([Icon,title,line])=><li><img width="40" height="40" class="service-icon" src={Icon} alt=""/><div><b>{title}</b><br/>{line}</div></li>)}</ul>
+          <ul class="benefits">
+            {benefits.map(([Icon,title,line,shortTitle,shortLine]) => (
+              <li>
+                <img width="40" height="40" class="service-icon" src={Icon} alt=""/>
+                <div>
+                  <span class={shortTitle && 'wide'}><b>{title}</b><br/>{line}</span>
+                  {shortTitle && <span class="phone"><b>{shortTitle}</b><br/>{shortLine}</span>}
+                </div>
+              </li>
+            ))}
+          </ul>
         </Container>
       </div>
       <EquipmentShowcase />
@@ -91,7 +110,7 @@ const steps = [
       <section class="split" id="alquiler" aria-labelledby="comparison-title">
         <div class="title">
           <p class="eyebrow">Compra vs. alquiler</p>
-          <h2 id="comparison-title">¿Por qué alquilar con PS Copiers?</h2>
+          <h2 id="comparison-title">¿Por qué alquilar con&nbsp;PS&nbsp;Copiers?</h2>
           <p>Alquilá la impresora que necesitás. Si surge un problema, nuestro equipo técnico se ocupa.</p>
           <Button data-proposal="Alquiler de equipos">Solicitar propuesta <ArrowRight/></Button>
         </div>

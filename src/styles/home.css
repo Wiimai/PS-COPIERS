@@ -87,7 +87,8 @@
   content:'';width:clamp(1.2rem,7vw,2.4rem);height:2px;background:var(--brand-secondary);
 }
 .home h1 {font-size:clamp(2.4rem,4.05vw,3.65rem);line-height:1.095;font-weight:730;letter-spacing:-.058em;max-width:none;text-wrap:initial}
-.home h1 span {color:inherit;text-decoration:underline .065em var(--brand-secondary);text-underline-offset:.22em;text-decoration-skip-ink:none}
+.home h1 span {color:inherit}
+.home h1 span span {color:inherit;text-decoration:underline .065em var(--brand-secondary);text-underline-offset:.22em;text-decoration-skip-ink:none}
 .pitch p {font-size:clamp(1rem,1.2vw,1.16rem);max-width:29em;margin-top:1.8rem;line-height:1.6}
 .pitch .actions {align-items:center;gap:2rem;margin-top:2.6rem}
 .pitch .button {padding:1rem 1.7rem}
@@ -410,6 +411,10 @@
   .rent-ring {width:80%;left:49%;top:38%}
   .alquiler p {max-width:52%;font-size:.9rem}
   .split {grid-template-columns:1fr}
+  .split .title {display:grid;justify-items:center;text-align:center}
+  #alquiler h2 {max-width:16ch}
+  .tiles h2 {max-width:none}
+  .home .container {width:92%}
   .title {padding:0 0 .5rem}
   .title a {margin-top:.75rem}
   .home .eyebrow {margin-bottom:.8rem}
@@ -422,13 +427,14 @@
     mask-image:linear-gradient(90deg,transparent,black 24% 84%,transparent),
       linear-gradient(transparent 12%,black 44% 68%,transparent 95%);
   }
-  .lead::before {mask-image:linear-gradient(transparent 56%,black 76% 80%,transparent)}
+  .lead::before {display:none}
   .lead-track {--overlap:4rem}
   .scene {display:block;order:2;flex:1;position:relative;min-height:calc(12rem + var(--overlap));margin-top:.5rem}
   .lead .container {flex-direction:column;align-items:stretch;justify-content:space-between;padding-top:clamp(5.5rem,13svh,9rem)}
-  .pitch {width:100%;padding:0}
+  .pitch {width:100%;padding:0;text-align:center}
+  .pitch-label,.pitch .actions {justify-content:center}
   .home h1 {font-size:clamp(1.95rem,8vw,3.7rem)}
-  .pitch p {margin-top:1.2rem;max-width:30em}
+  .pitch p {margin:1.2rem auto 0;max-width:30em}
   .pitch .actions {margin-top:1.5rem;gap:1.3rem}
   .pitch .button {padding:.8rem 1rem;width:auto;font-size:.85rem;gap:.35rem}
   .watch {gap:.4rem;font-size:.85rem}
@@ -445,38 +451,47 @@
   .rental {padding-right:3rem}
 }
 @media(max-width:40rem){
-  #contacto::after {left:60%;mask-image:radial-gradient(ellipse at right bottom,black,transparent 68%)}
+  .hero-panel {position:relative;min-height:0;background:white;padding-bottom:calc(14vw + 5rem)}
+  .lead-track {--overlap:2rem}
+  .pitch-label,.watch,.benefits li:nth-child(n+3) {display:none}
+  .lead .container {padding-top:4rem}
+  .scene {order:0;flex:none;height:79vw;margin:0}
+  .lead .hero {height:78vw;bottom:6%;translate:0}
+  .hero .halo-background {width:144%;left:-22%}
+  .home .fold {position:absolute;z-index:1;width:100%;height:auto;left:0;bottom:5%;filter:drop-shadow(0 9px 7px #12003730)}
+  .home h1 {font-size:11vw;line-height:1.05;font-weight:800;margin-top:5vw}
+  .home h1 .phone,.pitch p.phone {display:block}
+  .home h1 em {font-style:normal;color:#b88af5}
+  .pitch p {margin:1.2rem auto 0;max-width:18em;color:#514d60;line-height:1.4}
+  .pitch .actions {margin-top:2rem}
+  .pitch .button {width:65%;min-width:12rem;font-size:1rem}
+  .benefits li {padding:.5rem;justify-content:center;font-size:clamp(.67rem,3.1vw,.9rem);line-height:1.3}
+  .benefits-panel {padding-bottom:1rem}
   .tiles,.compare {grid-template-columns:1fr}
-  .tile {min-height:13.5rem}
-  .alquiler p {max-width:52%}
-  .compare::after {display:none}
-  .purchase,.rental {padding:1.6rem 1.25rem 2rem}
-  .purchase {background:white;box-shadow:inset 0 0 22px #b88af54d}
-  .rental {padding-top:2rem}
-  .rental::after {left:0;clip-path:none;border-radius:0 0 .85rem .85rem}
-  .compare .versus {left:auto;right:1.25rem;top:0;transform:translateY(-50%);width:2.75rem}
-  .compare .panel {width:46%;opacity:.2}
+  .tile {min-height:10rem;padding:.85rem 1.2rem}
+  .tile>svg {width:1.5rem;height:1.5rem}
+  .tile h3 {margin:.25rem 0;font-size:1.23rem}
+  .tile b {padding-top:.5rem}
+  .tile .cost img {object-position:right 68%}
+  .home .title {padding-right:0}
+  #alquiler h2 {font-size:clamp(1.65rem,8vw,2.25rem)}
+  .compare {background:none;gap:1.3rem;box-shadow:none;overflow:visible}
+  .compare::before,.compare::after,.compare .panel,.rental::after {display:none}
+  .purchase,.rental {padding:1.3rem;border-radius:.8rem;border:1px solid #b88af5;box-shadow:0 6px 16px #12003715}
+  .rental {background:linear-gradient(115deg,#120037 60%,#b88af566),#120037}
+  .compare .versus {left:50%;top:-.65rem;width:2.6rem}
+  .compare h3 {margin-bottom:.6rem}
+  .compare ul {gap:.35rem}
   .process ol {grid-template-columns:1fr;gap:1.6rem;text-align:left}
-  .process li {padding:0 0 0 5rem}
-  .process li div {position:absolute;left:0;width:3.5rem}
+  .process li {padding:0 0 0 4.5rem}
+  .process li div {position:absolute;left:0;width:3.2rem}
   .process li svg {width:1.55rem;height:1.55rem}
   .process b {bottom:-.4rem;right:-.4rem}
-  .process li::before {display:none}
+  .process li:not(:last-child)::before {display:block;left:1.6rem;top:3rem;width:1px;height:calc(100% - 1rem);background:#b88af5;mask:none}
   .process h3 {margin-top:0}
   .process li p {max-width:none}
-  .pitch .actions {gap:.8rem}
-  .home .title {padding-right:0}
-}
-@media(max-width:40rem) and (max-height:46rem){
-  .lead-track {--overlap:3.25rem}
-  .lead .container {padding-top:4.75rem}
-  .pitch-label {margin-bottom:.5rem}
-  .pitch p {margin-top:.85rem;line-height:1.4}
-  .pitch .actions {margin-top:.85rem}
-  .benefits li {padding-block:.48rem}
-}
-@media(max-width:24rem){
-  .benefits li {padding-inline:.6rem;gap:.3rem;font-size:.72rem}
-  .pitch .button {padding:.75rem}
-  .watch svg {width:1.55rem;height:1.55rem;padding:.35rem}
+  #contacto .container {padding:1.5rem .6rem 2.5rem;gap:1rem}
+  #contacto h2 {font-size:6.45vw}
+  .contact-action {width:100%}
+  #contacto .button {padding:.75rem}
 }
