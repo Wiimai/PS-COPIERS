@@ -64,6 +64,18 @@
   }
 }
 .pitch {z-index:1;width:52%;padding-block:2.75rem 6rem}
+@media (prefers-reduced-motion: no-preference) {
+  .pitch > :is(.pitch-label, h1, .actions) {
+    transition: opacity 650ms cubic-bezier(.22, .61, .36, 1);
+    @starting-style {
+      opacity: .38;
+    }
+  }
+
+  .pitch > .actions {
+    transition-delay: 80ms;
+  }
+}
 .pitch-label {
   display:flex;align-items:center;gap:.75rem;margin-bottom:1.4rem;
   font-size:clamp(.6rem,2.65vw,.72rem);line-height:1.3;font-weight:750;
