@@ -75,7 +75,6 @@ textarea {
 }
 
 .container {
-  width: min(100% - 3rem, 75rem);
   margin-inline: auto;
 }
 
@@ -99,16 +98,12 @@ textarea {
   transform: translateY(0);
 }
 
-.site-header {
-  padding-block: 0.5rem;
-}
-
 .header-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 2rem;
+
 }
 
 .brand-link {
@@ -118,8 +113,7 @@ textarea {
 
 #primary-nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 2rem;
+
 }
 
 #primary-nav a {
@@ -183,9 +177,14 @@ h2 {
   text-wrap: balance;
 }
 
-
-
-.footer-inner svg {position:absolute;top:0;left:0}
+.footer-inner svg {position:absolute;top:0;left:0;overflow:hidden}
+@media (prefers-reduced-motion:no-preference) {
+  .footer-inner path {animation:wave-left 14s linear infinite}
+}
+@keyframes wave-left {
+  from {transform:translateX(25%)}
+  to {transform:translateX(-80%)}
+}
 
 .footer-inner {
   position:relative;
@@ -198,8 +197,6 @@ h2 {
   color: var(--text-secondary);
   font-size: 0.875rem;
 }
-
-
 
 .actions {
   display: flex;
@@ -235,8 +232,6 @@ h2 {
   border-color: var(--border-subtle);
 }
 
-
-
 .button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
@@ -257,25 +252,8 @@ h2 {
 }
 
 @media (max-width: 40rem) {
-  .brand-logo {
-    width: 11rem;
-    margin-left: -1.15rem;
-  }
 
   .intro svg:first-child {width:100%}
-
-  #primary-nav {
-    width: 100%;
-    padding-bottom: 1.5rem;
-  }
-
-  [data-enhanced] .menu-toggle {
-    display: inline-flex;
-  }
-
-  [data-enhanced]:not([data-menu-open]) #primary-nav {
-    display: none;
-  }
 
   .actions .button {
     width: 100%;

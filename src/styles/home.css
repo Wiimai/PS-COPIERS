@@ -363,19 +363,7 @@
   mask-image:linear-gradient(110deg,transparent 50%,black);
 }
 #contacto .container {position:relative;display:flex;align-items:center;justify-content:space-between;padding-block:clamp(3rem,5vw,5rem);gap:2rem}
-.contact-curve {
-  position:absolute;inset:auto 0 0;height:clamp(1.5rem,3vw,3rem);pointer-events:none;
-  --arc:ellipse 218% 800% at left -700%;
-  background:radial-gradient(ellipse 18% 90% at 83% 100%,#b88af54d,transparent),var(--brand-primary);
-  mask:linear-gradient(black,black) left bottom/45% 1px no-repeat,
-    radial-gradient(var(--arc),transparent 99.82%,black 100.12%) right top -1.35px/55% calc(100% + 1.35px) no-repeat;
-}
-.contact-curve::before {
-  content:'';position:absolute;inset:0;
-  background:linear-gradient(90deg,#b88af530 45%,var(--brand-secondary) 72%,#ffffffde 84%,var(--brand-secondary));
-  mask:linear-gradient(black,black) left bottom/45% 1px no-repeat,
-    radial-gradient(var(--arc),black 99.86%,transparent 100.16%) right/55% 100% no-repeat;
-}
+#contacto .contact-curve {position:absolute;bottom:0;left:0;width:100%;height:clamp(1.5rem,3vw,3rem);stroke-width:1.2;pointer-events:none}
 .page-main:has(#contacto) + .site-footer {
   border-top-color:transparent;
   box-shadow:inset 0 14px 24px -15px #0009;

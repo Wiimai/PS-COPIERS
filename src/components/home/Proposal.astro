@@ -1,23 +1,27 @@
 ---
-import Button from '../ui/Button.astro';
 import { services, site } from '../../data/site';
 import ButtonLink from '../ui/ButtonLink.astro';
-import { X } from '@lucide/astro';
+import WhatsApp from '../ui/WhatsApp.astro';
+import { X, MessagesSquare, MapPin, Copy, Info } from '@lucide/astro';
 ---
 <dialog aria-labelledby="proposal-title" id="propuesta">
+  <h2 id="proposal-title">Prepará tu consulta<span>.</span>
+    <svg aria-hidden="true" viewBox="0 0 300 100" preserveAspectRatio="none" fill="none" stroke="#b88af5" stroke-width=".55">
+      {Array.from({length:15},(_,i)=><path d={`M0 ${97+i*5} C85 ${55+i*5} 115 96 170 65 S245 ${10+i*5} 310 ${30+i*6}`}/>)}
+    </svg>
+  </h2>
   <button class="close" aria-label="Cerrar" type="button"><X /></button>
-  <h2 id="proposal-title">Prepará tu consulta</h2>
-  <p>Al abrir WhatsApp vas a poder revisar y enviar tu mensaje.</p>
   <p data-model hidden></p>
-  <label>Me interesa
+  <label>Me interesa<MessagesSquare/>
     <select>{services.map(s => <option>{s.title}</option>)}<option>Cobertura</option><option>Asesoramiento general</option></select>
   </label>
-  <label>Localidad <input maxlength="100" placeholder="¿Dónde usás los equipos?" /></label>
-  <label>Necesidades de tu empresa
-    <textarea rows="3" maxlength="1200" placeholder="Cantidad de equipos, tipo de documentos o volumen mensual"></textarea>
+  <label>Localidad<MapPin/><input maxlength="100" placeholder="Ej. Caballito, CABA" /></label>
+  <label>¿Qué necesita tu empresa?
+    <textarea rows="3" maxlength="1200" placeholder="Contanos cuántos equipos necesitás y qué volumen imprimís por mes."></textarea>
   </label>
-  <ButtonLink href={site.whatsapp} target="_blank" rel="noopener noreferrer">Abrir WhatsApp</ButtonLink>
-  <Button class="copy">Copiar consulta</Button>
+  <p><Info/> Vas a poder revisar el mensaje antes de enviarlo.</p>
+  <ButtonLink href={site.whatsapp} target="_blank" rel="noopener noreferrer"><WhatsApp/> Abrir WhatsApp</ButtonLink>
+  <button type="button" class="copy"><Copy/> Copiar consulta</button>
   <p role="status"></p>
   <textarea hidden readonly aria-label="Consulta para copiar"></textarea>
 </dialog>
@@ -66,12 +70,23 @@ import { X } from '@lucide/astro';
   });
 </script>
 <style is:global>
-#propuesta {width:min(92%,32rem);border:0;border-radius:1rem;padding:2rem;color:var(--brand-primary)}
+#propuesta {--pad:5%;width:min(92%,32rem);border:0;border-radius:1rem;padding:0 0 1rem;color:#120037}
 #propuesta::backdrop {background:#120037aa}
-#propuesta .close {position:absolute;right:1rem;top:1rem}
-#propuesta h2 {padding-right:1rem}
-#propuesta p,#propuesta label {display:block;margin:1rem 0!important;font-size:.92rem}
-#propuesta :is(textarea,input,select) {display:block;background:white;border:1px solid #a39bb4;border-radius:.4rem;padding:.65rem;font:inherit;font-size:1rem;width:100%;margin-top:.3rem}
-#propuesta [hidden] {display:none}
-#propuesta :is(.close,.copy) {background:none;border:0;color:inherit;cursor:pointer}
+#propuesta h2 {position:relative;overflow:hidden;background:#120037;color:white;padding:1.8rem 3rem 1.8rem var(--pad);font-size:clamp(1.2rem,5vw,2rem);font-weight:800}
+#propuesta h2 svg {position:absolute;right:0;bottom:0;width:55%;height:85%;opacity:.6}
+#propuesta span {color:#b88af5}
+#propuesta :is(button,a,p) {display:flex;align-items:center;justify-content:center;gap:.6rem}
+#propuesta button {border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+#propuesta .close {position:absolute;right:.6rem;top:.6rem;background:#ffffff20;color:white;border-radius:50%;width:2.3rem;height:2.3rem}
+#propuesta :is(p,label) {margin:1rem var(--pad)}
+#propuesta label {display:block;position:relative;font-weight:750}
+#propuesta :is(textarea,input,select) {display:block;background:white;border:1px solid #a39bb4;border-radius:.4rem;padding:.6rem;font:inherit;font-weight:400;line-height:1.35;width:100%;margin-top:.35rem}
+#propuesta :is(input,select) {padding-left:3rem}
+#propuesta label svg {position:absolute;left:.8rem;bottom:.65rem;pointer-events:none}
+#propuesta p {justify-content:start;font-size:.84rem;color:#514d60}
+#propuesta :is(label,p) svg {color:#593799;flex:none}
+#propuesta a {margin:auto;width:90%;background:#120037;color:white}
+#propuesta .copy {margin:.9rem auto 0}
+#propuesta .copy:hover {color:#593799}
+#propuesta :is([hidden],p:empty) {display:none}
 </style>
