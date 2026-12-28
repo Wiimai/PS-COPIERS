@@ -33,7 +33,30 @@
 }
 
 @media (forced-colors:none) {
-  html {scrollbar-color:var(--brand-secondary) transparent;scrollbar-width:thin}
+  html {
+    scrollbar-gutter: stable;
+    scrollbar-color: var(--brand-secondary) transparent;
+    scrollbar-width: thin;
+  }
+
+  @supports selector(::-webkit-scrollbar) {
+    html {
+      scrollbar-color: auto;
+      scrollbar-width: auto;
+    }
+    html::-webkit-scrollbar {
+      width: 12px;
+      background: transparent;
+    }
+    html::-webkit-scrollbar-thumb {
+      border: 3px solid transparent;
+      border-radius: 1rem;
+      background: linear-gradient(90deg, #120037, #b88af5 35%, white 50%, #b88af5 65%, #120037) padding-box;
+    }
+    html::-webkit-scrollbar-thumb:hover {
+      border-inline-width: 2px;
+    }
+  }
 }
 dialog:modal {
   outline:1px solid var(--brand-secondary);
