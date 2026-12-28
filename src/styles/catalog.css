@@ -1,6 +1,13 @@
-.site-shell:has(ps-catalog) {padding-top:0;background:#faf9fe}
-.site-shell:has(ps-catalog) .site-header:not(.floating) {background:linear-gradient(var(--brand-primary),transparent)}
-.site-shell:has(ps-catalog) .site-header[data-menu-open] {background:var(--brand-primary)}
+.site-shell:has(ps-catalog) {background:#faf9fe}
+.site-shell:has(.catalog-banner) .site-header:not(.floating) {background:linear-gradient(var(--brand-primary),transparent)}
+.site-shell:has(.catalog-banner) .site-header[data-menu-open] {background:var(--brand-primary)}
+.site-shell:has(.catalog-banner) {padding-top:0}
+.catalog-banner::before {
+  content:'';position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(#b88af51c 1px,transparent 1px),linear-gradient(90deg,#b88af51c 1px,transparent 1px);
+  background-size:1.8rem 1.8rem;
+  mask-image:radial-gradient(ellipse 28% 64% at 67% 68%,black,transparent)
+}
 .catalog-banner {
   position:relative;isolation:isolate;overflow:hidden;
   background:var(--brand-primary);
@@ -15,9 +22,10 @@
 .catalog-banner .eyebrow::before {content:'';height:3px;width:3rem;background:var(--brand-secondary)}
 .catalog-banner h1 {font-weight:800;font-size:clamp(2rem,min(10vw,4.8vw + 1rem),5rem)}
 .catalog-banner p:last-child {font-size:clamp(1rem,1.76vw,1.5rem);margin:.5rem 0 0}
-@media(max-width:34rem) {
+@media(max-width:36rem) {
   .catalog-banner p:last-child {min-height:2lh}
 }
+@media(max-width:20rem){.catalog-banner p:last-child {min-height:3lh}}
 ps-catalog {display:block;position:relative;width:min(94%,83rem);margin:-2.3rem auto 2rem;color:var(--brand-primary);letter-spacing:-.035em}
 ps-catalog [hidden] {display:none}
 ps-catalog :is(button,input,select) {font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;border:0;background:none}

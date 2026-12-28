@@ -12,21 +12,12 @@ const [tail,wave,front] = folds(0);
 <ps-paper>
   <svg class="paper-fan" viewBox="0 0 1900 560" aria-hidden="true">
     <defs>
-      <pattern id="paper-grid" width="38" height="38" patternUnits="userSpaceOnUse">
-        <path d="M38 0H0V38" stroke="#dcaaff" fill="none" stroke-width="1.5"/>
-      </pattern>
-      <radialGradient id="paper-fade">
-        <stop stop-color="white" stop-opacity=".36"/>
-        <stop offset="1" stop-color="white" stop-opacity="0"/>
-      </radialGradient>
-      <mask id="paper-mask"><ellipse cx="1410" cy="355" rx="550" ry="270" fill="url(#paper-fade)"/></mask>
       {gradients.map(({id,x,y,endX,endY,colors}) =>
         <linearGradient gradientUnits="userSpaceOnUse" id={'paper-'+id} x1={x} y1={y} x2={endX} y2={endY}>
           {colors.map((color,i) => <stop offset={i/(colors.length-1)} stop-color={color}/>)}
         </linearGradient>
       )}
     </defs>
-    <rect width="1900" height="560" mask="url(#paper-mask)" fill="url(#paper-grid)"/>
     <g data-fan stroke="white" stroke-opacity=".58" stroke-width="1.2">
       <path d="M1337 465 C1560 546 1581 495 1750 312 Q1579 351 1337 465" fill="url(#paper-base)"/>
       <path data-fold d={tail} fill="url(#paper-tail)"/>
