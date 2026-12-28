@@ -1,14 +1,14 @@
-<ps-scroll aria-hidden="true"></ps-scroll>
+<ps-scroll aria-hidden="true" transition:persist="scroll-indicator"></ps-scroll>
 
 <style>
   ps-scroll {display:none}
-  @media (pointer:fine) and (forced-colors:none) {
+  @media (forced-colors:none) {
     @supports (animation-timeline:scroll()) and (scrollbar-width:none) {
       :global(html:has(ps-scroll:defined)) {scrollbar-width:none}
       ps-scroll:defined {
         display:block;position:fixed;right:0;top:0;z-index:1000;
         width:14px;height:clamp(48px,13vh,112px);touch-action:none;user-select:none;
-        visibility:hidden;animation:scan linear both;animation-timeline:scroll(root);
+        animation:scan linear both;animation-timeline:scroll(root);
       }
       ps-scroll::before {
         content:'';position:absolute;inset:3px 4px;border-radius:1rem;
@@ -19,8 +19,8 @@
     }
   }
   @keyframes scan {
-    from {visibility:visible;transform:translateY(0)}
-    to {visibility:visible;transform:translateY(calc(100vh - 100%))}
+    from {transform:translateY(0)}
+    to {transform:translateY(calc(100dvh - 100%))}
   }
 </style>
 

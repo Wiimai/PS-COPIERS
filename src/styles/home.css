@@ -66,14 +66,16 @@
 .pitch {z-index:1;width:52%;padding-block:2.75rem 6rem}
 @media (prefers-reduced-motion: no-preference) {
   .pitch > :is(.pitch-label, h1, .actions) {
-    transition: opacity 650ms cubic-bezier(.22, .61, .36, 1);
-    @starting-style {
-      opacity: .38;
-    }
+    animation: welcome-fade 900ms ease-in-out backwards;
   }
 
   .pitch > .actions {
-    transition-delay: 80ms;
+    animation-delay: 120ms;
+  }
+
+  @keyframes welcome-fade {
+    from {opacity: .15}
+    to {opacity: 1}
   }
 }
 .pitch-label {
