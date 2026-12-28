@@ -6,7 +6,7 @@ import Footer from '../components/layout/Footer.astro';
 import ScrollIndicator from '../components/layout/ScrollIndicator.astro';
 import { site } from '../data/site';
 import { contentSecurityPolicy } from '../../config/security';
-import faviconUrl from '../../assets/brand/originals/logo-icon.svg?url';
+import faviconUrl from '../../assets/brand/originals/PS-Icon.png?url';
 import '@fontsource-variable/inter/index.css';
 import '../styles/global.css';
 import '../styles/shell.css';
@@ -23,7 +23,7 @@ const { title, description = site.description } = Astro.props;
     <meta name="theme-color" content="#120037" />
     <meta name="description" content={description} />
     {!site.indexable && <meta name="robots" content="noindex, nofollow" />}
-    <link rel="icon" type="image/svg+xml" href={faviconUrl} />
+    <link rel="icon" type="image/png" href={faviconUrl} />
     <title>{title}</title>
     <ClientRouter fallback="swap" />
   </head>
