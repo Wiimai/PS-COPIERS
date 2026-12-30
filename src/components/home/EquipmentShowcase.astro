@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, Pause, Play } from '@lucide/astro';
+import { ArrowRight } from '@lucide/astro';
 import ButtonLink from '../ui/ButtonLink.astro';
 import desktop from '../../../assets/equipment/P311.svg?url';
 import office from '../../../assets/equipment/IM430F.svg?url';
@@ -44,7 +44,14 @@ const initial = 2;
         <div class="rail"></div>
         {models.map(([label],i)=><button type="button" aria-pressed={i===initial}>{label}</button>)}
       </div>
-      <button type="button" class="toggle" aria-label="Reproducir"><Pause/><Play/></button>
+      <button type="button" class="toggle" aria-label="Reproducir">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="20" fill="none" stroke="#B88AF5" stroke-opacity=".5"/>
+          <circle cx="22" cy="22" r="20" fill="none" stroke="#B88AF5" stroke-width="3"
+            pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" transform="rotate(-90 22 22)"/>
+          <path fill="white" d="M17 14L30 22L17 30Z"/>
+        </svg>
+      </button>
     </div>
     <ButtonLink href="/equipos/">Ver nuestros equipos <ArrowRight/></ButtonLink>
     <p class="availability">Configuraciones ilustrativas. Consultá disponibilidad.</p>
@@ -58,20 +65,25 @@ const initial = 2;
       const labels = [...this.querySelectorAll<HTMLButtonElement>('.track button')];
       const range = this.querySelector('input')!;
       const toggle = this.querySelector<HTMLButtonElement>('.toggle')!;
-      const display = this.querySelector('.display')!;
+      const display = this.querySelector<HTMLElement>('.display')!;
+      const mobile = matchMedia('(max-width: 40rem)');
+      const progress = toggle.querySelector('circle:last-of-type')!.animate(
+        [{strokeDashoffset: '100'}, {strokeDashoffset: '0'}],
+        {duration: 3500, fill: 'both'}
+      );
+      progress.pause();
       const motion = matchMedia('(prefers-reduced-motion: reduce)');
       let index = slides.findIndex(slide => slide.getAttribute('aria-hidden') === 'false');
       let playing = !motion.matches;
       let visible = false;
-      let timer: number | undefined;
+      let gesture: {x:number; y:number; id:number} | undefined;
       const sync = () => {
-        window.clearInterval(timer);
-        this.toggleAttribute('data-playing', playing);
         toggle.setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
         display.setAttribute('aria-live', playing ? 'off' : 'polite');
-        if (playing && visible && !document.hidden) {
-          timer = window.setInterval(() => choose((index + 1) % slides.length), 3500);
-        }
+        toggle.querySelector('path')!.setAttribute('d', playing
+          ? 'M15 15h5v14h-5zM24 15h5v14h-5z' : 'M17 14L30 22L17 30Z');
+        if (playing && visible && !document.hidden && !gesture) progress.play();
+        else progress.pause();
       };
       const pause = () => { playing = false; sync(); };
       const category = this.querySelector('.pager b')!;
@@ -80,12 +92,33 @@ const initial = 2;
         if (next !== index) {
           slides[next]!.toggleAttribute('data-reversed', !slides[index]!.hasAttribute('data-reversed'));
         }
+        progress.currentTime = 0;
         index = next;
         slides.forEach((slide,i) => slide.setAttribute('aria-hidden', String(i !== index)));
         labels.forEach((label,i) => label.setAttribute('aria-pressed', String(i === index)));
         category.textContent = labels[index]!.textContent;
         range.valueAsNumber = index;
         range.setAttribute('aria-valuetext', labels[index]!.textContent!);
+      };
+      progress.onfinish = () => {
+        choose((index + 1) % slides.length);
+        sync();
+      };
+      display.onpointerdown = event => {
+        if (!mobile.matches || event.pointerType === 'mouse' || !event.isPrimary) return;
+        gesture = {x:event.clientX, y:event.clientY, id:event.pointerId};
+        // Touch pointers are captured implicitly by their target.
+        sync();
+      };
+      display.onpointerup = display.onpointercancel = display.onlostpointercapture = event => {
+        if (gesture?.id !== event.pointerId) return;
+        const dx = event.clientX - gesture.x;
+        const dy = event.clientY - gesture.y;
+        gesture = undefined;
+        if (event.type === 'pointerup' && Math.abs(dx) > Math.max(36, Math.abs(dy) * 1.4)) {
+          choose((index + (dx < 0 ? 1 : -1) + slides.length) % slides.length);
+        }
+        sync();
       };
       labels.forEach((label,i) => label.onclick = () => { pause(); choose(i); });
       this.querySelectorAll<HTMLButtonElement>('.pager button').forEach((button, i) => {
@@ -107,7 +140,7 @@ const initial = 2;
       sync();
       this.cleanup = () => {
         observer.disconnect();
-        window.clearInterval(timer);
+        progress.cancel();
         motion.removeEventListener('change', pause);
         document.removeEventListener('visibilitychange', sync);
       };

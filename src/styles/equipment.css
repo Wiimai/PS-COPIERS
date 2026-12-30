@@ -12,7 +12,7 @@
 .kicker::before,.kicker::after {content:'';display:inline-block;width:3em;height:1px;background:currentColor;vertical-align:middle;margin:0 1em}
 #equipment-title {font-size:clamp(1.7rem,min(4vw,5.6svh),3.3rem);letter-spacing:-.055em;margin:.45rem auto 0;line-height:1.06}
 #equipment-title span {color:var(--brand-secondary)}
-ps-equipment {display:block}
+ps-equipment {display:block;position:relative}
 #equipos .display {
   position:relative;container-type:size;width:min(100%,66rem);margin:auto auto 2.7rem;
   height:min(45vw,30rem,max(13rem,100svh - 26rem));
@@ -53,24 +53,25 @@ ps-equipment {display:block}
 #equipos article {--shift:clamp(.45rem,22cqh - 2rem,12cqh);--offset:var(--shift)}
 #equipos article[data-reversed] {--offset:calc(-1 * var(--shift))}
 #equipos article p {
-  position:absolute;top:calc(46% - var(--offset));translate:0 -50%;left:1%;width:24%;text-align:left;
-  font-size:clamp(.83rem,1.17vw,1rem);line-height:1.4;color:var(--lavender);
-  padding:1em 1.1em;border-radius:1em;border:1px solid #b88af599;
-  background:linear-gradient(120deg,#b88af51a,#b88af50d);
-  backdrop-filter:blur(5px);
-  box-shadow:0 10px 28px -16px #12003744,inset 0 1px #ffffff0d;
+  position:absolute;line-height:1.4;color:var(--lavender);
 }
-#equipos article p+p {top:calc(46% + var(--offset));left:75%}
 @media(min-width:40.01rem){
-  #equipos article p {width:max-content;min-width:24%;font-size:min(1.44cqw,1rem)}
-  #equipos article p+p {left:auto;right:1%}
+  #equipos article p {
+    top:calc(46% - var(--offset));translate:0 -50%;left:1%;text-align:left;
+    width:max-content;min-width:24%;font-size:min(1.44cqw,1rem);
+    padding:1em 1.1em;border-radius:1em;border:1px solid #b88af599;
+    background:linear-gradient(120deg,#b88af51a,#b88af50d);
+    backdrop-filter:blur(5px);
+    box-shadow:0 10px 28px -16px #12003744,inset 0 1px #ffffff0d;
+  }
+  #equipos article p+p {top:calc(46% + var(--offset));left:auto;right:1%}
+  #equipos article strong::before {content:'';display:block;width:1.8em;height:3px;border-radius:1rem;background:linear-gradient(90deg,var(--brand-secondary),var(--lavender));margin-bottom:.55em}
   @container (width < 56rem) {
     #equipos article p {font-size:1.52cqw;padding-inline:.55em}
     #equipos article:last-child img {width:46%}
   }
 }
 #equipos article strong {display:block;letter-spacing:-.035em;color:white;font-size:1.28em;margin-bottom:.2em}
-#equipos article strong::before {content:'';display:block;width:1.8em;height:3px;border-radius:1rem;background:linear-gradient(90deg,var(--brand-secondary),var(--lavender));margin-bottom:.55em}
 #equipos h3 {position:absolute;inset:calc(100% + .25rem) 0 auto;font-size:clamp(1.2rem,2vw,1.6rem)}
 #equipos .controls {display:flex;width:min(96%,66rem);margin:auto;align-items:start}
 #equipos .track {position:relative;display:grid;grid-template-columns:repeat(5,1fr);flex:1}
@@ -87,9 +88,11 @@ ps-equipment {display:block}
 #equipos .track [aria-pressed=true] {color:white}
 .track button:has(~ [aria-pressed=true])::before {background:var(--brand-secondary);border-color:var(--brand-secondary)}
 .track [aria-pressed=true]::before {background:var(--lavender);border-color:var(--lavender);box-shadow:0 0 0 6px #b88af557}
-#equipos .toggle {color:white;width:44px;height:44px;display:grid;place-items:center;border:2px solid var(--lavender);border-radius:50%}
-#equipos .toggle svg {margin:0;fill:currentColor;width:1rem}
-ps-equipment[data-playing] .toggle svg:last-child,ps-equipment:not([data-playing]) .toggle svg:first-child {display:none}
+#equipos .toggle {width:44px;height:44px;border:2px solid var(--lavender);border-radius:50%}
+#equipos .toggle svg {margin:0;width:100%;height:100%;display:block}
+@media(min-width:40.01rem){
+  .toggle circle {display:none}
+}
 #equipos .button {background:white;color:var(--brand-primary);padding:.85rem 1.8rem;margin-top:1rem;font-size:1rem}
 #equipos .availability {font-size:.8rem;color:var(--lavender);margin-top:.45rem}
 @media(prefers-reduced-motion:no-preference){
@@ -114,24 +117,26 @@ ps-equipment[data-playing] .toggle svg:last-child,ps-equipment:not([data-playing
   #equipos article {--shift:0px}
 }
 @media(max-width:40rem){
+  #equipos {padding-bottom:calc(6.5rem + env(safe-area-inset-bottom))}
   #equipment-title span {display:block}
-  #equipos .display {width:120%;height:58vw;margin:0 -10% 9rem}
+  #equipos .display {touch-action:pan-y pinch-zoom;width:120%;height:58vw;margin:0 -10% 7rem}
   .rings {width:100%;max-width:none}
   .rings i {width:76%}
   .rings i+i {width:80%}
   .rings::before {width:72%}
   #equipos article img {height:53%}
   #equipos article:nth-of-type(5) img {width:65%}
-  #equipos article p {top:calc(100% + 3rem);translate:none;left:12%;width:37%;font-size:clamp(.69rem,2.9vw,.8rem);padding:.7em;line-height:1.2;min-height:5.4rem}
-  #equipos article p+p {top:calc(100% + 3rem);left:51%}
+  #equipos article p {top:calc(100% + 3rem);left:10%;width:40%;font-size:clamp(.7rem,3.2vw,.9rem);padding:0 .4em}
+  #equipos article p+p {left:50%;border-left:1px solid #b88af599}
   #equipos article strong {font-size:1.15em}
-  #equipos .controls {flex-wrap:wrap;justify-content:center;align-items:center}
-  .pager {display:flex;width:100%;align-items:center;justify-content:center}
+  #equipos .controls {display:grid;justify-items:center}
+  #equipos h3 {font-size:1.4rem}
+  .pager {display:flex;align-items:center}
   .pager b {width:11rem}
-  #equipos .pager button,#equipos .toggle {width:36px;height:36px;border:1px solid;border-radius:50%;color:white;font-size:1.5rem;line-height:1}
-  #equipos .track {flex:none;margin-right:.6rem}
-  #equipos .track button {font-size:0;padding:0;width:30px;height:44px}
-  #equipos .track button::before {width:10px;height:10px;border-width:1px;box-shadow:none}
-  #equipos .track button:not([aria-pressed=true])::before {background:none}
+  #equipos .pager button {width:32px;height:32px;border:1px solid;border-radius:50%;color:white;font-size:1.25rem}
+  #equipos .toggle {position:absolute;top:.5rem;right:6%;border:0}
+  #equipos .track button {font-size:0;padding:0;width:26px;height:40px}
+  #equipos .track button::before {width:8px;height:8px;border:1px solid #b88af5;box-shadow:none;background:none}
+  #equipos .track [aria-pressed=true]::before {width:19px;border-radius:1rem;background:#b88af5}
   .track input,.rail {display:none}
 }
