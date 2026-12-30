@@ -75,20 +75,19 @@
 
   @keyframes welcome-fade {
     from {opacity: .15}
-    to {opacity: 1}
   }
 }
 .pitch-label {
   display:flex;align-items:center;gap:.75rem;margin-bottom:1.4rem;
-  font-size:clamp(.6rem,2.65vw,.72rem);line-height:1.3;font-weight:750;
-  letter-spacing:.16em;text-transform:uppercase;color:var(--brand-primary);
+  font-size:.72rem;line-height:1.3;font-weight:750;
+  letter-spacing:.16em;text-transform:uppercase;
 }
 .pitch-label::before {
-  content:'';width:clamp(1.2rem,7vw,2.4rem);height:2px;background:var(--brand-secondary);
+  content:'';width:2.4rem;height:2px;background:var(--brand-secondary);
 }
-.home h1 {font-size:clamp(2.4rem,4.05vw,3.65rem);line-height:1.095;font-weight:730;letter-spacing:-.058em;max-width:none;text-wrap:initial}
-.home h1 span {color:inherit}
-.home h1 span span {color:inherit;text-decoration:underline .065em var(--brand-secondary);text-underline-offset:.22em;text-decoration-skip-ink:none}
+.home h1 {font-size:clamp(2.4rem,4.05vw,3.65rem);line-height:1.095;font-weight:730;letter-spacing:-.058em;text-wrap:initial}
+.home h1>span,.home .wide span {color:inherit}
+.home h1 .wide span {text-decoration:underline .065em var(--brand-secondary);text-underline-offset:.22em;text-decoration-skip-ink:none}
 .pitch p {font-size:clamp(1rem,1.2vw,1.16rem);max-width:29em;margin-top:1.8rem;line-height:1.6}
 .pitch .actions {align-items:center;gap:2rem;margin-top:2.6rem}
 .pitch .button {padding:1rem 1.7rem}
@@ -394,7 +393,6 @@
 .contact-action small {font-size:.78rem;color:#ffffffda}
 
 @media(max-width:68rem){
-  .lead .container {width:90%}
   .pitch {padding-block:4rem}
   .pitch .actions {gap:1rem}
   .pitch p {max-width:90%}
@@ -433,10 +431,10 @@
   .lead .container {flex-direction:column;align-items:stretch;justify-content:space-between;padding-top:clamp(5.5rem,13svh,9rem)}
   .pitch {width:100%;padding:0;text-align:center}
   .pitch-label,.pitch .actions {justify-content:center}
-  .home h1 {font-size:clamp(1.95rem,8vw,3.7rem)}
+  .home h1 {font-size:min(8vw,3.7rem)}
   .pitch p {margin:1.2rem auto 0;max-width:30em}
   .pitch .actions {margin-top:1.5rem;gap:1.3rem}
-  .pitch .button {padding:.8rem 1rem;width:auto;font-size:.85rem;gap:.35rem}
+  .pitch .button {padding:.8rem 1rem;font-size:.85rem;gap:.35rem}
   .watch {gap:.4rem;font-size:.85rem}
   .lead .hero {right:auto;left:50%;bottom:var(--overlap);transform:translateX(-50%);height:min(calc(100% - var(--overlap)),97vw,29rem);width:auto}
   .pitch-label {margin-bottom:.9rem;gap:.5rem;letter-spacing:.12em}
@@ -457,14 +455,17 @@
   .lead .container {padding-top:4rem;justify-content:start}
   .scene {order:0;flex:none;height:min(79vw,41svh);min-height:0;margin:0}
   .lead .hero {height:99%;bottom:6%;translate:0}
+  .lead::before {
+    display:block;height:calc(4rem + min(79vw,41svh));
+    background:radial-gradient(#b88af5,#120037 70%);
+  }
   .hero .halo-background {width:144%;left:-22%}
   .home .fold {position:absolute;z-index:1;width:100%;height:auto;left:0;bottom:5%;filter:drop-shadow(0 9px 7px #12003730)}
   .home h1 {font-size:min(11vw,5.7svh);font-weight:800;margin-top:1svh}
-  .home h1 .phone {display:block}
-  .home h1 .phone span {color:#b88af5;text-decoration:none}
-  .pitch p.phone {display:block;margin:2svh auto 0;max-width:18em;color:#514d60;line-height:1.35;font-size:min(4.5vw,2.4svh,1.15rem)}
+  .pitch .phone {display:block}
+  p.phone {margin:2svh auto 0;max-width:18em;color:#514d60;line-height:1.35;font-size:min(4.5vw,2.4svh,1.15rem)}
   .benefits li {padding:.5rem;justify-content:center;font-size:clamp(.67rem,3.1vw,.9rem);line-height:1.3}
-  .benefits-panel {padding-bottom:1rem;background:white}
+  .benefits-panel {padding-bottom:1rem}
   .tiles,.compare {grid-template-columns:1fr}
   .tile {min-height:10rem;padding:.85rem 1.2rem}
   .tile>svg {width:1.5rem;height:1.5rem}
