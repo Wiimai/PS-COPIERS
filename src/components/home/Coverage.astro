@@ -12,20 +12,20 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
   <div class="coverage-grid">
     <div class="intro-zone">
       <p class="eyebrow">Cobertura</p>
-      <h2 id="coverage-title">Estamos donde nos necesitás.</h2>
+      <h2 id="coverage-title">Estamos donde<br class="phone"/> nos necesitás<span>.</span></h2>
       <p class="description">Cubrimos toda CABA. En el Gran Buenos Aires, confirmá la cobertura según tu dirección.</p>
       <button type="button" data-map aria-haspopup="dialog">Ampliar mapa <Maximize2/></button>
     </div>
     <button type="button" class="map" data-map aria-haspopup="dialog" aria-label="Ampliar mapa de cobertura">
       <img src={mapUrl} width="1280" height="1100" alt={mapDescription} loading="lazy"/>
-      <span class="phone">Ampliar mapa <Maximize2/></span>
     </button>
     <ul aria-label="Zonas de referencia">
       {areas.map(area => <li>{area}</li>)}
     </ul>
     <aside>
-      <h3>¿No estás en la lista?</h3>
-      <p>Contanos dónde está tu empresa y evaluamos tu caso.</p>
+      <h3 class="wide">¿No estás en la lista?</h3>
+      <p class="wide">Contanos dónde está tu empresa y evaluamos tu caso.</p>
+      <p class="phone">¿Tu localidad no aparece en el mapa?</p>
       <button type="button" data-proposal="Cobertura">Consultar cobertura <ArrowRight/></button>
     </aside>
   </div>
@@ -34,6 +34,15 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
     <p><strong><span>+</span>100</strong> Empresas nos eligen</p>
     <p><strong>99<span>%</span></strong> Tasa de renovación</p>
     <p><strong>12&thinsp;<span>hs</span></strong> Tiempo máximo de respuesta</p>
+  </div>
+  <div class="phone" role="group" aria-label="Estadísticas">
+    {['Experiencia y empresas','Renovación y tiempo de respuesta'].map((label,i) =>
+      <button type="button" aria-label={label} aria-pressed={i===0}>
+        <svg viewBox="0 0 26 26" aria-hidden="true">
+          <rect x={i ? 10 : 3} y="10" width={i ? 6 : 20} height="6" rx="3" fill={i ? '#12003740' : '#B88AF5'}/>
+        </svg>
+      </button>
+    )}
   </div>
   <dialog aria-labelledby="map-title">
     <form method="dialog">
@@ -60,6 +69,59 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
     if (event.target.closest('#cobertura [data-map]')) map?.showModal();
     if (event.target.closest('#cobertura dialog [data-proposal]')) map?.close();
   });
+
+  document.addEventListener('astro:page-load', () => {
+    const row = document.querySelector<HTMLElement>('#cobertura .experience');
+    if (!row) return;
+    const buttons = document.querySelectorAll<HTMLButtonElement>('#cobertura .phone button');
+    const mobile = matchMedia('(max-width:40rem)');
+    const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+    let page = 0;
+    let timer: number | undefined;
+    let visible = false;
+    let manual = false;
+    function show(next: number, animate = true) {
+      page = next;
+      row?.scrollTo({left:page * row.clientWidth, behavior:animate && !reduced.matches ? 'smooth' : 'instant'});
+      buttons.forEach((button,i) => {
+        const active = i === page;
+        button.setAttribute('aria-pressed', String(active));
+        const dot = button.querySelector('rect')!;
+        dot.setAttribute('width', active ? '20' : '6');
+        dot.setAttribute('x', active ? '3' : '10');
+        dot.setAttribute('fill', active ? '#B88AF5' : '#12003740');
+      });
+    }
+    function sync() {
+      clearInterval(timer);
+      if (visible && mobile.matches && !manual && !reduced.matches && !document.hidden) {
+        timer = window.setInterval(() => show(1-page), 4500);
+      }
+    }
+    buttons.forEach((button,i) => button.onclick = () => {
+      manual = i === page && !manual;
+      sync();
+      show(i);
+    });
+    const size = new ResizeObserver(() => show(mobile.matches ? page : 0, false));
+    const view = new IntersectionObserver(([entry]) => {
+      visible = !!entry?.isIntersecting;
+      sync();
+    });
+    size.observe(row);
+    view.observe(row);
+    document.addEventListener('visibilitychange', sync);
+    mobile.addEventListener('change',sync);
+    reduced.addEventListener('change',sync);
+    document.addEventListener('astro:before-swap', () => {
+      clearInterval(timer);
+      size.disconnect();
+      view.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      mobile.removeEventListener('change',sync);
+      reduced.removeEventListener('change',sync);
+    }, {once:true});
+  });
 </script>
 <style>
   #cobertura {margin-block:3rem}
@@ -69,7 +131,8 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
   }
   .intro-zone {align-self:start;padding-top:.65rem}
   .intro-zone .eyebrow {display:flex;align-items:center;gap:.7rem;margin-bottom:1rem}
-  .eyebrow::before {content:'';width:2rem;height:2px;background:var(--brand-secondary)}
+  .eyebrow::before,.intro-zone .eyebrow::after {content:'';width:2rem;height:2px;background:var(--brand-secondary)}
+  .intro-zone .eyebrow::after {display:none}
   h2 {max-width:15ch}
   .intro-zone .description,aside p,dialog p {font-size:.93rem;color:#514d60;margin-top:1rem}
   .intro-zone button,aside button {display:inline-flex;align-items:center;min-height:2.75rem;margin-top:1rem;font-size:.9rem}
@@ -125,19 +188,17 @@ const mapDescription = 'Cobertura en toda CABA y zonas de referencia del norte, 
     aside button {grid-column:2;grid-row:1/3;margin:0}
   }
   @media(max-width:40rem) {
-    .coverage-grid {grid-template-columns:1fr;gap:.75rem}
-    .intro-zone .description,.intro-zone .eyebrow {margin:0}
-    .intro-zone button {display:none}
-    #cobertura .map {background:white;text-align:left}
-    .map img {border-radius:1rem}
-    .experience {margin-top:1rem;padding-block:1rem}
-    .map {width:min(100%,26rem);justify-self:center}
-    ul {grid-auto-flow:column;grid-template-rows:repeat(5,auto);gap:.35rem}
-    li {font-size:.83rem;gap:.4rem}
-    aside {display:block;padding:1.4rem}
-    aside button {margin-top:.5rem}
-    .experience {grid-template-columns:1fr 1fr;row-gap:1.25rem}
+    #cobertura {text-align:center;margin-bottom:7rem}
+    .coverage-grid {grid-template-columns:1fr;gap:1.5rem}
+    .intro-zone .eyebrow {justify-content:center}
+    .intro-zone .eyebrow::after {display:block}
+    h2 {margin:auto}
+    h2 span {color:#b88af5}
+    .intro-zone button,ul {display:none}
+    aside {display:block;padding:0;background:none}
+    .experience {grid:1fr / auto-flow 50%;overflow:hidden;margin-top:1rem;border:none;box-shadow:none}
     .experience p {font-size:.82rem}
     .experience p:nth-child(odd) {border:none}
+    .phone button {width:2rem;height:2.75rem}
   }
 </style>
