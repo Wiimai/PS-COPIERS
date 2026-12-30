@@ -51,13 +51,21 @@ import { navigation } from '../../data/site';
       if (!button) return;
       const start = getComputedStyle(button).transform;
       proposalMotion?.cancel();
+      if (raised !== expand || refresh) {
+        for (const part of document.querySelectorAll('.dock > :not(button)')) {
+          part.animate([{opacity: getComputedStyle(part).opacity}, {opacity: expand ? 0 : 1}], {
+            duration: refresh || motion.matches ? 0 : 240, fill: 'forwards',
+          });
+          part.toggleAttribute('inert', expand);
+        }
+      }
       raised = expand;
       if (!phone.matches) return;
       let transform = 'none';
       const description = document.querySelector('.pitch p.phone');
       if (expand && description) {
         const resting = button.getBoundingClientRect().top;
-        const target = description.getBoundingClientRect().bottom + scrollY + 28;
+        const target = description.getBoundingClientRect().bottom + scrollY + Math.min(28, innerHeight * .04);
         const lift = Math.max(0, resting - target);
         transform = 'translateY(-' + lift + 'px) scale(1.3)';
       }

@@ -451,19 +451,20 @@
   .rental {padding-right:3rem}
 }
 @media(max-width:40rem){
-  .hero-panel {position:relative;min-height:calc(100svh + 5rem);background:white;padding-bottom:12rem}
+  .hero-panel {position:relative;min-height:100svh;background:white;padding-bottom:10.4rem}
   .lead-track {--overlap:2rem}
-  .pitch-label,.pitch .actions,.benefits li:nth-child(n+3) {display:none}
+  .pitch-label,.pitch .actions,.benefits li[hidden] {display:none}
   .lead .container {padding-top:4rem;justify-content:start}
-  .scene {order:0;flex:none;height:min(79vw,39svh);margin:0}
+  .scene {order:0;flex:none;height:min(79vw,41svh);min-height:0;margin:0}
   .lead .hero {height:99%;bottom:6%;translate:0}
   .hero .halo-background {width:144%;left:-22%}
   .home .fold {position:absolute;z-index:1;width:100%;height:auto;left:0;bottom:5%;filter:drop-shadow(0 9px 7px #12003730)}
-  .home h1 {font-size:min(8.6vw,4.4svh);line-height:1.1;font-weight:800;margin-top:2vw}
-  .home h1 .phone,.pitch p.phone {display:block}
-  .pitch p {margin:1.2rem auto 0;max-width:18em;color:#514d60;line-height:1.4}
+  .home h1 {font-size:min(11vw,5.7svh);font-weight:800;margin-top:1svh}
+  .home h1 .phone {display:block}
+  .home h1 .phone span {color:#b88af5;text-decoration:none}
+  .pitch p.phone {display:block;margin:2svh auto 0;max-width:18em;color:#514d60;line-height:1.35;font-size:min(4.5vw,2.4svh,1.15rem)}
   .benefits li {padding:.5rem;justify-content:center;font-size:clamp(.67rem,3.1vw,.9rem);line-height:1.3}
-  .benefits-panel {padding-bottom:1rem}
+  .benefits-panel {padding-bottom:1rem;background:white}
   .tiles,.compare {grid-template-columns:1fr}
   .tile {min-height:10rem;padding:.85rem 1.2rem}
   .tile>svg {width:1.5rem;height:1.5rem}

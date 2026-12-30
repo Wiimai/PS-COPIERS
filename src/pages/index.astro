@@ -69,7 +69,7 @@ const steps = [
               </svg></div>
             <div class="pitch">
               <span class="pitch-label">Servicio y alquiler de impresoras</span>
-              <h1>Tu empresa <span class="phone">no se debe detener<br/> por una <span>impresora</span></span><span class="wide">nunca<br/> debería detenerse<br/> por una <span>impresora</span>.</span></h1>
+              <h1>Tu empresa <span class="phone">no se detiene<span>.</span></span><span class="wide">nunca<br/> debería detenerse<br/> por una <span>impresora</span>.</span></h1>
               <p class="phone">Alquiler de impresoras con servicio técnico e insumos incluidos.</p>
               <p class="wide">Alquilá tu impresora con servicio técnico incluido para que tu equipo siga trabajando.</p>
               <div class="actions"><ButtonLink href="#contacto">Solicitar propuesta <ArrowRight /></ButtonLink>
@@ -178,3 +178,41 @@ const steps = [
     <Proposal/>
   </div>
 </BaseLayout>
+<script>
+  const mobile = matchMedia('(max-width: 40rem)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('astro:page-load', () => {
+    const list = document.querySelector('.benefits');
+    if (!list) return;
+    const items = list.querySelectorAll('li');
+    let second = false;
+    let timer: number | undefined;
+    function render() {
+      items.forEach((item, index) => {
+        item.hidden = mobile.matches && !reduced.matches && (index >= 2) !== second;
+      });
+    }
+    function reset() {
+      clearInterval(timer);
+      second = false;
+      render();
+      if (!mobile.matches || reduced.matches) return;
+      timer = window.setInterval(() => {
+        if (document.hidden || !list || list.getBoundingClientRect().bottom <= 0) return;
+        second = !second;
+        render();
+        items.forEach(item => {
+          if (!item.hidden) item.animate([{opacity:0, translate:'0 5px'}, {opacity:1, translate:'0 0'}], {duration:420, easing:'ease-out'});
+        });
+      }, 4000);
+    }
+    reset();
+    mobile.addEventListener('change', reset);
+    reduced.addEventListener('change', reset);
+    document.addEventListener('astro:before-swap', () => {
+      clearInterval(timer);
+      mobile.removeEventListener('change', reset);
+      reduced.removeEventListener('change', reset);
+    }, {once:true});
+  });
+</script>
