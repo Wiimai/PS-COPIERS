@@ -51,13 +51,11 @@ import { navigation } from '../../data/site';
       if (!button) return;
       const start = getComputedStyle(button).transform;
       proposalMotion?.cancel();
-      if (raised !== expand || refresh) {
-        for (const part of document.querySelectorAll('.dock > :not(button)')) {
-          part.animate([{opacity: getComputedStyle(part).opacity}, {opacity: expand ? 0 : 1}], {
-            duration: refresh || motion.matches ? 0 : 240, fill: 'forwards',
-          });
-          part.toggleAttribute('inert', expand);
-        }
+      for (const part of document.querySelectorAll('.dock > :not(button)')) {
+        part.animate([{opacity: getComputedStyle(part).opacity}, {opacity: expand ? 0 : 1}], {
+          duration: refresh || motion.matches ? 0 : 320, fill: 'forwards',
+        });
+        part.toggleAttribute('inert', expand);
       }
       raised = expand;
       if (!phone.matches) return;
@@ -70,18 +68,27 @@ import { navigation } from '../../data/site';
         transform = 'translateY(-' + lift + 'px) scale(1.3)';
       }
       proposalMotion = button.animate([{transform: start}, {transform}], {
-        duration: refresh || motion.matches ? 0 : 440, easing: 'ease-in-out', fill: 'forwards',
+        duration: refresh || motion.matches ? 0 : 560, easing: 'cubic-bezier(.32,0,.18,1)', fill: 'forwards',
       });
     };
-    const measureProposal = () => updateProposal(true);
+    // La barra del navegador cambia de altura al deslizar. No interrumpir el viaje al dock.
+    const measureProposal = () => {
+      if (!raised || scrollY > 1) return;
+      if (proposalMotion?.playState === 'running') {
+        proposalMotion.onfinish = () => updateProposal(true);
+        return;
+      }
+      updateProposal(true);
+    };
     const layout = new ResizeObserver(measureProposal);
     const connectProposal = () => {
       layout.disconnect();
       const pitch = document.querySelector('.pitch');
       if (pitch) layout.observe(pitch);
-      measureProposal();
+      updateProposal(true);
     };
     document.addEventListener('astro:page-load', connectProposal);
+    phone.addEventListener('change', connectProposal);
     window.addEventListener('resize', measureProposal);
     window.visualViewport?.addEventListener('resize', measureProposal);
     connectProposal();

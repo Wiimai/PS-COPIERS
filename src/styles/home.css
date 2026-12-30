@@ -449,7 +449,7 @@
   .rental {padding-right:3rem}
 }
 @media(max-width:40rem){
-  .hero-panel {position:relative;min-height:100svh;background:white;padding-bottom:10.4rem}
+  .hero-panel {min-height:100svh;background:white;padding-bottom:10.4rem}
   .lead-track {--overlap:2rem}
   .pitch-label,.pitch .actions,.benefits li[hidden] {display:none}
   .lead .container {padding-top:4rem;justify-content:start}
